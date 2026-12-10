@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN AI - Member Control System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white;padding:15px}
+.top{background:#020617;border-radius:15px;padding:15px;border:1px solid #1e293b}
+.top h1{font-size:24px} .top h1 span{color:#ef4444}
+.online{float:right;background:#052e16;color:#22c55e;padding:4px 10px;border-radius:20px;font-size:12px;border:1px solid #22c55e}
+.small{font-size:11px;color:#94a3b8;letter-spacing:1px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:#1e293b;border-radius:12px;padding:16px;cursor:pointer}
+.card b{font-size:19px;display:block;margin-top:8px}
+.card p{font-size:12px;color:#94a3b8;margin-top:4px}
+.welcome{background:#1e293b;border-radius:12px;padding:14px;margin-top:12px}
+.welcome b{font-size:16px} .welcome p{font-size:12px;color:#94a3b8;margin-top:3px}
+.box{background:#020617;border:1px solid #1e293b;border-radius:15px;padding:15px;margin-top:15px}
+input{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white;outline:none}
+button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:8px;background:#ef4444;color:white;font-weight:bold;cursor:pointer}
+button.green{background:#22c55e} button.blue{background:#3b82f6} button.gray{background:#334155}
+.hidden{display:none}
+.member{background:#1e293b;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
+.tag{padding:2px 8px;border-radius:20px;font-size:11px}
+.pending{background:#f59e0b;color:black} .approved{background:#22c55e;color:black} .rejected{background:#ef4444} .vip{background:gold;color:black}
+.announce{background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;margin-top:12px;font-size:13px}
+h3{margin-top:5px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="online">● ONLINE</span>
+  <h1><span>‼️</span> ADMIN AI <span>‼️</span></h1>
+  <div class="small">MEMBER CONTROL SYSTEM</div>
+  <div class="grid">
+    <div class="card" onclick="showMembers()"><div>👥</div><b>Members</b><p>Member management</p></div>
+    <div class="card" onclick="showVIP()"><div>🛡️</div><b>VIP</b><p>UID verification</p></div>
+  </div>
+  <div class="welcome"><b>Welcome to ADMIN AI</b><p>Register your account and submit your 9-digit Game UID.</p></div>
+</div>
+
+<div id="announceBox"></div>
+
+<!-- LOGIN / REGISTER -->
+<div class="box" id="authBox">
+  <h3>Login / Register</h3>
+  <input id="name" placeholder="Apna Naam likho">
+  <input id="pass" type="password" placeholder="Password banao">
+  <input id="uid" placeholder="9-digit Game UID (Example: 123456789)" maxlength="9">
+  <button class="green" onclick="register()">REGISTER + SUBMIT UID</button>
+  <button class="blue" onclick="login()">LOGIN</button>
+  <p style="font-size:11px;color:#94a3b8;margin-top:8px">Admin Login: Naam = ADMIN , Password = ADMIN123</p>
+</div>
+
+<!-- USER DASHBOARD -->
+<div class="box hidden" id="userBox">
+  <h3>👋 Hello, <span id="uName"></span></h3>
+  <p style="font-size:13px;margin-top:6px">UID: <b id="uUid"></b> | Status: <span id="uStatus"></span></p>
+  <p style="font-size:12px;color:#94a3b8;margin-top:4px" id="uMsg"></p>
+  <button class="gray" onclick="logout()">LOGOUT</button>
+</div>
+
+<!-- MEMBERS LIST -->
+<div class="box hidden" id="membersBox">
+  <h3>All Members - Total: <span id="totalM">0</span> | Pending: <span id="pendingM">0</span></h3>
+  <input id="search" placeholder="Member Search - Naam ya UID likho" oninput="render()">
+  <div id="membersList"></div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="box hidden" id="adminBox" style="border:2px solid #ef4444">
+  <h3>🔐 HIDDEN ADMIN DASHBOARD</h3>
+  <input id="announceInput" placeholder="Announcement likho...">
+  <button onclick="setAnnounce()">SEND ANNOUNCEMENT</button>
+  <div id="adminList"></div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem('adminai_users')||'[]');
+let announce = localStorage.getItem('adminai_ann')||'';
+let current = JSON.parse(localStorage.getItem('adminai_current')||'null');
+
+function save(){ localStorage.setItem('adminai_users', JSON.stringify(users)); }
+function render(){
+  let q = (document.getElementById('search').value||'').toLowerCase();
+  let list = users.filter(u=> (u.name+u.uid).toLowerCase().includes(q));
+  document.getElementById('totalM').innerText = users.length;
+  document.getElementById('pendingM').innerText = users.filter(u=>u.status=='Pending').length;
+  let html='';
+  list.forEach((u,i)=>{
+    let idx = users.indexOf(u);
+    let cls = u.status=='Pending'?'pending':u.status=='Approved'?'approved':'rejected';
+    html+=`<div class="member"><b>${u.name}</b> - UID: ${u.uid} <span class="tag ${cls}">${u.status}</span> ${u.vip?'<span class="tag vip">VIP</span>':''}<br><small>Pass: ${u.pass}</small>`;
+    if(current && current.name=='ADMIN'){
+      html+=`<br><button class="green" onclick="act(${idx},'Approved')">Approve</button> <button onclick="act(${idx},'Rejected')">Reject</button> <button class="blue" onclick="toggleVIP(${idx})">VIP On/Off</button> <button onclick="ban(${idx})">Ban / Delete</button>`;
+    }
+    html+=`</div>`;
+  });
+  document.getElementById('membersList').innerHTML = html || '<p style="font-size:13px;margin-top:10px">Abhi koi Member nahi hai.</p>';
+  document.getElementById('adminList').innerHTML = html;
+  document.getElementById('announceBox').innerHTML = announce ? `<div class="announce">📢 <b>Admin Announcement:</b> ${announce}</div>` : '';
+  if(current){
+    document.getElementById('authBox').classList.add('hidden');
+    document.getElementById('userBox').classList.remove('hidden');
+    document.getElementById('uName').innerText=current.name;
+    document.getElementById('uUid').innerText=current.uid;
+    document.getElementById('uStatus').innerText=current.status + (current.vip?' - VIP ⭐':'');
+    document.getElementById('uMsg').innerText = current.status=='Pending'?'Tumhara Request Pending hai, Admin approve karega.':current.status=='Approved'?'Badhai ho! Tum Approved ho.':'Tumhara Request Reject ho gaya.';
+    if(current.name=='ADMIN') document.getElementById('adminBox').classList.remove('hidden');
+  }
+}
+function register(){
+  let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim(), u=document.getElementById('uid').value.trim();
+  if(!n||!p) return alert('Naam aur Password likho');
+  if(u.length!=9 || isNaN(u)) return alert('UID 9-digit ka hona chahiye!');
+  if(users.find(x=>x.name==n)) return alert('Ye naam pehle se hai, Login karo');
+  let user={name:n,pass:p,uid:u,status:'Pending',vip:false};
+  users.push(user); save(); localStorage.setItem('adminai_current',JSON.stringify(user)); current=user; alert('Register ho gaya! Status: Pending'); render();
+}
+function login(){
+  let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim();
+  if(n=='ADMIN' && p=='ADMIN123'){ current={name:'ADMIN',uid:'000000000',status:'Approved',vip:true}; localStorage.setItem('adminai_current',JSON.stringify(current)); render(); return; }
+  let u=users.find(x=>x.name==n && x.pass==p);
+  if(!u) return alert('Galat Naam ya Password');
+  current=u; localStorage.setItem('adminai_current',JSON.stringify(current)); render();
+}
+function logout(){ localStorage.removeItem('adminai_current'); current=null; document.getElementById('authBox').classList.remove('hidden'); document.getElementById('userBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden'); document.getElementById('membersBox').classList.add('hidden'); render(); }
+function showMembers(){ document.getElementById('membersBox').classList.remove('hidden'); render(); }
+function showVIP(){ alert('VIP = Jinka UID Admin ne Verify karke VIP bana diya hai.'); showMembers(); }
+function act(i,s){ users[i].status=s; save(); render(); }
+function toggleVIP(i){ users[i].vip=!users[i].vip; save(); render(); }
+function ban(i){ if(confirm('Delete karna hai?')){ users.splice(i,1); save(); render(); } }
+function setAnnounce(){ announce=document.getElementById('announceInput').value; localStorage.setItem('adminai_ann',announce); render(); alert('Announcement bhej diya!'); }
+render();
+</script>
+</body>
+                                                            </html>
