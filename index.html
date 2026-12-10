@@ -10,7 +10,7 @@
 <div class="box" id="membersBox"><h3>All Members</h3><div id="membersList">Loading...</div></div>
 <div class="box hidden" id="adminBox" style="border:2px solid #ef4444"><h3>🔐 ADMIN DASHBOARD</h3><div id="adminList"></div></div>
 <script>
-const SUPABASE_URL = "https://zcimjbmafnhfuggvgv.supabase.co";
+const SUPABASE_URL = const SUPABASE_URL = "https://zcimjbmafnhfuggvgv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_TxxcDS8ikNnfW2GPsAV6fw_3PCccRR1";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let current = JSON.parse(localStorage.getItem('adminai_current')||'null');
