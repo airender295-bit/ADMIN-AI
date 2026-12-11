@@ -1,72 +1,226 @@
+
+
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADMIN AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHANNEL PLATFORM</title>
 <style>
-body{margin:0;font-family:Arial;background:url('bg.jpg') no-repeat center center fixed;background-size:cover;color:white}
-.overlay{background:rgba(0,0,0,0.75);min-height:100vh;padding:15px}
-.box{background:rgba(255,255,255,0.12);border:1px solid #38bdf8;border-radius:15px;padding:15px;margin:10px 0;backdrop-filter:blur(5px)}
-input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;box-sizing:border-box}
-button{width:100%;padding:12px;border:none;border-radius:10px;background:#38bdf8;font-weight:bold;margin-top:5px}
-h2{text-align:center;color:#38bdf8}
-.card{background:rgba(0,0,0,0.6);padding:10px;border-radius:10px;margin:8px 0}
-.small{font-size:12px;color:#cbd5e1;text-align:center}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10131c;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#20283b;padding:20px;
+ text-align:center;font-size:23px;font-weight:bold
+}
+nav{
+ display:flex;gap:8px;padding:12px;
+ background:#171e2d;flex-wrap:wrap
+}
+button{
+ background:#2865e9;color:white;border:0;
+ padding:12px 16px;border-radius:8px;
+ cursor:pointer;font-weight:bold
+}
+.container{padding:18px;max-width:800px;margin:auto}
+.card{
+ background:#20283b;padding:18px;
+ border-radius:13px;margin:15px 0
+}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #555;border-radius:8px;
+ background:#101827;color:white
+}
+.hidden{display:none}
+.count{font-size:28px;color:#4b9cff;font-weight:bold}
+.post{
+ background:#303c54;padding:15px;
+ border-radius:10px;margin:12px 0;
+ overflow-wrap:anywhere
+}
+.post img,.post video{max-width:100%;border-radius:8px}
 </style>
 </head>
 <body>
-<div class="overlay">
-<h2>⚡ ADMIN AI ⚡</h2>
-<p class="small">NAAM TO SUNA HI HOGA - JETHOLIC</p>
 
-<div id="main"></div>
+<header>‼️ CHANNEL PLATFORM ‼️</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('public')">Public Channel</button>
+<button onclick="show('vip')">VIP Channel</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+
+<div class="container">
+
+<section id="home">
+<div class="card">
+<h2>Welcome to Channel Platform</h2>
+<p>Public और VIP चैनल पर आपका स्वागत है।</p>
+<button onclick="show('public')">Public Channel Join</button>
+<button onclick="show('vip')">VIP Channel Login</button>
+</div>
+</section>
+
+<section id="public" class="hidden">
+<div class="card">
+<h2>🌍 Public Channel</h2>
+<p>सभी लोग यहाँ पोस्ट देख सकते हैं।</p>
+<p>Members</p>
+<div class="count" id="publicCount">0</div>
+<button onclick="joinPublic()">Join Public Channel</button>
+<div id="publicPosts"></div>
+</div>
+</section>
+
+<section id="vip" class="hidden">
+<div class="card" id="vipLogin">
+<h2>🔐 VIP Channel Login</h2>
+<input id="vipUser" placeholder="VIP Username">
+<input id="vipPass" type="password" placeholder="VIP Password">
+<button onclick="vipLogin()">Login to VIP</button>
+<p id="vipMessage"></p>
+</div>
+
+<div class="card hidden" id="vipArea">
+<h2>⭐ VIP Private Channel</h2>
+<p>VIP Members</p>
+<div class="count" id="vipCount">0</div>
+<div id="vipPosts"></div>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card" id="adminLogin">
+<h2>👑 Admin Login</h2>
+<input id="adminUser" placeholder="Admin Username">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login</button>
+<p id="adminMessage"></p>
+</div>
+
+<div class="card hidden" id="adminPanel">
+<h2>👑 Admin Dashboard</h2>
+<h3>Post Management</h3>
+<textarea id="postText" placeholder="अपना Text लिखें"></textarea>
+<input id="postFile" type="file" accept="image/*,video/*">
+<select id="postChannel">
+<option value="public">Public Channel</option>
+<option value="vip">VIP Channel</option>
+</select>
+<button onclick="addPost()">Publish Post</button>
+<h3>Member Statistics</h3>
+<p>Public: <span id="adminPublicCount">0</span></p>
+<p>VIP: <span id="adminVipCount">0</span></p>
+</div>
+</section>
+
+</div>
 
 <script>
-let users=JSON.parse(localStorage.getItem('users')||'[]');
-let cur=localStorage.getItem('cur')||'';
-function save(){localStorage.setItem('users',JSON.stringify(users));}
-function show(){
-let m=document.getElementById('main');
-if(cur){
-let u=users.find(x=>x.user==cur);
-if(!u){cur='';localStorage.removeItem('cur');return show();}
-if(u.status=='pending'){
-m.innerHTML=`<div class="box"><h3>⏳ WAITING...</h3><p>${u.user}, Admin Approval ka Wait karo!</p><button onclick="logout()">Logout</button></div>`;return;
+const ADMIN_USER = "ZISHN";
+const ADMIN_PASS = "CHANGE_THIS_PASSWORD";
+
+const VIP_USER = "123";
+const VIP_PASS = "CHANGE_THIS_PASSWORD";
+
+let publicMembers = 0;
+let vipMembers = 0;
+let isAdmin = false;
+let isVip = false;
+
+function show(id){
+ document.querySelectorAll("section").forEach(
+  s=>s.classList.add("hidden")
+ );
+ document.getElementById(id).classList.remove("hidden");
 }
-m.innerHTML=`<div class="box"><h3>Welcome ${u.user} 🔥</h3><p>Status: ${u.status=='vip'?'👑 VIP':'USER'}</p><p>Coin: ${u.coin||0}</p><button onclick="logout()">Logout</button></div>
-<div class="box"><h3>👑 VIP ZONE</h3>${u.status=='vip'?'<p>🎉 Welcome VIP! Tumhara VIP Access ON hai!</p>':'<p>VIP ke liye Admin se Contact karo!</p>'}</div>`;
-if(u.user=='ZISHAN'){
-let list=users.map((x,i)=>`<div class="card">${x.user} - ${x.status} - Coin:${x.coin||0} <br><button onclick="approve(${i})">✅ Approve / VIP</button> <button onclick="del(${i})">❌ Delete</button></div>`).join('');
-m.innerHTML+=`<div class="box"><h3>🛡️ ADMIN PANEL</h3>${list||'Koi User Nahi'}</div>`;
+
+function joinPublic(){
+ publicMembers++;
+ updateCounts();
 }
-}else{
-m.innerHTML=`<div class="box"><h3>LOGIN</h3><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button onclick="login()">LOGIN</button></div>
-<div class="box"><h3>REGISTER</h3><input id="ru" placeholder="New Username"><input id="rp" type="password" placeholder="New Password"><button onclick="reg()">REGISTER</button></div>
-<p class="small">Admin se Approval ke baad hi Login hoga</p>`;
+
+function vipLogin(){
+ const u=document.getElementById("vipUser").value;
+ const p=document.getElementById("vipPass").value;
+
+ if(u===VIP_USER && p===VIP_PASS){
+  isVip=true;
+  vipMembers++;
+  document.getElementById("vipLogin").classList.add("hidden");
+  document.getElementById("vipArea").classList.remove("hidden");
+  updateCounts();
+ }else{
+  document.getElementById("vipMessage").innerText="Wrong Login Details!";
+ }
 }
+
+function adminLogin(){
+ const u=document.getElementById("adminUser").value;
+ const p=document.getElementById("adminPass").value;
+
+ if(u===ADMIN_USER && p===ADMIN_PASS){
+  isAdmin=true;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  updateCounts();
+ }else{
+  document.getElementById("adminMessage").innerText="Wrong Admin Login!";
+ }
 }
-function reg(){
-let u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value.trim();
-if(!u||!p)return alert('Sab Bharo!');
-if(users.find(x=>x.user==u))return alert('Ye naam pehle se hai!');
-users.push({user:u,pass:p,status:'pending',coin:0});save();alert('Register Ho Gaya! Admin Approval ka Wait Karo!');show();
+
+function addPost(){
+ if(!isAdmin)return;
+
+ const text=document.getElementById("postText").value;
+ const file=document.getElementById("postFile").files[0];
+ const channel=document.getElementById("postChannel").value;
+ const container=document.getElementById(
+  channel==="public"?"publicPosts":"vipPosts"
+ );
+
+ const post=document.createElement("div");
+ post.className="post";
+
+ if(text){
+  const p=document.createElement("p");
+  p.textContent=text;
+  post.appendChild(p);
+ }
+
+ if(file){
+  const url=URL.createObjectURL(file);
+  if(file.type.startsWith("image/")){
+   const img=document.createElement("img");
+   img.src=url;
+   post.appendChild(img);
+  }else if(file.type.startsWith("video/")){
+   const video=document.createElement("video");
+   video.src=url;
+   video.controls=true;
+   post.appendChild(video);
+  }
+ }
+
+ if(!text && !file)return;
+
+ container.prepend(post);
+ document.getElementById("postText").value="";
+ document.getElementById("postFile").value="";
 }
-function login(){
-let u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value.trim();
-if(u=='ZISHAN'&&p=='80845449'){
-if(!users.find(x=>x.user=='ZISHAN')){users.push({user:'ZISHAN',pass:'80845449',status:'vip',coin:1000});save();}
-cur='ZISHAN';localStorage.setItem('cur',cur);show();return;
+
+function updateCounts(){
+ document.getElementById("publicCount").innerText=publicMembers;
+ document.getElementById("vipCount").innerText=vipMembers;
+ document.getElementById("adminPublicCount").innerText=publicMembers;
+ document.getElementById("adminVipCount").innerText=vipMembers;
 }
-let f=users.find(x=>x.user==u&&x.pass==p);
-if(!f)return alert('Galat Username / Password!');
-if(f.status=='pending')return alert('Abhi Approval Nahi Mila!');
-cur=u;localStorage.setItem('cur',cur);show();
-}
-function logout(){cur='';localStorage.removeItem('cur');show();}
-function approve(i){users[i].status='vip';users[i].coin=100;save();show();}
-function del(i){users.splice(i,1);save();show();}
-show();
 </script>
-</div>
 </body>
 </html>
