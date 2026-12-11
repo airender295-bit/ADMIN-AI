@@ -1,131 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ADMIN-AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMIN AI</title>
 <style>
-*{box-sizing:border-box;-webkit-text-size-adjust:none;touch-action:manipulation}
-body{background:#0b1220;color:white;font-family:Arial;padding:15px;margin:0}
-.box{background:#111a2e;padding:18px;border-radius:15px;max-width:420px;margin:auto}
-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#1e2a44;color:white}
-button{width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:white;font-weight:bold;margin-top:8px;cursor:pointer}
-h2{text-align:center} p{text-align:center;color:#aaa;font-size:13px}
-#userPanel,#adminPanel{display:none}
-.userCard{background:#1e2a44;padding:12px;margin:8px 0;border-radius:10px;text-align:left}
-.msg{background:#1e2a44;padding:8px;margin:5px;border-radius:10px}
-.pending{color:#f59e0b} .approved{color:#22c55e}
+body{margin:0;font-family:Arial;background:url('bg.jpg') no-repeat center center fixed;background-size:cover;color:white}
+.overlay{background:rgba(0,0,0,0.75);min-height:100vh;padding:15px}
+.box{background:rgba(255,255,255,0.12);border:1px solid #38bdf8;border-radius:15px;padding:15px;margin:10px 0;backdrop-filter:blur(5px)}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#38bdf8;font-weight:bold;margin-top:5px}
+h2{text-align:center;color:#38bdf8}
+.card{background:rgba(0,0,0,0.6);padding:10px;border-radius:10px;margin:8px 0}
+.small{font-size:12px;color:#cbd5e1;text-align:center}
 </style>
-<script>
-document.addEventListener('gesturestart',function(e){e.preventDefault()});
-document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='0')){e.preventDefault()}});
-</script>
 </head>
 <body>
-<div class="box" id="auth">
-<h2>ADMIN-AI 🤖</h2>
-<p>REGISTER / LOGIN</p>
-<input id="inpName" placeholder="Naam">
-<input id="inpPass" type="password" placeholder="Password">
-<input id="inpUid" placeholder="UID - 9 Digit" inputmode="numeric">
-<button onclick="register()">REGISTER</button>
-<button onclick="login()" style="background:#16a34a">LOGIN</button>
-<p id="msg"></p>
-<hr>
-<button onclick="showAdmin()" style="background:#333">ADMIN LOGIN 👑</button>
+<div class="overlay">
+<h2>⚡ ADMIN AI ⚡</h2>
+<p class="small">NAAM TO SUNA HI HOGA - JETHOLIC</p>
 
-<div class="box" id="userPanel">
-<h2>Welcome <span id="uname"></span> 👋</h2>
-<p id="statusLine" class="pending">⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega</p>
-<div id="adminReplyArea" style="display:none;background:#14532d;padding:12px;border-radius:10px;text-align:center">
-<b>Admin ka Reply:</b><br><span id="adminReplyText"></span><br><br>
-<a href="https://t.me/+YOUR_VIP_LINK" target="_blank"><button style="background:#0088cc">JOIN VIP CHANNEL ✈️</button></a>
-</div>
-<p>Admin ko Message bhejo:</p>
-<input id="userMsg" placeholder="Admin ko message likho...">
-<button onclick="sendToAdmin()" style="background:#f59e0b">SEND TO ADMIN</button>
-<p id="userMsgStatus"></p>
-<button onclick="logout()" style="background:#dc2626">LOGOUT</button>
-</div>
-
-<div class="box" id="adminPanel">
-<h2>ADMIN PANEL 👑</h2>
-<p>Admin: ZISHAN</p>
-<div id="userList"></div>
-<button onclick="logout()" style="background:#dc2626">LOGOUT</button>
-</div>
+<div id="main"></div>
 
 <script>
-function getUsers(){try{return JSON.parse(localStorage.getItem("users_final")||"{}")}catch(e){return {}}}
-function saveUsers(u){localStorage.setItem("users_final",JSON.stringify(u))}
-function register(){
-var n=document.getElementById("inpName").value.trim();
-var p=document.getElementById("inpPass").value.trim();
-var u=document.getElementById("inpUid").value.trim();
-if(!n||!p||!u){document.getElementById("msg").innerText="Sab bharo!";return}
-if(u.length!==9){document.getElementById("msg").innerText="UID 9 Digit ka hona chahiye! Abhi "+u.length+" digit hai";return}
-var users=getUsers(); users[u]={name:n,pass:p,status:"pending",msgFromUser:"",reply:""};
-saveUsers(users);
-document.getElementById("msg").innerText="✅ REGISTER Ho Gaya! ⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega";
+let users=JSON.parse(localStorage.getItem('users')||'[]');
+let cur=localStorage.getItem('cur')||'';
+function save(){localStorage.setItem('users',JSON.stringify(users));}
+function show(){
+let m=document.getElementById('main');
+if(cur){
+let u=users.find(x=>x.user==cur);
+if(!u){cur='';localStorage.removeItem('cur');return show();}
+if(u.status=='pending'){
+m.innerHTML=`<div class="box"><h3>⏳ WAITING...</h3><p>${u.user}, Admin Approval ka Wait karo!</p><button onclick="logout()">Logout</button></div>`;return;
+}
+m.innerHTML=`<div class="box"><h3>Welcome ${u.user} 🔥</h3><p>Status: ${u.status=='vip'?'👑 VIP':'USER'}</p><p>Coin: ${u.coin||0}</p><button onclick="logout()">Logout</button></div>
+<div class="box"><h3>👑 VIP ZONE</h3>${u.status=='vip'?'<p>🎉 Welcome VIP! Tumhara VIP Access ON hai!</p>':'<p>VIP ke liye Admin se Contact karo!</p>'}</div>`;
+if(u.user=='ZISHAN'){
+let list=users.map((x,i)=>`<div class="card">${x.user} - ${x.status} - Coin:${x.coin||0} <br><button onclick="approve(${i})">✅ Approve / VIP</button> <button onclick="del(${i})">❌ Delete</button></div>`).join('');
+m.innerHTML+=`<div class="box"><h3>🛡️ ADMIN PANEL</h3>${list||'Koi User Nahi'}</div>`;
+}
+}else{
+m.innerHTML=`<div class="box"><h3>LOGIN</h3><input id="lu" placeholder="Username"><input id="lp" type="password" placeholder="Password"><button onclick="login()">LOGIN</button></div>
+<div class="box"><h3>REGISTER</h3><input id="ru" placeholder="New Username"><input id="rp" type="password" placeholder="New Password"><button onclick="reg()">REGISTER</button></div>
+<p class="small">Admin se Approval ke baad hi Login hoga</p>`;
+}
+}
+function reg(){
+let u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value.trim();
+if(!u||!p)return alert('Sab Bharo!');
+if(users.find(x=>x.user==u))return alert('Ye naam pehle se hai!');
+users.push({user:u,pass:p,status:'pending',coin:0});save();alert('Register Ho Gaya! Admin Approval ka Wait Karo!');show();
 }
 function login(){
-var p=document.getElementById("inpPass").value.trim();
-var u=document.getElementById("inpUid").value.trim();
-var users=getUsers();
-if(users[u] && users[u].pass===p){
-localStorage.setItem("currentUid",u); showUser(u);
-}else{document.getElementById("msg").innerText="❌ Galat UID / Password! Pehle REGISTER karo";}
+let u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value.trim();
+if(u=='ZISHAN'&&p=='80845449'){
+if(!users.find(x=>x.user=='ZISHAN')){users.push({user:'ZISHAN',pass:'80845449',status:'vip',coin:1000});save();}
+cur='ZISHAN';localStorage.setItem('cur',cur);show();return;
 }
-function showUser(u){
-var users=getUsers(); var me=users[u];
-if(!me) return;
-document.getElementById("auth").style.display="none";
-document.getElementById("userPanel").style.display="block";
-document.getElementById("uname").innerText=me.name;
-if(me.status==="approved"){
-document.getElementById("statusLine").innerText="✅ VIP APPROVED! 🎉";
-document.getElementById("statusLine").className="approved";
-document.getElementById("adminReplyArea").style.display="block";
-document.getElementById("adminReplyText").innerText=me.reply||"VIP Approved!";
-}else{
-document.getElementById("statusLine").innerText="⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega";
-document.getElementById("statusLine").className="pending";
-if(me.reply){document.getElementById("adminReplyArea").style.display="block";document.getElementById("adminReplyText").innerText=me.reply;}
+let f=users.find(x=>x.user==u&&x.pass==p);
+if(!f)return alert('Galat Username / Password!');
+if(f.status=='pending')return alert('Abhi Approval Nahi Mila!');
+cur=u;localStorage.setItem('cur',cur);show();
 }
-}
-function sendToAdmin(){
-var u=localStorage.getItem("currentUid");
-var txt=document.getElementById("userMsg").value.trim();
-if(!txt||!u) return;
-var users=getUsers(); users[u].msgFromUser=txt; saveUsers(users);
-document.getElementById("userMsgStatus").innerText="✅ Message Admin ko bhej diya!";
-document.getElementById("userMsg").value="";
-}
-function showAdmin(){
-var id=prompt("Admin ID dalo:");
-if(!id) return; id=id.trim().toUpperCase();
-var ps=prompt("Admin Password dalo:");
-if(!ps) return; ps=ps.trim();
-if(id==="ZISHAN" && ps==="80845449"){
-document.getElementById("auth").style.display="none";
-document.getElementById("adminPanel").style.display="block";
-renderAdmin();
-}else{alert("Galat Admin ID / Password! ID: ZISHAN, Pass: 80845449");}
-}
-function renderAdmin(){
-var users=getUsers(); var html="";
-for(var uid in users){
-var u=users[uid];
-html+="<div class='userCard'><b>"+u.name+"</b> | UID: "+uid+"<br>Status: "+u.status+"<br>User Msg: "+(u.msgFromUser||"Koi msg nahi")+"<br><button onclick=\"approve('"+uid+"')\" style='background:#16a34a'>✅ TICK - VIP APPROVE</button><button onclick=\"replyUser('"+uid+"')\" style='background:#f59e0b'>💬 REPLY + VIP LINK</button></div>";
-}
-document.getElementById("userList").innerHTML=html||"Abhi koi Register nahi hai";
-}
-function approve(uid){var users=getUsers(); users[uid].status="approved"; users[uid].reply="VIP Approved! JOIN dabao"; saveUsers(users); renderAdmin(); alert("VIP Approve Ho Gaya!");}
-function replyUser(uid){
-var msg=prompt("Reply + VIP Link likho:");
-if(!msg) return;
-var users=getUsers(); users[uid].reply=msg; users[uid].status="approved"; saveUsers(users); renderAdmin(); alert("Reply bhej diya!");
-}
-function logout(){localStorage.removeItem("currentUid"); location.reload()}
+function logout(){cur='';localStorage.removeItem('cur');show();}
+function approve(i){users[i].status='vip';users[i].coin=100;save();show();}
+function del(i){users.splice(i,1);save();show();}
+show();
 </script>
+</div>
 </body>
 </html>
