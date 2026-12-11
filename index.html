@@ -5,62 +5,119 @@
 <title>ADMIN-AI</title>
 <style>
 body{background:#0b1220;color:white;font-family:Arial;padding:15px}
-.box{background:#111a2e;padding:18px;border-radius:15px;max-width:400px;margin:auto}
+.box{background:#111a2e;padding:18px;border-radius:15px;max-width:420px;margin:auto}
 input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#1e2a44;color:white;box-sizing:border-box}
 button{width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:white;font-weight:bold;margin-top:8px}
 h2{text-align:center} p{text-align:center;color:#aaa;font-size:13px}
-#chat{display:none}
-#msgs{height:300px;overflow:auto;background:#0b1220;padding:10px;border-radius:10px}
+#userPanel,#adminPanel{display:none}
+.userCard{background:#1e2a44;padding:10px;margin:8px 0;border-radius:10px}
 .msg{background:#1e2a44;padding:8px;margin:5px;border-radius:10px}
+.pending{color:#f59e0b} .approved{color:#22c55e}
+.small{font-size:12px;color:#888}
 </style>
 </head>
 <body>
 <div class="box" id="auth">
 <h2>ADMIN-AI 🤖</h2>
-<p>REGISTER / LOGIN - No Internet Needed</p>
+<p>REGISTER / LOGIN</p>
 <input id="inpName" placeholder="Naam">
 <input id="inpPass" type="password" placeholder="Password">
-<input id="inpUid" placeholder="UID (koi bhi number)">
+<input id="inpUid" placeholder="UID - 9 Digit">
 <button onclick="register()">REGISTER</button>
 <button onclick="login()" style="background:#16a34a">LOGIN</button>
 <p id="msg"></p>
+<hr>
+<button onclick="showAdmin()" style="background:#333">ADMIN LOGIN 👑</button>
 </div>
-<div class="box" id="chat">
+
+<div class="box" id="userPanel">
 <h2>Welcome <span id="uname"></span> 👋</h2>
-<div id="msgs"></div>
-<input id="q" placeholder="Kuch pucho...">
-<button onclick="ask()">SEND</button>
+<p id="statusLine" class="pending">⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega</p>
+<div id="adminReplyArea" style="display:none;background:#14532d;padding:10px;border-radius:10px">
+<b>Admin ka Reply:</b><br><span id="adminReplyText"></span><br><br>
+<a href="https://t.me/+YOUR_VIP_LINK" target="_blank"><button style="background:#0088cc">JOIN VIP CHANNEL ✈️</button></a>
+</div>
+<p>Admin ko Message bhejo:</p>
+<input id="userMsg" placeholder="Admin ko message likho...">
+<button onclick="sendToAdmin()" style="background:#f59e0b">SEND TO ADMIN</button>
+<p id="userMsgStatus"></p>
 <button onclick="logout()" style="background:#dc2626">LOGOUT</button>
 </div>
+
+<div class="box" id="adminPanel">
+<h2>ADMIN PANEL 👑 - ZISHAN</h2>
+<p>Admin: ZISHAN | Pass: 80845449</p>
+<div id="userList"></div>
+<button onclick="logout()" style="background:#dc2626">LOGOUT</button>
+</div>
+
 <script>
-function getUsers(){return JSON.parse(localStorage.getItem("users")||"{}")}
-function saveUsers(u){localStorage.setItem("users",JSON.stringify(u))}
+function getUsers(){return JSON.parse(localStorage.getItem("users2")||"{}")}
+function saveUsers(u){localStorage.setItem("users2",JSON.stringify(u))}
 function register(){
 let n=document.getElementById("inpName").value.trim();
 let p=document.getElementById("inpPass").value.trim();
 let u=document.getElementById("inpUid").value.trim();
 if(!n||!p||!u){document.getElementById("msg").innerText="Sab bharo!";return}
-let users=getUsers(); users[u]={name:n,pass:p}; saveUsers(users);
-document.getElementById("msg").innerText="✅ REGISTER Ho Gaya! Ab LOGIN dabao";
+if(u.length!==9){document.getElementById("msg").innerText="UID 9 Digit ka hona chahiye!";return}
+let users=getUsers(); users[u]={name:n,pass:p,status:"pending",msgFromUser:"",reply:"",vipLink:""};
+saveUsers(users);
+document.getElementById("msg").innerText="✅ REGISTER Ho Gaya! ⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega";
 }
 function login(){
 let p=document.getElementById("inpPass").value.trim();
 let u=document.getElementById("inpUid").value.trim();
 let users=getUsers();
 if(users[u] && users[u].pass===p){
+localStorage.setItem("currentUid",u);
+showUser(u);
+}else{document.getElementById("msg").innerText="❌ Galat UID / Password!"}
+}
+function showUser(u){
+let users=getUsers(); let me=users[u];
 document.getElementById("auth").style.display="none";
-document.getElementById("chat").style.display="block";
-document.getElementById("uname").innerText=users[u].name;
-addMsg("AI: Hello "+users[u].name+"! Pucho kuch bhi");
-}else{document.getElementById("msg").innerText="❌ Galat UID / Password! Pehle REGISTER karo"}
+document.getElementById("userPanel").style.display="block";
+document.getElementById("uname").innerText=me.name;
+if(me.status==="approved"){
+document.getElementById("statusLine").innerText="✅ VIP APPROVED! 🎉";
+document.getElementById("statusLine").className="approved";
+document.getElementById("adminReplyArea").style.display="block";
+document.getElementById("adminReplyText").innerText=me.reply||"VIP Approved! Link se Join karo";
+}else{
+document.getElementById("statusLine").innerText="⏳ PENDING me hai, 24x7 me VIP Add kar diya jayega";
+document.getElementById("statusLine").className="pending";
+if(me.reply){document.getElementById("adminReplyArea").style.display="block";document.getElementById("adminReplyText").innerText=me.reply;}
 }
-function addMsg(t){let m=document.getElementById("msgs");m.innerHTML+="<div class='msg'>"+t+"</div>";m.scrollTop=9999}
-function ask(){
-let v=document.getElementById("q").value;if(!v)return;
-addMsg("Tum: "+v);document.getElementById("q").value="";
-setTimeout(()=>{addMsg("AI: Samajh gaya! Tumne pucha - "+v+". Main ADMIN-AI hu, Local Mode me chal raha hu! 🔥")},500)
 }
-function logout(){location.reload()}
+function sendToAdmin(){
+let u=localStorage.getItem("currentUid"); let txt=document.getElementById("userMsg").value.trim();
+if(!txt)return; let users=getUsers(); users[u].msgFromUser=txt; saveUsers(users);
+document.getElementById("userMsgStatus").innerText="✅ Message Admin ko bhej diya!";
+document.getElementById("userMsg").value="";
+}
+function showAdmin(){
+let id=prompt("Admin ID dalo:"); let ps=prompt("Admin Password dalo:");
+if(id==="ZISHAN" && ps==="80845449"){
+document.getElementById("auth").style.display="none";
+document.getElementById("adminPanel").style.display="block";
+renderAdmin();
+}else{alert("Galat Admin ID / Password!")}
+}
+function renderAdmin(){
+let users=getUsers(); let html="";
+for(let uid in users){
+let u=users[uid];
+html+="<div class='userCard'><b>"+u.name+"</b> | UID: "+uid+"<br>Status: "+u.status+"<br>User Msg: "+(u.msgFromUser||"Koi msg nahi")+"<br><button onclick=\"approve('"+uid+"')\" style='background:#16a34a'>✅ TICK - VIP APPROVE</button><button onclick=\"replyUser('"+uid+"')\" style='background:#f59e0b'>💬 REPLY + VIP LINK BHEJO</button></div>";
+}
+document.getElementById("userList").innerHTML=html||"Abhi koi Register nahi hai";
+}
+function approve(uid){let users=getUsers(); users[uid].status="approved"; users[uid].reply="VIP Approved! Neeche JOIN dabao"; saveUsers(users); renderAdmin(); alert("VIP Approve Ho Gaya!");}
+function replyUser(uid){
+let link=prompt("VIP Channel Link dalo:");
+let msg=prompt("Reply likho:");
+let users=getUsers(); if(link) users[uid].vipLink=link; if(msg) users[uid].reply=msg; users[uid].status="approved"; saveUsers(users); renderAdmin(); alert("Reply bhej diya!");
+}
+function logout(){localStorage.removeItem("currentUid"); location.reload()}
 </script>
 </body>
 </html>
