@@ -18,14 +18,13 @@ h2{text-align:center} p{text-align:center;color:#aaa;font-size:13px}
 <div class="box" id="auth">
 <h2>ADMIN-AI 🤖</h2>
 <p>REGISTER / LOGIN - No Internet Needed</p>
-<input id="name" placeholder="Naam">
-<input id="pass" type="password" placeholder="Password">
-<input id="uid" placeholder="UID (koi bhi number)">
+<input id="inpName" placeholder="Naam">
+<input id="inpPass" type="password" placeholder="Password">
+<input id="inpUid" placeholder="UID (koi bhi number)">
 <button onclick="register()">REGISTER</button>
 <button onclick="login()" style="background:#16a34a">LOGIN</button>
 <p id="msg"></p>
 </div>
-
 <div class="box" id="chat">
 <h2>Welcome <span id="uname"></span> 👋</h2>
 <div id="msgs"></div>
@@ -33,32 +32,33 @@ h2{text-align:center} p{text-align:center;color:#aaa;font-size:13px}
 <button onclick="ask()">SEND</button>
 <button onclick="logout()" style="background:#dc2626">LOGOUT</button>
 </div>
-
 <script>
 function getUsers(){return JSON.parse(localStorage.getItem("users")||"{}")}
 function saveUsers(u){localStorage.setItem("users",JSON.stringify(u))}
 function register(){
-let n=name.value.trim(),p=pass.value.trim(),u=uid.value.trim();
-if(!n||!p||!u){msg.innerText="Sab bharo!";return}
-let users=getUsers();
-users[u]={name:n,pass:p};
-saveUsers(users);
-msg.innerText="✅ REGISTER Ho Gaya! Ab LOGIN dabao";
+let n=document.getElementById("inpName").value.trim();
+let p=document.getElementById("inpPass").value.trim();
+let u=document.getElementById("inpUid").value.trim();
+if(!n||!p||!u){document.getElementById("msg").innerText="Sab bharo!";return}
+let users=getUsers(); users[u]={name:n,pass:p}; saveUsers(users);
+document.getElementById("msg").innerText="✅ REGISTER Ho Gaya! Ab LOGIN dabao";
 }
 function login(){
-let n=name.value.trim(),p=pass.value.trim(),u=uid.value.trim();
+let p=document.getElementById("inpPass").value.trim();
+let u=document.getElementById("inpUid").value.trim();
 let users=getUsers();
 if(users[u] && users[u].pass===p){
-auth.style.display="none";chat.style.display="block";
-uname.innerText=users[u].name;
+document.getElementById("auth").style.display="none";
+document.getElementById("chat").style.display="block";
+document.getElementById("uname").innerText=users[u].name;
 addMsg("AI: Hello "+users[u].name+"! Pucho kuch bhi");
-}else{msg.innerText="❌ Galat UID / Password! Pehle REGISTER karo"}
+}else{document.getElementById("msg").innerText="❌ Galat UID / Password! Pehle REGISTER karo"}
 }
-function addMsg(t){msgs.innerHTML+="<div class='msg'>"+t+"</div>";msgs.scrollTop=9999}
+function addMsg(t){let m=document.getElementById("msgs");m.innerHTML+="<div class='msg'>"+t+"</div>";m.scrollTop=9999}
 function ask(){
-let v=q.value;if(!v)return;
-addMsg("Tum: "+v);q.value="";
-setTimeout(()=>{addMsg("AI: Samajh gaya! Tumne pucha - "+v+". Main ADMIN-AI hu, Local Mode me chal raha hu, isliye fast hu! 🔥")},500)
+let v=document.getElementById("q").value;if(!v)return;
+addMsg("Tum: "+v);document.getElementById("q").value="";
+setTimeout(()=>{addMsg("AI: Samajh gaya! Tumne pucha - "+v+". Main ADMIN-AI hu, Local Mode me chal raha hu! 🔥")},500)
 }
 function logout(){location.reload()}
 </script>
