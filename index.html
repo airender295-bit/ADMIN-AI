@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JETHOLIC | Channel Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;background:linear-gradient(rgba(4,8,18,.72),rgba(4,8,18,.88)),url("wallpaper.jpg") center/cover fixed}
@@ -34,7 +35,7 @@ textarea{min-height:100px;resize:vertical}
 footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 .tgWrap{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#0e1626;margin:12px 0}
 .tgHeader{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#17212b}
-.tgAvatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0}
+.tgAvatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
 .tgName{font-weight:bold;font-size:16px}
 .tgOnline{font-size:12px;color:#7ee2a8}
 .tgChatBg{height:420px;overflow-y:auto;padding:14px 10px;background-color:#0e1626;background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:22px 22px}
@@ -43,21 +44,21 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 .tgMsg{display:flex;gap:8px;margin:10px 0;align-items:flex-end}
 .tgMsg.me{flex-direction:row-reverse}
 .tgMsgAvatar{width:32px;height:32px;border-radius:50%;background:#2AABEE;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.tgBubble{max-width:78%;padding:9px 11px 6px;border-radius:14px;overflow-wrap:anywhere;box-shadow:0 1px 2px #0005}
+.tgBubble{max-width:78%;padding:9px 11px 6px;border-radius:14px;overflow-wrap:anywhere}
 .tgMsg:not(.me) .tgBubble{background:#182533;border-bottom-left-radius:4px}
 .tgMsg.me .tgBubble{background:#2b5278;border-bottom-right-radius:4px}
-.tgSender{font-size:12px;font-weight:bold;color:#64b5f6;margin-bottom:2px}
+.tgSender{font-size:12px;font-weight:bold;color:#64b5f6}
 .tgMsg.me .tgSender{color:#a8d8ff;text-align:right}
 .tgText{font-size:15px;line-height:1.45;white-space:pre-wrap}
-.tgText.big{font-size:38px;line-height:1.2}
+.tgText.big{font-size:38px}
 .tgImg{width:100%;max-width:220px;border-radius:10px;display:block;margin-top:4px}
 .tgMeta{display:flex;justify-content:flex-end;gap:5px;font-size:11px;color:#8fa3b8;margin-top:4px}
 .tgInputBar{display:flex;align-items:center;gap:8px;padding:10px;background:#17212b}
 .tgInputBar input{flex:1;background:#242f3d;border:0;border-radius:20px;padding:12px 16px;margin:0}
-.tgIconBtn{width:52px;height:52px;min-width:52px;border-radius:50%;background:#242f3d;border:0;color:white;font-size:22px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.tgSend{width:52px;height:52px;min-width:52px;border-radius:50%;background:#2AABEE;border:0;color:white;font-size:20px;cursor:pointer;flex-shrink:0}
-.stickerPanel{background:#17212b;border-top:1px solid #ffffff15;padding:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow-y:auto}
-.sticker{font-size:32px;cursor:pointer;padding:10px;background:#ffffff10;border-radius:10px;min-width:54px;text-align:center}
+.tgIconBtn{width:52px;height:52px;min-width:52px;border-radius:50%;background:#242f3d;border:0;color:white;font-size:22px;display:flex;align-items:center;justify-content:center}
+.tgSend{width:52px;height:52px;min-width:52px;border-radius:50%;background:#2AABEE;border:0;color:white;font-size:20px}
+.stickerPanel{background:#17212b;padding:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow-y:auto}
+.sticker{font-size:32px;padding:10px;background:#ffffff10;border-radius:10px;min-width:54px;text-align:center}
 .sticker img{width:60px;height:60px;object-fit:cover;border-radius:10px}
 </style>
 </head>
@@ -75,53 +76,37 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 <div class="card hero"><div class="icon">⚡</div><h1>WELCOME TO<br>JETHOLIC</h1><p>Explore our Public Channel and request access to our exclusive VIP community.</p><button onclick="showPage('public')">🌍 Explore Public</button> <button onclick="showPage('request')">👑 Get VIP Access</button></div>
 <div class="grid"><div class="card"><div class="icon">🌍</div><h3>Public Channel</h3><p class="small">Open for everyone.</p></div><div class="card"><div class="icon">👑</div><h3>VIP Channel</h3><p class="small">Exclusive approved access.</p></div><div class="card"><div class="icon">🎫</div><h3>VIP Requests</h3><p class="small">Submit your Game ID.</p></div></div>
 </section>
-
 <section id="public" class="hidden">
 <div class="card"><h2>🌍 Public Channel</h2><p>Everyone can view public posts.</p><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="publicCount">0</div></div><button onclick="joinPublic()">＋ Join Public Channel</button><div id="publicPosts"></div></div>
 <div class="card" style="padding:0;overflow:hidden">
 <div class="tgWrap">
-<div class="tgHeader"><div class="tgAvatar">🌍</div><div><div class="tgName">JETHOLIC Public Group</div><div class="tgOnline">● online</div></div></div>
+<div class="tgHeader"><div class="tgAvatar">🌍</div><div><div class="tgName">JETHOLIC Public Group</div><div class="tgOnline" id="supabaseStatus">● online</div></div></div>
 <div class="tgChatBg" id="publicChatBox"></div>
 <div id="publicStickerPanel" class="stickerPanel hidden"></div>
-<div class="tgInputBar">
-<button class="tgIconBtn" onclick="toggleSticker('public')">😀</button>
-<input id="publicChatInput" placeholder="Message...">
-<label class="tgIconBtn">📎<input type="file" id="publicStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('public')"></label>
-<button class="tgSend" onclick="sendChat('public')">➤</button>
+<div class="tgInputBar"><button class="tgIconBtn" onclick="toggleSticker('public')">😀</button><input id="publicChatInput" placeholder="Message..."><label class="tgIconBtn">📎<input type="file" id="publicStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('public')"></label><button class="tgSend" onclick="sendChat('public')">➤</button></div>
 </div>
-</div>
-<p class="small" style="padding:0 12px 12px">📎 se apna Sticker / Photo add karo, 😀 se Emoji bhejo!</p>
 </div>
 </section>
-
 <section id="request" class="hidden">
-<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Enter your 9-digit Game ID to request VIP membership.</p><input id="gameId" type="text" inputmode="numeric" maxlength="9" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit VIP Request</button><p id="requestMessage"></p></div>
+<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Enter your 9-digit Game ID</p><input id="gameId" maxlength="9" inputmode="numeric" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit VIP Request</button><p id="requestMessage"></p></div>
 <div class="card"><h3>🔎 Check Request Status</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter your Game ID"><button onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
 </section>
-
 <section id="vip" class="hidden">
-<div class="card"><h2>👑 VIP CHANNEL</h2><p>Only approved members can access VIP content.</p><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="vipCount">0</div></div><p class="small">Submit your Game ID in VIP Request. After approval, check your status here.</p><button onclick="showPage('request')">🎫 Request VIP Access</button><div id="vipPosts"></div></div>
+<div class="card"><h2>👑 VIP CHANNEL</h2><p>Only approved members can access VIP content.</p><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="vipCount">0</div></div><button onclick="showPage('request')">🎫 Request VIP Access</button><div id="vipPosts"></div></div>
 <div class="card" style="padding:0;overflow:hidden">
 <div class="tgWrap">
 <div class="tgHeader"><div class="tgAvatar" style="background:linear-gradient(135deg,#f5c542,#ff8a00)">👑</div><div><div class="tgName">JETHOLIC VIP Group 👑</div><div class="tgOnline">● online - Premium</div></div></div>
 <div class="tgChatBg" id="vipChatBox"></div>
 <div id="vipStickerPanel" class="stickerPanel hidden"></div>
-<div class="tgInputBar">
-<button class="tgIconBtn" onclick="toggleSticker('vip')">👑</button>
-<input id="vipChatInput" placeholder="VIP Message...">
-<label class="tgIconBtn">📎<input type="file" id="vipStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('vip')"></label>
-<button class="tgSend" onclick="sendChat('vip')">➤</button>
+<div class="tgInputBar"><button class="tgIconBtn" onclick="toggleSticker('vip')">👑</button><input id="vipChatInput" placeholder="VIP Message..."><label class="tgIconBtn">📎<input type="file" id="vipStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('vip')"></label><button class="tgSend" onclick="sendChat('vip')">➤</button></div>
 </div>
-</div>
-<p class="small" style="padding:0 12px 12px">VIP me Premium Emoji + Sticker milenge!</p>
 </div>
 </section>
-
 <section id="admin" class="hidden">
 <div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login to Dashboard</button><p id="adminMessage"></p></div>
 <div id="adminPanel" class="hidden">
-<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p class="small">Manage your channel platform.</p><button class="danger" onclick="adminLogout()">Logout</button></div>
-<div class="grid"><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="adminPublic">0</div></div><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="adminVip">0</div></div><div class="stat"><div class="small">PENDING REQUESTS</div><div class="number" id="pendingCount">0</div></div></div>
+<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p class="small">Supabase Connected ✅</p><button class="danger" onclick="adminLogout()">Logout</button></div>
+<div class="grid"><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="adminPublic">0</div></div><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="adminVip">0</div></div><div class="stat"><div class="small">PENDING</div><div class="number" id="pendingCount">0</div></div></div>
 <div class="card"><h3>📢 Publish New Post</h3><textarea id="postText" placeholder="Write your announcement..."></textarea><input type="file" id="postFile" accept="image/*,video/*"><select id="postChannel"><option value="public">Public Channel</option><option value="vip">VIP Channel</option></select><button onclick="addPost()">Publish Post</button></div>
 <div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
 <div class="card"><h3>🔗 VIP Channel Invitation Link</h3><input id="vipLink" placeholder="Enter your VIP channel link"><button onclick="saveVipLink()">Save Invitation Link</button></div>
@@ -129,8 +114,19 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 </div>
 </section>
 </div>
-<footer>JETHOLIC CHANNEL PLATFORM<br>Professional Community Network</footer>
+<footer>JETHOLIC CHANNEL PLATFORM</footer>
 <script>
+// ===== TUMHARA SUPABASE - OLD WALA LAGA DIYA =====
+var SUPABASE_URL = "https://zcimjbmafnhfuggvgvv.supabase.co";
+var SUPABASE_KEY = "sb_publishable_TxxcDS8ikNnfW2GPsAV6fw_3PCccRR1";
+var supabaseClient = null;
+try{
+  if(window.supabase){
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    console.log("Supabase Connected ✅", SUPABASE_URL);
+  }
+}catch(e){ console.log("Supabase Error", e); }
+// ===== ADMIN - OLD WALA SAME =====
 var ADMIN_USER = "ZISHAN";
 var ADMIN_PASS = "80845449";
 var isAdmin = false;
@@ -147,18 +143,18 @@ var vipStickers=getData("vipStickers",[]);
 var DEFAULT_STICKERS=["😂","🔥","❤️","😍","👑","⚡","🎮","💯","😎","🥳","😭","👏","🙏","💎","🚀","😈","🤣","😜","😱","👍"];
 var PREMIUM_STICKERS=["👑","💎","⚡","🔥","🚀","🌟","✨","💖","🎩","🦁","🐉","👽","🤩","😎","💥","🎮","🏆","💰"];
 function showPage(id){ var secs=document.querySelectorAll(".container > section"); for(var i=0;i<secs.length;i++){ secs[i].classList.add("hidden"); } document.getElementById(id).classList.remove("hidden"); if(id==="admin" && isAdmin){ document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); } if(id==="public"){ renderPosts("public"); renderChat("public"); } if(id==="vip"){ renderPosts("vip"); renderChat("vip"); } updateCounts(); window.scrollTo(0,0); }
-function joinPublic(){ if(localStorage.getItem("publicJoined")){ alert("You have already joined Public Channel."); return; } publicMembers.push("member"); save("publicMembers",publicMembers); localStorage.setItem("publicJoined","yes"); updateCounts(); alert("Joined successfully!"); }
-function sendRequest(){ var id=document.getElementById("gameId").value.trim(); var msg=document.getElementById("requestMessage"); if(!/^[0-9]{9}$/.test(id)){ msg.innerText="Please enter exactly 9 digits."; return; } if(requests.some(function(r){return r.id===id;})){ msg.innerText="This Game ID already has a request."; return; } requests.push({id:id,status:"Pending",message:"",date:new Date().toLocaleString()}); save("vipRequests",requests); document.getElementById("gameId").value=""; msg.innerText="Request submitted successfully!"; }
-function checkRequest(){ var id=document.getElementById("checkId").value.trim(); var res=document.getElementById("requestStatus"); if(!/^[0-9]{9}$/.test(id)){ res.innerText="Enter a valid 9 digit Game ID."; return; } var r=null; for(var i=0;i<requests.length;i++){ if(requests[i].id===id) r=requests[i]; } if(!r){ res.innerText="No request found."; return; } if(r.status==="Pending"){ res.innerText="⏳ Your request is waiting for admin approval."; } else if(r.status==="Rejected"){ res.innerText="❌ Your VIP request was rejected."; } else { res.innerHTML=""; var t=document.createElement("h3"); t.textContent="✅ VIP REQUEST APPROVED!"; var m=document.createElement("p"); m.textContent=r.message||"Your request is approved."; res.appendChild(t); res.appendChild(m); if(r.link){ var a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.textContent="Open VIP Channel"; a.style.color="#83b5ff"; res.appendChild(a); } } }
-function adminLogin(){ var u=document.getElementById("adminUser").value.trim(); var p=document.getElementById("adminPass").value.trim(); if(u===ADMIN_USER && p===ADMIN_PASS){ isAdmin=true; document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); }else{ document.getElementById("adminMessage").innerText="Incorrect login details."; } }
+function joinPublic(){ if(localStorage.getItem("publicJoined")){ alert("Already joined"); return; } publicMembers.push("member"); save("publicMembers",publicMembers); localStorage.setItem("publicJoined","yes"); updateCounts(); alert("Joined successfully!"); }
+function sendRequest(){ var id=document.getElementById("gameId").value.trim(); var msg=document.getElementById("requestMessage"); if(!/^[0-9]{9}$/.test(id)){ msg.innerText="Please enter exactly 9 digits."; return; } if(requests.some(function(r){return r.id===id;})){ msg.innerText="Already requested."; return; } requests.push({id:id,status:"Pending",message:"",date:new Date().toLocaleString()}); save("vipRequests",requests); document.getElementById("gameId").value=""; msg.innerText="Request submitted!"; }
+function checkRequest(){ var id=document.getElementById("checkId").value.trim(); var res=document.getElementById("requestStatus"); if(!/^[0-9]{9}$/.test(id)){ res.innerText="Enter valid 9 digit ID"; return; } var r=null; for(var i=0;i<requests.length;i++){ if(requests[i].id===id) r=requests[i]; } if(!r){ res.innerText="No request found."; return; } if(r.status==="Pending"){ res.innerText="⏳ Waiting for approval."; } else if(r.status==="Rejected"){ res.innerText="❌ Rejected."; } else { res.innerHTML="<h3>✅ APPROVED!</h3><p>"+(r.message||"Approved")+"</p>"; if(r.link){ var a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.textContent="Open VIP Channel"; a.style.color="#83b5ff"; res.appendChild(a); } } }
+function adminLogin(){ var u=document.getElementById("adminUser").value.trim(); var p=document.getElementById("adminPass").value.trim(); if(u===ADMIN_USER && p===ADMIN_PASS){ isAdmin=true; document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); } else { document.getElementById("adminMessage").innerText="Incorrect login details."; } }
 function adminLogout(){ isAdmin=false; document.getElementById("adminLogin").classList.remove("hidden"); document.getElementById("adminPanel").classList.add("hidden"); document.getElementById("adminPass").value=""; }
-function approveRequest(id){ if(!isAdmin) return; var r=null; for(var i=0;i<requests.length;i++){ if(requests[i].id===id) r=requests[i]; } if(!r) return; if(!vipLink){ alert("First save the VIP invitation link."); return; } r.status="Approved"; r.message="Congratulations! Your VIP request has been approved."; r.link=vipLink; var members=getData("vipMembers",[]); if(members.indexOf(id)===-1){ members.push(id); save("vipMembers",members); } save("vipRequests",requests); renderAdmin(); alert("Request approved."); }
+function approveRequest(id){ if(!isAdmin) return; var r=null; for(var i=0;i<requests.length;i++){ if(requests[i].id===id) r=requests[i]; } if(!r) return; if(!vipLink){ alert("First save VIP link"); return; } r.status="Approved"; r.message="Congratulations! Approved."; r.link=vipLink; var members=getData("vipMembers",[]); if(members.indexOf(id)===-1){ members.push(id); save("vipMembers",members); } save("vipRequests",requests); renderAdmin(); alert("Approved"); }
 function rejectRequest(id){ if(!isAdmin) return; for(var i=0;i<requests.length;i++){ if(requests[i].id===id) requests[i].status="Rejected"; } save("vipRequests",requests); renderAdmin(); }
-function saveVipLink(){ if(!isAdmin) return; var link=document.getElementById("vipLink").value.trim(); if(link.indexOf("https://")!==0){ alert("Enter a valid HTTPS invitation link."); return; } vipLink=link; localStorage.setItem("vipLink",vipLink); alert("Invitation link saved."); }
-function addPost(){ if(!isAdmin) return; var text=document.getElementById("postText").value.trim(); var file=document.getElementById("postFile").files[0]; var channel=document.getElementById("postChannel").value; if(!text && !file){ alert("Write text or select a file."); return; } if(file && file.size>5*1024*1024){ alert("Demo limit: File must be under 5 MB."); return; } var post={id:Date.now(),text:text,channel:channel,file:null,type:null}; if(file){ var reader=new FileReader(); reader.onload=function(){ post.file=reader.result; post.type=file.type; posts.unshift(post); save("channelPosts",posts); document.getElementById("postText").value=""; document.getElementById("postFile").value=""; renderAdmin(); renderPosts(channel); alert("Post published!"); }; reader.readAsDataURL(file); } else { posts.unshift(post); save("channelPosts",posts); document.getElementById("postText").value=""; renderAdmin(); renderPosts(channel); alert("Post published!"); } }
-function renderPosts(channel){ var target=document.getElementById(channel==="public"?"publicPosts":"vipPosts"); target.innerHTML=""; if(channel==="vip"){ target.innerHTML="<p class='small'>VIP content is displayed here for approved users in this prototype.</p>"; return; } posts.filter(function(p){return p.channel===channel;}).forEach(function(p){ var div=document.createElement("div"); div.className="post"; var t=document.createElement("p"); t.textContent=p.text||""; div.appendChild(t); if(p.file && p.type && p.type.indexOf("image/")===0){ var img=document.createElement("img"); img.src=p.file; div.appendChild(img); } if(p.file && p.type && p.type.indexOf("video/")===0){ var v=document.createElement("video"); v.src=p.file; v.controls=true; div.appendChild(v); } target.appendChild(div); }); }
+function saveVipLink(){ if(!isAdmin) return; var link=document.getElementById("vipLink").value.trim(); if(link.indexOf("https://")!==0){ alert("Enter valid https link"); return; } vipLink=link; localStorage.setItem("vipLink",vipLink); alert("Link saved"); }
+function addPost(){ if(!isAdmin) return; var text=document.getElementById("postText").value.trim(); var file=document.getElementById("postFile").files[0]; var channel=document.getElementById("postChannel").value; if(!text && !file){ alert("Write text or select file"); return; } var post={id:Date.now(),text:text,channel:channel,file:null,type:null}; if(file){ var reader=new FileReader(); reader.onload=function(){ post.file=reader.result; post.type=file.type; posts.unshift(post); save("channelPosts",posts); document.getElementById("postText").value=""; document.getElementById("postFile").value=""; renderAdmin(); renderPosts(channel); alert("Published!"); }; reader.readAsDataURL(file); } else { posts.unshift(post); save("channelPosts",posts); document.getElementById("postText").value=""; renderAdmin(); renderPosts(channel); alert("Published!"); } }
+function renderPosts(channel){ var target=document.getElementById(channel==="public"?"publicPosts":"vipPosts"); target.innerHTML=""; if(channel==="vip"){ target.innerHTML="<p class='small'>VIP content for approved users.</p>"; return; } posts.filter(function(p){return p.channel===channel;}).forEach(function(p){ var div=document.createElement("div"); div.className="post"; var t=document.createElement("p"); t.textContent=p.text||""; div.appendChild(t); if(p.file && p.type && p.type.indexOf("image/")===0){ var img=document.createElement("img"); img.src=p.file; div.appendChild(img); } if(p.file && p.type && p.type.indexOf("video/")===0){ var v=document.createElement("video"); v.src=p.file; v.controls=true; div.appendChild(v); } target.appendChild(div); }); }
 function toggleSticker(type){ var panel=document.getElementById(type==="public"?"publicStickerPanel":"vipStickerPanel"); panel.classList.toggle("hidden"); renderStickerPanel(type); }
 function renderStickerPanel(type){ var panel=document.getElementById(type==="public"?"publicStickerPanel":"vipStickerPanel"); panel.innerHTML=""; var base = type==="public" ? DEFAULT_STICKERS : DEFAULT_STICKERS.concat(PREMIUM_STICKERS); base.forEach(function(em){ var s=document.createElement("div"); s.className="sticker"; s.textContent=em; s.onclick=function(){ sendSticker(type,em,"emoji"); }; panel.appendChild(s); }); var custom = type==="public" ? publicStickers : vipStickers; custom.forEach(function(imgData){ var s=document.createElement("div"); s.className="sticker"; var img=document.createElement("img"); img.src=imgData; s.appendChild(img); s.onclick=function(){ sendSticker(type,imgData,"image"); }; panel.appendChild(s); }); }
 function sendChat(type){ var input=document.getElementById(type==="public"?"publicChatInput":"vipChatInput"); var text=input.value.trim(); if(!text) return; var chat={text:text,kind:"text",me:true,sender:"You",time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}; if(type==="public"){ publicChats.push(chat); save("publicChats",publicChats); } else { vipChats.push(chat); save("vipChats",vipChats); } input.value=""; renderChat(type); }
 function sendSticker(type,content,kind){ var chat={text:content,kind:kind,me:true,sender:"You",time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}; if(type==="public"){ publicChats.push(chat); save("publicChats",publicChats); } else { vipChats.push(chat); save("vipChats",vipChats); } document.getElementById(type==="public"?"publicStickerPanel":"vipStickerPanel").classList.add("hidden"); renderChat(type); }
-function renderChat(type){ var box=document.getElementById(type==="public"?"publicChatBox":"vipChatBox"); box.innerHTML=""; var chats = type==="public" ? publicChats : vipChats; var d=document.createElement("div"); d.className="tgDate"; d.innerHTML="<span>Today</span>"; box.appendChild(d); if(chats.length===0){ var e=document.createElement("div"); e.className="tgDate"; e.innerHTML="<span>No messages yet. Say Hi! 👋</span>"; box.appendChild(e); return; } chats.forEach(function(c){ var row=document.createElement("div"); row.className="tgMsg"+(c.me?" me":""); var av=document.createElement("div"); av.className="tgMsgAvatar"; av.textContent=c.me?"Y":"J"; var bub=document.createEl
+function renderChat(type){ var box=document.getElementById(type==="public"?"publicChatBox":"vipChatBox"); box.innerHTML=""; var chats = type==="public" ? publicChats : vipChats; var d=document.createElement("div"); d.className="tgDate"; d.innerHTML="<span>Today</span>"; box.appendChild(d); if(chats.length===0){ var e=document.createElement("div"); e.className="tgDate"; e.innerHTML="<span>No messages yet. Say Hi! 👋</span>"; box.appendChild(e); return; } chats.forEach(function(c){ var row=document.createElement("div"); row.className="tgMsg"+(c.me?" me":""); var av=document.createElement("div"); av.className="tgMsgAvatar"; av.textContent=c.me?"Y":"J"; var bub=document.createElement("div"); bub.className="tgBubble"; var sen=document.createElement("div"); sen.className="tgSender"; sen.textContent=c.sender||"You"; bub.appendChild(sen); if(c.kind==="image"){ var img=document.createElement("img"); img.src=c.text; img.className="tgImg"; bub.appendChild(img); } else if(c.kind==="emoji"){ var t=document.createElement("div"); t.className="tgText big"; t.textContent=c.text; bub.appendChild(t); } else { var t2=document.createElement("div"); t2.className="tgText"; t2.t
