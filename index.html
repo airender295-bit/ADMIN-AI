@@ -2,20 +2,20 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>JETHOLIC | Channel Platform</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--blue:#477dff;--glass:rgba(15,22,39,.82);--border:rgba(255,255,255,.13)}
-body{margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;background:linear-gradient(rgba(4,8,18,.72),rgba(4,8,18,.88)),url("wallpaper.jpg") center/cover fixed}
-header{padding:22px 15px;text-align:center;background:rgba(8,12,25,.85);border-bottom:1px solid var(--border)}
+body{margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;background:linear-gradient(rgba(4,8,18,.72),rgba(4,8,18,.88)),url("wallpaper.jpg") center/cover fixed;touch-action:manipulation;overflow-x:hidden}
+header{padding:22px 15px;text-align:center;background:rgba(8,12,25,.85);border-bottom:1px solid var(--border);position:relative;z-index:5}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#58a4ff,#b78aff);-webkit-background-clip:text;color:transparent}
 .subtitle{font-size:11px;color:#aab8d5;margin-top:7px}
-nav{display:flex;gap:9px;padding:12px;justify-content:center;flex-wrap:wrap;background:rgba(10,15,30,.8)}
-button{border:1px solid rgba(255,255,255,.15);padding:12px 16px;border-radius:11px;color:white;font-weight:bold;background:linear-gradient(135deg,#2865ee,#7045d9);cursor:pointer}
-button:active{transform:scale(.96)}
-.container{max-width:850px;margin:auto;padding:16px}
-.card{background:var(--glass);border:1px solid var(--border);border-radius:19px;padding:20px;margin:16px 0;backdrop-filter:blur(16px)}
+nav{display:flex;gap:9px;padding:12px;justify-content:center;flex-wrap:wrap;background:rgba(10,15,30,.9);position:sticky;top:0;z-index:100}
+button{border:1px solid rgba(255,255,255,.15);padding:14px 16px;border-radius:11px;color:white;font-weight:bold;background:linear-gradient(135deg,#2865ee,#7045d9);cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:10;min-height:48px;font-size:15px;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.96);background:linear-gradient(135deg,#3a7bff,#8a5cff)}
+.container{max-width:850px;margin:auto;padding:16px;position:relative;z-index:1}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:19px;padding:20px;margin:16px 0;backdrop-filter:blur(16px);position:relative;z-index:1;pointer-events:auto}
 h2{font-size:21px}h3{color:#91b7ff}
 .hero{text-align:center;padding:35px 15px}
 .hero h1{font-size:35px;margin:10px 0}
@@ -24,7 +24,7 @@ h2{font-size:21px}h3{color:#91b7ff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .stat{background:#ffffff0b;border:1px solid var(--border);padding:16px;border-radius:15px}
 .number{font-size:27px;font-weight:bold;color:#77aaff}
-input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ffffff25;border-radius:10px;background:#10182a;color:white;outline:none}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ffffff25;border-radius:10px;background:#10182a;color:white;outline:none;font-size:16px;pointer-events:auto;position:relative;z-index:10}
 textarea{min-height:100px;resize:vertical}
 .hidden{display:none!important}
 .post{background:#ffffff0d;border:1px solid var(--border);border-radius:14px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
@@ -35,17 +35,12 @@ textarea{min-height:100px;resize:vertical}
 footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 
 /* ===== TELEGRAM STYLE CHAT ===== */
-.tgWrap{border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#0e1626;margin:12px 0}
+.tgWrap{border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#0e1626;margin:12px 0;position:relative;z-index:1}
 .tgHeader{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#17212b}
 .tgAvatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2AABEE,#229ED9);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0}
 .tgName{font-weight:bold;font-size:16px}
 .tgOnline{font-size:12px;color:#7ee2a8}
-.tgChatBg{
-  height:420px;overflow-y:auto;padding:14px 10px;
-  background-color:#0e1626;
-  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size:22px 22px;
-}
+.tgChatBg{height:420px;overflow-y:auto;padding:14px 10px;background-color:#0e1626;background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);background-size:22px 22px;-webkit-overflow-scrolling:touch}
 .tgDate{text-align:center;margin:12px 0}
 .tgDate span{background:#1c2a3a;color:#aab7d0;font-size:11px;padding:5px 12px;border-radius:20px}
 .tgMsg{display:flex;gap:8px;margin:10px 0;align-items:flex-end}
@@ -61,32 +56,33 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 .tgImg{width:100%;max-width:220px;border-radius:10px;display:block;margin-top:4px}
 .tgMeta{display:flex;justify-content:flex-end;gap:5px;align-items:center;font-size:11px;color:#8fa3b8;margin-top:4px}
 .tgMsg.me .tgMeta{color:#a9c6de}
-.tgInputBar{display:flex;align-items:center;gap:8px;padding:10px;background:#17212b}
+.tgInputBar{display:flex;align-items:center;gap:8px;padding:10px;background:#17212b;position:relative;z-index:20}
 .tgInputBar input{flex:1;background:#242f3d;border:0;border-radius:20px;padding:12px 16px;color:white;margin:0}
-.tgIconBtn{width:42px;height:42px;border-radius:50%;background:#242f3d;border:0;color:white;font-size:20px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.tgSend{width:42px;height:42px;border-radius:50%;background:#2AABEE;border:0;color:white;font-size:18px;cursor:pointer;flex-shrink:0}
-.stickerPanel{background:#17212b;border-top:1px solid #ffffff15;padding:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow-y:auto}
-.sticker{font-size:32px;cursor:pointer;padding:6px;background:#ffffff10;border-radius:10px}
+.tgIconBtn{width:48px;height:48px;min-width:48px;border-radius:50%;background:#242f3d;border:0;color:white;font-size:20px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation;pointer-events:auto}
+.tgSend{width:48px;height:48px;min-width:48px;border-radius:50%;background:#2AABEE;border:0;color:white;font-size:18px;cursor:pointer;flex-shrink:0;touch-action:manipulation}
+.stickerPanel{background:#17212b;border-top:1px solid #ffffff15;padding:10px;display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow-y:auto;position:relative;z-index:20}
+.sticker{font-size:32px;cursor:pointer;padding:10px;background:#ffffff10;border-radius:10px;min-width:52px;min-height:52px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .sticker img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.sticker:active{background:#2AABEE}
 </style>
 </head>
 <body>
 <header><div class="logo">⚡ JETHOLIC</div><div class="subtitle">PREMIUM CHANNEL NETWORK</div></header>
 <nav>
-<button onclick="showPage('home')">🏠 Home</button>
-<button onclick="showPage('public')">🌍 Public</button>
-<button onclick="showPage('vip')">👑 VIP</button>
-<button onclick="showPage('request')">🎫 VIP Request</button>
-<button onclick="showPage('admin')">⚙️ Admin</button>
+<button type="button" onclick="showPage('home')">🏠 Home</button>
+<button type="button" onclick="showPage('public')">🌍 Public</button>
+<button type="button" onclick="showPage('vip')">👑 VIP</button>
+<button type="button" onclick="showPage('request')">🎫 VIP Request</button>
+<button type="button" onclick="showPage('admin')">⚙️ Admin</button>
 </nav>
 <div class="container">
 <section id="home">
-<div class="card hero"><div class="icon">⚡</div><h1>WELCOME TO<br>JETHOLIC</h1><p>Explore our Public Channel and request access to our exclusive VIP community.</p><button onclick="showPage('public')">🌍 Explore Public</button><button onclick="showPage('request')">👑 Get VIP Access</button></div>
+<div class="card hero"><div class="icon">⚡</div><h1>WELCOME TO<br>JETHOLIC</h1><p>Explore our Public Channel and request access to our exclusive VIP community.</p><button type="button" onclick="showPage('public')">🌍 Explore Public</button><button type="button" onclick="showPage('request')">👑 Get VIP Access</button></div>
 <div class="grid"><div class="card"><div class="icon">🌍</div><h3>Public Channel</h3><p class="small">Open for everyone.</p></div><div class="card"><div class="icon">👑</div><h3>VIP Channel</h3><p class="small">Exclusive approved access.</p></div><div class="card"><div class="icon">🎫</div><h3>VIP Requests</h3><p class="small">Submit your Game ID.</p></div></div>
 </section>
 
 <section id="public" class="hidden">
-<div class="card"><h2>🌍 Public Channel</h2><p>Everyone can view public posts.</p><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="publicCount">0</div></div><button onclick="joinPublic()">＋ Join Public Channel</button><div id="publicPosts"></div></div>
+<div class="card"><h2>🌍 Public Channel</h2><p>Everyone can view public posts.</p><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="publicCount">0</div></div><button type="button" onclick="joinPublic()">＋ Join Public Channel</button><div id="publicPosts"></div></div>
 
 <div class="card" style="padding:0;overflow:hidden">
 <div class="tgWrap">
@@ -94,10 +90,10 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 <div class="tgChatBg" id="publicChatBox"></div>
 <div id="publicStickerPanel" class="stickerPanel hidden"></div>
 <div class="tgInputBar">
-<button class="tgIconBtn" onclick="toggleSticker('public')">😀</button>
+<button type="button" class="tgIconBtn" onclick="toggleSticker('public')">😀</button>
 <input id="publicChatInput" placeholder="Message..." onkeydown="if(event.key==='Enter')sendChat('public')">
 <label class="tgIconBtn" style="cursor:pointer">📎<input type="file" id="publicStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('public')"></label>
-<button class="tgSend" onclick="sendChat('public')">➤</button>
+<button type="button" class="tgSend" onclick="sendChat('public')">➤</button>
 </div>
 </div>
 <p class="small" style="padding:0 12px 12px">📎 se apna Sticker / Photo add karo, 😀 se Emoji bhejo!</p>
@@ -105,12 +101,12 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 </section>
 
 <section id="request" class="hidden">
-<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Enter your 9-digit Game ID to request VIP membership.</p><input id="gameId" type="text" inputmode="numeric" maxlength="9" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit VIP Request</button><p id="requestMessage"></p></div>
-<div class="card"><h3>🔎 Check Request Status</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter your Game ID"><button onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
+<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Enter your 9-digit Game ID to request VIP membership.</p><input id="gameId" type="text" inputmode="numeric" maxlength="9" placeholder="Enter 9 Digit Game ID"><button type="button" onclick="sendRequest()">Submit VIP Request</button><p id="requestMessage"></p></div>
+<div class="card"><h3>🔎 Check Request Status</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter your Game ID"><button type="button" onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
 </section>
 
 <section id="vip" class="hidden">
-<div class="card"><h2>👑 VIP CHANNEL</h2><p>Only approved members can access VIP content.</p><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="vipCount">0</div></div><p class="small">Submit your Game ID in VIP Request. After approval, check your status here.</p><button onclick="showPage('request')">🎫 Request VIP Access</button><div id="vipPosts"></div></div>
+<div class="card"><h2>👑 VIP CHANNEL</h2><p>Only approved members can access VIP content.</p><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="vipCount">0</div></div><p class="small">Submit your Game ID in VIP Request. After approval, check your status here.</p><button type="button" onclick="showPage('request')">🎫 Request VIP Access</button><div id="vipPosts"></div></div>
 
 <div class="card" style="padding:0;overflow:hidden">
 <div class="tgWrap">
@@ -118,10 +114,10 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 <div class="tgChatBg" id="vipChatBox"></div>
 <div id="vipStickerPanel" class="stickerPanel hidden"></div>
 <div class="tgInputBar">
-<button class="tgIconBtn" onclick="toggleSticker('vip')">👑</button>
+<button type="button" class="tgIconBtn" onclick="toggleSticker('vip')">👑</button>
 <input id="vipChatInput" placeholder="VIP Message..." onkeydown="if(event.key==='Enter')sendChat('vip')">
 <label class="tgIconBtn" style="cursor:pointer">📎<input type="file" id="vipStickerUpload" accept="image/*" style="display:none" onchange="uploadSticker('vip')"></label>
-<button class="tgSend" onclick="sendChat('vip')">➤</button>
+<button type="button" class="tgSend" onclick="sendChat('vip')">➤</button>
 </div>
 </div>
 <p class="small" style="padding:0 12px 12px">VIP me Premium Emoji + Sticker milenge!</p>
@@ -129,13 +125,13 @@ footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 </section>
 
 <section id="admin" class="hidden">
-<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login to Dashboard</button><p id="adminMessage"></p></div>
+<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button type="button" onclick="adminLogin()">Login to Dashboard</button><p id="adminMessage"></p></div>
 <div id="adminPanel" class="hidden">
-<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p class="small">Manage your channel platform.</p><button class="danger" onclick="adminLogout()">Logout</button></div>
+<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p class="small">Manage your channel platform.</p><button type="button" class="danger" onclick="adminLogout()">Logout</button></div>
 <div class="grid"><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="adminPublic">0</div></div><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="adminVip">0</div></div><div class="stat"><div class="small">PENDING REQUESTS</div><div class="number" id="pendingCount">0</div></div></div>
-<div class="card"><h3>📢 Publish New Post</h3><textarea id="postText" placeholder="Write your announcement..."></textarea><input type="file" id="postFile" accept="image/*,video/*"><select id="postChannel"><option value="public">Public Channel</option><option value="vip">VIP Channel</option></select><button onclick="addPost()">Publish Post</button></div>
+<div class="card"><h3>📢 Publish New Post</h3><textarea id="postText" placeholder="Write your announcement..."></textarea><input type="file" id="postFile" accept="image/*,video/*"><select id="postChannel"><option value="public">Public Channel</option><option value="vip">VIP Channel</option></select><button type="button" onclick="addPost()">Publish Post</button></div>
 <div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
-<div class="card"><h3>🔗 VIP Channel Invitation Link</h3><input id="vipLink" placeholder="Enter your VIP channel link"><button onclick="saveVipLink()">Save Invitation Link</button></div>
+<div class="card"><h3>🔗 VIP Channel Invitation Link</h3><input id="vipLink" placeholder="Enter your VIP channel link"><button type="button" onclick="saveVipLink()">Save Invitation Link</button></div>
 <div class="card"><h3>🗑️ Manage Posts</h3><div id="adminPosts"></div></div>
 </div>
 </section>
@@ -164,6 +160,7 @@ function showPage(id){
  if(id==="public"){ renderPosts("public"); renderChat("public"); renderStickerPanel("public"); }
  if(id==="vip"){ renderPosts("vip"); renderChat("vip"); renderStickerPanel("vip"); }
  updateCounts();
+ window.scrollTo({top:0, behavior:"smooth"});
 }
 function joinPublic(){
  let joined=localStorage.getItem("publicJoined");
@@ -263,6 +260,7 @@ function renderStickerPanel(type){
  base.forEach(em=>{
   const s=document.createElement("div"); s.className="sticker"; s.textContent=em;
   s.onclick=()=>{ sendSticker(type, em, "emoji"); };
+  s.ontouchstart=()=>{ sendSticker(type, em, "emoji"); };
   panel.appendChild(s);
  });
  const custom = type==="public" ? publicStickers : vipStickers;
@@ -270,26 +268,4 @@ function renderStickerPanel(type){
   const s=document.createElement("div"); s.className="sticker";
   const img=document.createElement("img"); img.src=imgData;
   s.appendChild(img);
-  s.onclick=()=>{ sendSticker(type, imgData, "image"); };
-  panel.appendChild(s);
- });
-}
-function sendChat(type){
- const input=document.getElementById(type==="public"?"publicChatInput":"vipChatInput");
- const text=input.value.trim();
- if(!text) return;
- const isMe = Math.random() > 0.4;
- const chat={ text:text, kind:"text", me:isMe, sender: isMe ? "You" : "JETHOLIC", time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) };
- if(type==="public"){ publicChats.push(chat); save("publicChats", publicChats); } else { vipChats.push(chat); save("vipChats", vipChats); }
- input.value=""; renderChat(type);
-}
-function sendSticker(type, content, kind){
- const chat={ text:content, kind:kind, me:true, sender:"You", time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) };
- if(type==="public"){ publicChats.push(chat); save("publicChats", publicChats); } else { vipChats.push(chat); save("vipChats", vipChats); }
- document.getElementById(type==="public"?"publicStickerPanel":"vipStickerPanel").classList.add("hidden");
- renderChat(type);
-}
-function renderChat(type){
- const box=document.getElementById(type==="public"?"publicChatBox":"vipChatBox");
- box.innerHTML="";
- const chats = type==="public" ? publicChats : vipC
+  s.on
