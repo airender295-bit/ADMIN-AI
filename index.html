@@ -1,61 +1,66 @@
-
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN AI - Supabase</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0f172a;color:white;padding:15px}.top{background:#020617;border-radius:15px;padding:15px}.top h1 span{color:#ef4444}.online{float:right;background:#052e16;color:#22c55e;padding:4px 10px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.card{background:#1e293b;border-radius:12px;padding:16px}.box{background:#020617;border:1px solid #1e293b;border-radius:15px;padding:15px;margin-top:15px}input{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white}button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:8px;background:#ef4444;color:white;font-weight:bold}button.green{background:#22c55e}button.blue{background:#3b82f6}.hidden{display:none}.member{background:#1e293b;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}.tag{padding:2px 8px;border-radius:20px;font-size:11px}.pending{background:#f59e0b;color:black}.approved{background:#22c55e;color:black}.rejected{background:#ef4444}.vip{background:gold;color:black}</style></head>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMIN-AI</title>
+<style>
+body{background:#0b1220;color:white;font-family:Arial;padding:15px}
+.box{background:#111a2e;padding:18px;border-radius:15px;max-width:400px;margin:auto}
+input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#1e2a44;color:white;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb;color:white;font-weight:bold;margin-top:8px}
+h2{text-align:center} p{text-align:center;color:#aaa;font-size:13px}
+#chat{display:none}
+#msgs{height:300px;overflow:auto;background:#0b1220;padding:10px;border-radius:10px}
+.msg{background:#1e2a44;padding:8px;margin:5px;border-radius:10px}
+</style>
+</head>
 <body>
-<div class="top"><span class="online">● ONLINE - SUPABASE LIVE</span><h1><span>‼️</span> ADMIN AI <span>‼️</span></h1><p style="font-size:11px;color:#94a3b8">MEMBER CONTROL SYSTEM - REAL DATABASE</p><div class="grid"><div class="card"><div>👥</div><b>Members</b><p id="totalM">Total: 0</p></div><div class="card"><div>🛡️</div><b>VIP</b><p>UID verification</p></div></div></div>
-<div class="box" id="authBox"><h3>Login / Register</h3><input id="name" placeholder="Apna Naam"><input id="pass" type="password" placeholder="Password"><input id="uid" placeholder="9-digit Game UID" maxlength="9"><button class="green" onclick="register()">REGISTER + SUBMIT UID</button><button class="blue" onclick="login()">LOGIN</button><p style="font-size:11px;color:#94a3b8;margin-top:8px">Admin: ADMIN / ADMIN123</p></div>
-<div class="box hidden" id="userBox"><h3>Hello, <span id="uName"></span></h3><p>UID: <b id="uUid"></b> | Status: <span id="uStatus"></span></p><button onclick="logout()">LOGOUT</button></div>
-<div class="box" id="membersBox"><h3>All Members</h3><div id="membersList">Loading...</div></div>
-<div class="box hidden" id="adminBox" style="border:2px solid #ef4444"><h3>🔐 ADMIN DASHBOARD</h3><div id="adminList"></div></div>
+<div class="box" id="auth">
+<h2>ADMIN-AI 🤖</h2>
+<p>REGISTER / LOGIN - No Internet Needed</p>
+<input id="name" placeholder="Naam">
+<input id="pass" type="password" placeholder="Password">
+<input id="uid" placeholder="UID (koi bhi number)">
+<button onclick="register()">REGISTER</button>
+<button onclick="login()" style="background:#16a34a">LOGIN</button>
+<p id="msg"></p>
+</div>
+
+<div class="box" id="chat">
+<h2>Welcome <span id="uname"></span> 👋</h2>
+<div id="msgs"></div>
+<input id="q" placeholder="Kuch pucho...">
+<button onclick="ask()">SEND</button>
+<button onclick="logout()" style="background:#dc2626">LOGOUT</button>
+</div>
+
 <script>
-const SUPABASE_URL = const SUPABASE_URL = "https://zcimjbmafnhfuggvgv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_TxxcDS8ikNnfW2GPsAV6fw_3PCccRR1";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let current = JSON.parse(localStorage.getItem('adminai_current')||'null');
-async function render(){
-  let {data} = await supabaseClient.from('members').select('*').order('id',{ascending:false});
-  let users = data||[];
-  document.getElementById('totalM').innerText = 'Total: '+users.length+' | Pending: '+users.filter(u=>u.status=='Pending').length;
-  let html='';
-  users.forEach(u=>{
-    let cls = u.status=='Pending'?'pending':u.status=='Approved'?'approved':'rejected';
-    html+=`<div class="member"><b>${u.name}</b> - UID: ${u.uid} <span class="tag ${cls}">${u.status}</span> ${u.vip?'<span class="tag vip">VIP</span>':''}`;
-    if(current && current.name=='ADMIN'){
-      html+=`<br><button class="green" onclick="act(${u.id},'Approved')">Approve</button> <button onclick="act(${u.id},'Rejected')">Reject</button> <button class="blue" onclick="toggleVIP(${u.id},${u.vip})">VIP On/Off</button> <button onclick="ban(${u.id})">Delete</button>`;
-    }
-    html+=`</div>`;
-  });
-  document.getElementById('membersList').innerHTML = html || 'Koi Member nahi';
-  document.getElementById('adminList').innerHTML = html;
-  if(current){
-    document.getElementById('authBox').classList.add('hidden');
-    document.getElementById('userBox').classList.remove('hidden');
-    document.getElementById('uName').innerText=current.name;
-    document.getElementById('uUid').innerText=current.uid;
-    document.getElementById('uStatus').innerText=current.status;
-    if(current.name=='ADMIN') document.getElementById('adminBox').classList.remove('hidden');
-  }
+function getUsers(){return JSON.parse(localStorage.getItem("users")||"{}")}
+function saveUsers(u){localStorage.setItem("users",JSON.stringify(u))}
+function register(){
+let n=name.value.trim(),p=pass.value.trim(),u=uid.value.trim();
+if(!n||!p||!u){msg.innerText="Sab bharo!";return}
+let users=getUsers();
+users[u]={name:n,pass:p};
+saveUsers(users);
+msg.innerText="✅ REGISTER Ho Gaya! Ab LOGIN dabao";
 }
-async function register(){
-  let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim(), u=document.getElementById('uid').value.trim();
-  if(!n||!p) return alert('Naam aur Password likho');
-  if(u.length!=9) return alert('UID 9-digit hona chahiye!');
-  let {error} = await supabaseClient.from('members').insert([{name:n,pass:p,uid:u,status:'Pending'}]);
-  if(error) return alert(error.message);
-  current={name:n,uid:u,status:'Pending'}; localStorage.setItem('adminai_current',JSON.stringify(current)); alert('Register ho gaya! Ab sabke Phone me dikhega!'); render();
+function login(){
+let n=name.value.trim(),p=pass.value.trim(),u=uid.value.trim();
+let users=getUsers();
+if(users[u] && users[u].pass===p){
+auth.style.display="none";chat.style.display="block";
+uname.innerText=users[u].name;
+addMsg("AI: Hello "+users[u].name+"! Pucho kuch bhi");
+}else{msg.innerText="❌ Galat UID / Password! Pehle REGISTER karo"}
 }
-async function login(){
-  let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim();
-  if(n=='ADMIN' && p=='ADMIN123'){ current={name:'ADMIN',uid:'000000000',status:'Approved'}; localStorage.setItem('adminai_current',JSON.stringify(current)); render(); return; }
-  let {data} = await supabaseClient.from('members').select('*').eq('name',n).eq('pass',p).single();
-  if(!data) return alert('Galat Naam ya Password');
-  current=data; localStorage.setItem('adminai_current',JSON.stringify(current)); render();
+function addMsg(t){msgs.innerHTML+="<div class='msg'>"+t+"</div>";msgs.scrollTop=9999}
+function ask(){
+let v=q.value;if(!v)return;
+addMsg("Tum: "+v);q.value="";
+setTimeout(()=>{addMsg("AI: Samajh gaya! Tumne pucha - "+v+". Main ADMIN-AI hu, Local Mode me chal raha hu, isliye fast hu! 🔥")},500)
 }
-function logout(){ localStorage.removeItem('adminai_current'); current=null; location.reload(); }
-async function act(id,s){ await supabaseClient.from('members').update({status:s}).eq('id',id); render(); }
-async function toggleVIP(id,v){ await supabaseClient.from('members').update({vip:!v}).eq('id',id); render(); }
-async function ban(id){ if(confirm('Delete?')){ await supabaseClient.from('members').delete().eq('id',id); render(); } }
-render();
-</script></body></html>
+function logout(){location.reload()}
+</script>
+</body>
+</html>
