@@ -2,195 +2,206 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JETHOLIC - Premium Store & Channel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JETHOLIC | Premium Network</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Arial;background:#0f1622;color:#fff;padding:12px;padding-bottom:30px}
-.top{text-align:center;padding:8px}
-.top h1{margin:0;font-size:32px;letter-spacing:3px}
-.top p{margin:4px;color:#ffcc00;font-size:12px;letter-spacing:2px}
-.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.nav button{border:none;padding:11px 13px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
-.c1{background:#ffcc00}.c2{background:#00c2ff;color:#fff}.c3{background:#a100ff;color:#fff}.c4{background:#ff9800}.c5{background:#00e676}.c6{background:#ff4081;color:#fff}
-.page{display:none}.page.active{display:block}
-.hero{background:#1e2a3a;border-radius:18px;padding:22px;text-align:center}
-.hero h2{font-size:26px;margin:10px 0}
-.btn{border:none;padding:13px 16px;border-radius:20px;font-weight:bold;margin:6px;cursor:pointer;font-size:15px}
-.b-blue{background:#00c2ff;color:#fff}.b-yellow{background:#ffcc00}.b-green{background:#25D366;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.card{background:#1e2a3a;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:130px;object-fit:cover}
-.card-body{padding:10px}
-.card-body h3{margin:0;font-size:16px}
-.card-body p{margin:5px 0;color:#aaa;font-size:12px}
-.price{color:#00e676;font-weight:bold;font-size:16px}
-.small-btn{width:100%;padding:10px;border:none;border-radius:8px;font-weight:bold;margin-top:6px;cursor:pointer}
-.box{background:#1e2a3a;border-radius:16px;padding:16px;margin-top:12px}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:none;font-size:15px;background:#fff;color:#000}
-.badge{background:#ffcc00;color:#000;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
-.sticker-row{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.sticker{flex:0 0 100px;background:#1e2a3a;border-radius:12px;padding:10px;text-align:center;font-size:30px}
+*{box-sizing:border-box}
+body{margin:0;color:white;font-family:Arial,sans-serif;background:linear-gradient(#080d1bd9,#080d1bf0),url("wallpaper.jpg") center/cover fixed}
+header{text-align:center;padding:24px;background:#10182bee;border-bottom:1px solid #ffffff25}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#82adff}
+.sub{font-size:11px;color:#aaa;margin-top:7px}
+nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:13px;background:#10182b;position:sticky;top:0;z-index:5}
+button{background:linear-gradient(135deg,#3277ff,#783bce);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:bold;margin:4px;cursor:pointer;box-shadow:0 5px 15px #0007}
+button:active{transform:scale(.96)}
+.container{max-width:850px;margin:auto;padding:14px}
+.card{background:#151f35ed;border:1px solid #ffffff20;padding:20px;border-radius:17px;margin:15px 0;box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px)}
+.hero{text-align:center;padding:42px 15px}
+.hero h1{font-size:35px;color:#82adff}
+input,textarea,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ffffff30;border-radius:9px;background:#0c1425;color:white}
+textarea{min-height:100px}
+.hidden{display:none!important}
+.count{font-size:29px;color:#80adff;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{padding:16px;background:#ffffff0b;border-radius:13px}
+.post{padding:15px;margin:12px 0;background:#ffffff0b;border-radius:12px;overflow-wrap:anywhere}
+.post img,.post video{width:100%;border-radius:10px;margin-top:10px}
+.small{font-size:12px;color:#aabbd8}
+.success{background:linear-gradient(135deg,#13875d,#0875a0)}
+.danger{background:linear-gradient(135deg,#c52e48,#8c2042)}
+.view-badge{display:inline-block;background:#00000080;padding:5px 10px;border-radius:20px;font-size:12px;margin-top:8px}
+.like-btn{background:#ffffff20!important;font-size:13px;padding:8px 12px!important}
+footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
+a{color:#80adff}
+#preview img,#preview video{width:100%;border-radius:10px;margin-top:10px}
+.tab-btn.active{outline:2px solid #ffcc00}
 </style>
 </head>
 <body>
-<div class="top"><h1>⚡ JETHOLIC</h1><p>PREMIUM STORE • CHANNEL • VIP</p></div>
+<header><div class="logo">⚡ JETHOLIC</div><div class="sub">PREMIUM CHANNEL NETWORK</div></header>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('public')">🌍 Public</button>
+<button onclick="show('video')">🎬 Video</button>
+<button onclick="show('vip')">👑 VIP</button>
+<button onclick="show('request')">🎫 Request</button>
+<button onclick="show('admin')">⚙️ Admin</button>
+</nav>
+<div class="container">
+<section id="home">
+<div class="card hero"><h1>WELCOME TO JETHOLIC</h1><p>Welcome to our premium community network.</p><button onclick="show('public')">🌍 Explore Public</button><button onclick="show('request')">👑 Get VIP Access</button></div>
+<div class="grid"><div class="card">🌍<h3>Public Channel</h3><p class="small">Open for everyone</p></div><div class="card">🎬<h3>Video Channel</h3><p class="small">All Videos - Sab Dekh Sakte Hai</p></div><div class="card">👑<h3>VIP Channel</h3><p class="small">Exclusive access</p></div><div class="card">🎫<h3>VIP Request</h3><p class="small">Apply with Game ID</p></div></div>
+<div class="card"><h3>🔥 LATEST - Sabke Liye</h3><p class="small">Neeche Public + Video dono ka Latest Post yaha dikhega!</p><div id="homePosts"></div></div>
+</section>
 
-<div class="nav">
-<button class="c1" onclick="showPage('home')">🏠 Home</button>
-<button class="c2" onclick="showPage('shop')">🛍️ Shop</button>
-<button class="c2" onclick="showPage('public')">🌐 Public</button>
-<button class="c3" onclick="showPage('vip')">👑 VIP</button>
-<button class="c4" onclick="showPage('request')">🎟️ VIP Request</button>
-<button class="c6" onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
-<button class="c5" onclick="showPage('admin')">⚙️ Admin</button>
-</div>
+<section id="public" class="hidden">
+<div class="card"><h2>🌍 PUBLIC CHANNEL</h2><p>Public Members</p><div class="count" id="publicCount">0</div><button onclick="joinPublic()">＋ Join Channel</button><div id="publicPosts"></div></div>
+</section>
 
-<!-- HOME -->
-<div id="home" class="page active">
-<div class="hero">
-<div style="font-size:45px">⚡</div>
-<h2>WELCOME TO<br>JETHOLIC</h2>
-<p style="color:#ccc">Charger • Pen • Stickers • VIP Channel - Sab Kuch Ek Jagah!</p>
-<button class="btn b-blue" onclick="showPage('shop')">🛍️ Shop Dekho</button>
-<button class="btn b-yellow" onclick="showPage('request')">⭐ VIP Join Karo</button>
-</div>
-<div style="text-align:center;margin:14px 0"><b>🔥 TRENDING STICKERS 🔥</b></div>
-<div class="sticker-row">
-<div class="sticker">🔥<br><small>Fire</small><br><b>₹19</b></div>
-<div class="sticker">⚡<br><small>Power</small><br><b>₹19</b></div>
-<div class="sticker">👑<br><small>King</small><br><b>₹29</b></div>
-<div class="sticker">🎮<br><small>Gaming</small><br><b>₹29</b></div>
-<div class="sticker">😎<br><small>Cool</small><br><b>₹19</b></div>
-</div>
-<div class="grid">
-<div class="card" onclick="showPage('shop')"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"><div class="card-body"><h3>Fast Charger</h3><p>65W Super Fast</p><div class="price">₹499</div></div></div>
-<div class="card" onclick="showPage('shop')"><img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500"><div class="card-body"><h3>JETHOLIC Pen</h3><p>Premium Metal</p><div class="price">₹99</div></div></div>
-</div>
-</div>
+<section id="video" class="hidden">
+<div class="card"><h2>🎬 VIDEO CHANNEL</h2><p class="small">Admin ke saare Photo / Video - Har Member dekh sakta hai!</p>
+<div><button class="tab-btn active" onclick="filterVideo('all',this)">All</button><button class="tab-btn" onclick="filterVideo('video',this)">🎬 Videos Only</button><button class="tab-btn" onclick="filterVideo('image',this)">🖼️ Photos Only</button></div>
+<div id="videoPosts"></div></div>
+</section>
 
-<!-- SHOP -->
-<div id="shop" class="page">
-<h2>🛍️ JETHOLIC SHOP</h2>
-<div id="shopList"></div>
-</div>
+<section id="request" class="hidden">
+<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">अपना 9 अंकों का Game ID डालें।</p><input id="gameId" maxlength="9" inputmode="numeric" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit Request</button><p id="requestMessage"></p></div>
+<div class="card"><h3>🔎 CHECK REQUEST STATUS</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter Game ID"><button onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
+</section>
 
-<!-- PUBLIC -->
-<div id="public" class="page">
-<div class="box" style="text-align:center"><div style="font-size:40px">🌐</div><h2>PUBLIC CHANNEL</h2><p>Daily Updates • Game Tips • Free Stickers</p><button class="btn b-yellow" onclick="showPage('request')">VIP Join Karo</button></div>
-<div class="box">🔥 <b>Today's Update:</b> New Charger Stock Aa Gaya!<br><br>🎮 <b>Game Tip:</b> VIP me Secret Tricks Milte Hai!</div>
-</div>
+<section id="vip" class="hidden">
+<div class="card"><h2>👑 VIP PRIVATE CHANNEL</h2><p class="small">Approved members can enter their Game ID to access VIP content.</p><input id="vipAccessId" maxlength="9" inputmode="numeric" placeholder="Approved 9 Digit Game ID"><button onclick="openVip()">Unlock VIP Channel</button><p id="vipMessage"></p><div id="vipArea" class="hidden"><h3>⭐ VIP MEMBERS AREA</h3><p>VIP Members</p><div class="count" id="vipCount">0</div><div id="vipPosts"></div></div></div>
+</section>
 
-<!-- VIP -->
-<div id="vip" class="page">
-<div class="box" style="text-align:center"><div style="font-size:40px">👑</div><h2>VIP CHANNEL</h2><p>Only Approved Members</p><p>✅ Secret Deals<br>✅ Early Access<br>✅ VIP Stickers Free</p><button class="btn b-yellow" onclick="showPage('request')">Request Bhejo</button></div>
+<section id="admin" class="hidden">
+<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Username"><input id="adminPass" type="password" placeholder="Password"><button onclick="adminLogin()">Login Dashboard</button><p id="adminMessage"></p><p class="small">Username: zishan | Password: 80845449</p></div>
+<div id="adminPanel" class="hidden">
+<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><button class="danger" onclick="adminLogout()">Logout</button></div>
+<div class="grid"><div class="stat">Public Members<div class="count" id="adminPublic">0</div></div><div class="stat">VIP Members<div class="count" id="adminVip">0</div></div><div class="stat">Pending Requests<div class="count" id="pendingCount">0</div></div><div class="stat">Total Views<div class="count" id="totalViews">0</div></div></div>
+<div class="card"><h3>📢 PUBLISH POST - PHOTO / VIDEO</h3><textarea id="postText" placeholder="Write your announcement"></textarea>
+<input type="file" id="postFile" accept="image/*,video/*" onchange="previewFile()"><div id="preview"></div><p class="small">Photo ya Video select karo - 5MB tak chalega. Preview upar dikhega!</p>
+<select id="postChannel"><option value="public">🌍 Public Channel</option><option value="video">🎬 Video Channel</option><option value="vip">👑 VIP Channel</option></select>
+<button onclick="addPost()">📤 Publish Post</button></div>
+<div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
+<div class="card"><h3>🔗 VIP CHANNEL INVITATION LINK</h3><input id="vipLink" placeholder="Paste VIP Channel Link"><button onclick="saveVipLink()">Save Link</button></div>
+<div class="card"><h3>🗑️ MANAGE POSTS</h3><div id="adminPosts"></div></div>
 </div>
-
-<!-- REQUEST -->
-<div id="request" class="page">
-<div class="box"><h2>🎟️ VIP REQUEST</h2>
-<input id="rName" placeholder="Apna Naam">
-<input id="rGame" placeholder="Game ID / Free Fire ID">
-<input id="rPhone" placeholder="WhatsApp Number">
-<button class="btn b-green" style="width:100%" onclick="sendVIP()">WhatsApp Pe Request Bhejo ✅</button>
-<p id="reqMsg" style="color:#00e676;font-weight:bold"></p>
+</section>
 </div>
-<div class="box"><h3>📋 Meri Requests</h3><div id="myReq">Abhi koi request nahi hai.</div></div>
-</div>
-
-<!-- CART -->
-<div id="cart" class="page">
-<div class="box"><h2>🛒 MY CART</h2><div id="cartItems">Cart Khali Hai!</div><h3 id="total">Total: ₹0</h3><button class="btn b-green" style="width:100%" onclick="checkout()">WhatsApp Pe Order Karo</button><button class="btn b-blue" onclick="clearCart()">Cart Clear Karo</button></div>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="page">
-<div class="box"><h2>⚙️ ADMIN PANEL</h2><p>Password: <b>1234</b></p><input id="adminPass" type="password" placeholder="Password"><button class="btn b-yellow" style="width:100%" onclick="adminLogin()">Login</button><p id="adminMsg"></p></div>
-<div id="adminArea" style="display:none">
-<div class="box"><h3>➕ Naya Product Add Karo</h3><input id="pName" placeholder="Product Naam - Jaise Charger"><input id="pPrice" type="number" placeholder="Price - Jaise 499"><input id="pDesc" placeholder="Description"><button class="btn b-green" style="width:100%" onclick="addProduct()">Product Add Karo</button></div>
-<div class="box"><h3>📦 Sab Products</h3><div id="adminProducts"></div></div>
-<div class="box"><h3>🎟️ VIP Requests</h3><div id="adminReq"></div></div>
-<div class="box"><h3>📊 Total Orders: <span id="orderCount">0</span></h3><button class="btn b-blue" onclick="alert('Sab Data Clear Ho Gaya!');localStorage.clear();location.reload()">Sab Data Clear Karo</button></div>
-</div>
-</div>
-
+<footer>JETHOLIC PREMIUM NETWORK<br>© 2026 All Rights Reserved</footer>
 <script>
-let products=[
-{name:"65W Fast Charger",price:499,desc:"Super Fast • Type-C • 1 Year Warranty",img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"},
-{name:"JETHOLIC Premium Pen",price:99,desc:"Metal Body • Smooth Writing",img:"https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500"},
-{name:"JETHOLIC Sticker Pack (10)",price:99,desc:"Waterproof • Cool Designs",img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500"},
-{name:"Type-C Cable 1.5m",price:149,desc:"Fast Charging • Strong",img:"https://images.unsplash.com/photo-1588508065123-287b28e013da?w=500"},
-{name:"Wireless Earbuds",price:799,desc:"Bass • Bluetooth 5.3",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"},
-{name:"Gaming Sticker - Fire",price:29,desc:"Premium Vinyl Sticker",img:"https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500"}
-];
-let cart=JSON.parse(localStorage.getItem('jetholic_cart')||'[]');
-let requests=JSON.parse(localStorage.getItem('jetholic_req')||'[]');
-let savedProducts=JSON.parse(localStorage.getItem('jetholic_products')||'null');
-if(savedProducts){ products=savedProducts; }
+const ADMIN_USER="zishan"; const ADMIN_PASS="80845449";
+let isAdmin=false; let videoFilter='all';
+function getData(k,d){ try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d} }
+function save(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
+let members=getData("publicMembers",[]); let requests=getData("vipRequests",[]); let posts=getData("channelPosts",[]); let vipMembers=getData("vipMembers",[]); let vipLink=localStorage.getItem("vipLink")||"";
+posts.forEach(p=>{ if(p.views===undefined)p.views=0; if(p.likes===undefined)p.likes=0; });
 
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
+function show(id){
+ document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="admin"&&isAdmin)renderAdmin();
+ if(id==="public")renderPosts("public");
+ if(id==="video")renderVideo();
+ if(id==="vip")renderPosts("vip");
+ if(id==="home")renderHome();
+ updateCounts();
 }
-function renderShop(){
-  let h='';
-  products.forEach((p,i)=>{
-    h+='<div class="card" style="margin-bottom:12px"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+' <span class="badge">NEW</span></h3><p>'+p.desc+'</p><div class="price">₹'+p.price+' <del style="color:#999;font-size:13px">₹'+(p.price*2)+'</del></div><button class="small-btn" style="background:#25D366;color:#fff" onclick="buyNow('+i+')">WhatsApp Pe Order</button><button class="small-btn" style="background:#fff" onclick="addToCart('+i+')">🛒 Add To Cart</button></div></div>';
-  });
-  document.getElementById('shopList').innerHTML=h;
-  renderAdminProducts();
+function joinPublic(){ if(localStorage.getItem("publicJoined")){alert("You already joined!");return;} members.push("member"); save("publicMembers",members); localStorage.setItem("publicJoined","yes"); updateCounts(); alert("Successfully joined!"); }
+function sendRequest(){
+ const id=document.getElementById("gameId").value.trim(); const msg=document.getElementById("requestMessage");
+ if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter exactly 9 digits.";return;}
+ if(requests.some(r=>r.id===id)){msg.innerText="Request already submitted.";return;}
+ requests.push({id:id,status:"Pending",date:new Date().toLocaleString()}); save("vipRequests",requests); document.getElementById("gameId").value=""; msg.innerText="Request submitted successfully!"; updateCounts();
 }
-function addToCart(i){ cart.push(products[i]); saveCart(); alert(products[i].name+' Cart me add ho gaya!'); }
-function saveCart(){ localStorage.setItem('jetholic_cart',JSON.stringify(cart)); document.getElementById('cartCount').innerText=cart.length; renderCart(); }
-function renderCart(){
-  if(cart.length===0){ document.getElementById('cartItems').innerHTML='Cart Khali Hai!'; document.getElementById('total').innerText='Total: ₹0'; return; }
-  let h='',t=0;
-  cart.forEach((p,i)=>{ h+='<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #333"><span>'+p.name+'</span><b>₹'+p.price+' <span onclick="removeItem('+i+')" style="color:red;cursor:pointer">❌</span></b></div>'; t+=p.price; });
-  document.getElementById('cartItems').innerHTML=h;
-  document.getElementById('total').innerText='Total: ₹'+t;
+function checkRequest(){
+ const id=document.getElementById("checkId").value.trim(); const out=document.getElementById("requestStatus"); out.innerHTML="";
+ if(!/^[0-9]{9}$/.test(id)){out.innerText="Enter a valid 9 digit ID.";return;}
+ const r=requests.find(x=>x.id===id); if(!r){out.innerText="Request not found.";return}
+ if(r.status==="Pending"){out.innerText="⏳ Waiting for Admin Approval";}
+ else if(r.status==="Rejected"){out.innerText="❌ Request Rejected";}
+ else{ const h=document.createElement("h3"); h.textContent="✅ VIP APPROVED"; const p=document.createElement("p"); p.textContent="Your VIP request has been approved."; out.append(h,p); if(r.link){const a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="OPEN VIP CHANNEL"; out.append(a);} }
 }
-function removeItem(i){ cart.splice(i,1); saveCart(); }
-function clearCart(){ cart=[]; saveCart(); }
-function buyNow(i){ let p=products[i]; window.open('https://wa.me/919876543210?text='+encodeURIComponent('Mujhe chahiye: '+p.name+' - ₹'+p.price),'_blank'); }
-function checkout(){
-  if(cart.length===0){ alert('Cart Khali Hai!'); return; }
-  let msg='Mujhe Order Karna Hai:\n'; cart.forEach(p=>msg+='- '+p.name+' ₹'+p.price+'\n');
-  window.open('https://wa.me/919876543210?text='+encodeURIComponent(msg),'_blank');
-}
-function sendVIP(){
-  let n=document.getElementById('rName').value, g=document.getElementById('rGame').value, ph=document.getElementById('rPhone').value;
-  if(!n||!g){ alert('Naam aur Game ID likho!'); return; }
-  requests.push({name:n,game:g,phone:ph});
-  localStorage.setItem('jetholic_req',JSON.stringify(requests));
-  document.getElementById('reqMsg').innerText='✅ Request Bhej Di Gayi! '+n;
-  document.getElementById('myReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' - '+r.game+'</div>').join('');
-  alert('VIP Request Bhej Di Gayi!');
+function openVip(){
+ const id=document.getElementById("vipAccessId").value.trim(); const msg=document.getElementById("vipMessage");
+ if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter a valid 9 digit ID.";return;}
+ const r=requests.find(x=>x.id===id&&x.status==="Approved"); if(!r){msg.innerText="VIP access not approved.";return;}
+ document.getElementById("vipArea").classList.remove("hidden"); msg.innerText="Welcome to VIP Channel!"; renderPosts("vip");
 }
 function adminLogin(){
-  if(document.getElementById('adminPass').value==='1234'){
-    document.getElementById('adminArea').style.display='block';
-    document.getElementById('adminMsg').innerText='✅ Welcome Admin!';
-    renderAdminReq();
-  } else { alert('Galat Password! Password hai: 1234'); }
+ const u=document.getElementById("adminUser").value; const p=document.getElementById("adminPass").value;
+ if(u===ADMIN_USER&&p===ADMIN_PASS){ isAdmin=true; document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); }
+ else{ document.getElementById("adminMessage").innerText="Wrong Login Details!"; }
 }
-function addProduct(){
-  let n=document.getElementById('pName').value, pr=parseInt(document.getElementById('pPrice').value), d=document.getElementById('pDesc').value||'New Product';
-  if(!n||!pr){ alert('Naam aur Price likho!'); return; }
-  products.push({name:n,price:pr,desc:d,img:'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500'});
-  localStorage.setItem('jetholic_products',JSON.stringify(products));
-  renderShop(); alert('Product Add Ho Gaya!');
+function adminLogout(){ isAdmin=false; document.getElementById("adminLogin").classList.remove("hidden"); document.getElementById("adminPanel").classList.add("hidden"); document.getElementById("adminPass").value=""; }
+function approveRequest(id){ if(!isAdmin)return; if(!vipLink){alert("Save VIP Link first.");return} const r=requests.find(x=>x.id===id); if(!r)return; r.status="Approved"; r.link=vipLink; if(!vipMembers.includes(id))vipMembers.push(id); save("vipRequests",requests); save("vipMembers",vipMembers); renderAdmin(); alert("Approved!"); }
+function rejectRequest(id){ if(!isAdmin)return; const r=requests.find(x=>x.id===id); if(!r)return; r.status="Rejected"; save("vipRequests",requests); renderAdmin(); }
+function saveVipLink(){ if(!isAdmin)return; const link=document.getElementById("vipLink").value.trim(); try{const url=new URL(link); if(url.protocol!=="https:")throw Error();}catch(e){alert("Enter a valid HTTPS link.");return;} vipLink=link; localStorage.setItem("vipLink",vipLink); alert("VIP Link saved!"); }
+
+// NEW: Preview before post
+function previewFile(){
+ const f=document.getElementById("postFile").files[0]; const pv=document.getElementById("preview"); pv.innerHTML="";
+ if(!f)return; const url=URL.createObjectURL(f);
+ if(f.type.startsWith("image/")){ pv.innerHTML='<p class="small">Preview:</p><img src="'+url+'">'; }
+ else if(f.type.startsWith("video/")){ pv.innerHTML='<p class="small">Preview:</p><video src="'+url+'" controls></video>'; }
 }
-function renderAdminProducts(){
-  document.getElementById('adminProducts').innerHTML=products.map((p,i)=>'<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>'+p.name+' - ₹'+p.price+'</span><span onclick="delProduct('+i+')" style="color:red;cursor:pointer">Delete ❌</span></div>').join('');
+function addPost(){
+ if(!isAdmin)return; const text=document.getElementById("postText").value.trim(); const file=document.getElementById("postFile").files[0]; const channel=document.getElementById("postChannel").value;
+ if(!text&&!file){alert("Add text or select media.");return}
+ if(file&&file.size>5*1024*1024){alert("File 5MB se bada hai! Chhota Photo/Video choose karo.");return;}
+ const post={id:Date.now(),text:text,channel:channel,file:null,type:null,views:0,likes:0,date:new Date().toLocaleString()};
+ function finish(){ posts.unshift(post); try{save("channelPosts",posts);}catch(e){posts.shift(); alert("Storage full! Purana post delete karo."); return;} document.getElementById("postText").value=""; document.getElementById("postFile").value=""; document.getElementById("preview").innerHTML=""; renderAdmin(); renderPosts(channel); renderVideo(); renderHome(); alert("Post published! Sab members dekh sakte hai!"); }
+ if(file){ const reader=new FileReader(); reader.onload=()=>{ post.file=reader.result; post.type=file.type; finish(); }; reader.onerror=()=>alert("File could not be read."); reader.readAsDataURL(file); } else { finish(); }
 }
-function delProduct(i){ products.splice(i,1); localStorage.setItem('jetholic_products',JSON.stringify(products)); renderShop(); }
-function renderAdminReq(){
-  if(requests.length===0){ document.getElementById('adminReq').innerHTML='Koi Request Nahi Hai'; return; }
-  document.getElementById('adminReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' | 🎮 '+r.game+' | 📱 '+r.phone+'</div>').join('');
+
+// NEW: View Count - Jab koi dekhega to +1 hoga, sabko dikhega
+function addView(id){ const p=posts.find(x=>x.id===id); if(p){ p.views=(p.views||0)+1; save("channelPosts",posts); } }
+function likePost(id,btn){ const p=posts.find(x=>x.id===id); if(p){ p.likes=(p.likes||0)+1; save("channelPosts",posts); btn.innerText="❤️ "+p.likes; } }
+function createPostEl(p,countView){
+ const div=document.createElement("div"); div.className="post";
+ const para=document.createElement("p"); para.textContent=p.text||""; div.appendChild(para);
+ if(p.file&&p.type&&p.type.startsWith("image/")){ const img=document.createElement("img"); img.src=p.file; div.appendChild(img); }
+ if(p.file&&p.type&&p.type.startsWith("video/")){ const v=document.createElement("video"); v.src=p.file; v.controls=true; v.setAttribute("playsinline",""); div.appendChild(v); }
+ const meta=document.createElement("div"); meta.className="small"; meta.textContent=(p.date||"")+" • "+(p.channel==="video"?"🎬 Video":p.channel==="vip"?"👑 VIP":"🌍 Public"); div.appendChild(meta);
+ const badge=document.createElement("div"); badge.className="view-badge"; badge.innerHTML="👁️ "+(p.views||0)+" Views &nbsp; ❤️ "+(p.likes||0)+" Likes"; div.appendChild(badge);
+ const lb=document.createElement("button"); lb.className="like-btn"; lb.textContent="❤️ "+(p.likes||0); lb.onclick=()=>likePost(p.id,lb); div.appendChild(lb);
+ if(countView){ addView(p.id); badge.innerHTML="👁️ "+(p.views||0)+" Views &nbsp; ❤️ "+(p.likes||0)+" Likes"; }
+ return div;
 }
-renderShop(); saveCart();
-if(requests.length>0){ document.getElementById('myReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' - '+r.game+'</div>').join(''); }
+function renderPosts(channel){
+ const target=document.getElementById(channel==="public"?"publicPosts":"vipPosts"); if(!target)return; target.innerHTML="";
+ const list=posts.filter(p=>p.channel===channel);
+ if(list.length===0){ target.innerHTML="<p class='small'>Abhi koi post nahi hai.</p>"; return; }
+ list.forEach(p=>target.appendChild(createPostEl(p,true)));
+}
+function filterVideo(type,btn){ videoFilter=type; document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); renderVideo(false); }
+function renderVideo(count=true){
+ const target=document.getElementById("videoPosts"); if(!target)return; target.innerHTML="";
+ let list=posts.filter(p=>p.channel==="video"||(p.file&&p.type));
+ if(videoFilter==="video") list=list.filter(p=>p.type&&p.type.startsWith("video/"));
+ if(videoFilter==="image") list=list.filter(p=>p.type&&p.type.startsWith("image/"));
+ if(list.length===0){ target.innerHTML="<p class='small'>Abhi koi Video/Photo nahi hai. Admin post karega to yaha dikhega!</p>"; return; }
+ list.forEach(p=>target.appendChild(createPostEl(p,count)));
+}
+function renderHome(){
+ const t=document.getElementById("homePosts"); if(!t)return; t.innerHTML="";
+ const list=posts.slice(0,3);
+ if(list.length===0){ t.innerHTML="<p class='small'>Abhi koi post nahi hai.</p>"; return; }
+ list.forEach(p=>t.appendChild(createPostEl(p,false)));
+}
+function renderAdmin(){
+ if(!isAdmin)return; const area=document.getElementById("adminRequests"); area.innerHTML="";
+ requests.forEach(r=>{ const div=document.createElement("div"); div.className="post"; const title=document.createElement("h3"); title.textContent="Game ID: "+r.id; const status=document.createElement("p"); status.textContent="Status: "+r.status+" | "+r.date; div.append(title,status); if(r.status==="Pending"){ const a=document.createElement("button"); a.className="success"; a.textContent="✓ Accept"; a.onclick=()=>approveRequest(r.id); const rej=document.createElement("button"); rej.className="danger"; rej.textContent="✕ Reject"; rej.onclick=()=>rejectRequest(r.id); div.append(a,rej); } area.appendChild(div); });
+ const list=document.getElementById("adminPosts"); list.innerHTML="";
+ posts.forEach(p=>{ const div=document.createElement("div"); div.className="post"; const para=document.createElement("p"); para.textContent=(p.channel==="public"?"🌍 PUBLIC: ":p.channel==="video"?"🎬 VIDEO: ":"👑 VIP: ")+(p.text||"Media Post")+" | 👁️ "+(p.views||0)+" Views"; const del=document.createElement("button"); del.className="danger"; del.textContent="Delete"; del.onclick=()=>{ posts=posts.filter(x=>x.id!==p.id); save("channelPosts",posts); renderAdmin(); renderPosts("public"); renderPosts("vip"); renderVideo(false); }; div.append(para,del); list.appendChild(div); });
+ document.getElementById("vipLink").value=vipLink; updateCounts();
+}
+function updateCounts(){
+ document.getElementById("publicCount").innerText=members.length; document.getElementById("vipCount").innerText=vipMembers.length;
+ let tv=0; posts.forEach(p=>tv+=(p.views||0));
+ document.getElementById("totalViews").innerText=tv;
+ if(isAdmin){ document.getElementById("adminPublic").innerText=members.length; document.getElementById("adminVip").innerText=vipMembers.length; document.getElementById("pendingCount").innerText=requests.filter(r=>r.status==="Pending").length; }
+}
+renderHome(); updateCounts();
 </script>
 </body>
 </html>
