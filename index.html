@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jetholic - Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#6a11cb,#2575fc);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;width:100%;max-width:380px;border-radius:20px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,.3);text-align:center}
+.logo{font-size:32px;font-weight:900;color:#6a11cb}
+.logo span{color:#2575fc}
+.sub{color:#777;font-size:13px;margin:5px 0 20px}
+input{width:100%;padding:13px 15px;margin:8px 0;border:2px solid #eee;border-radius:12px;outline:none;font-size:15px}
+input:focus{border-color:#6a11cb}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#6a11cb,#2575fc);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+button:active{transform:scale(.98)}
+.switch{margin-top:15px;font-size:14px;color:#555}
+.switch b{color:#6a11cb;cursor:pointer}
+#msg{font-size:13px;margin-top:10px;min-height:18px;color:red}
+#dashboard{display:none;text-align:center}
+#dashboard h2{color:#6a11cb}
+#dashboard p{color:#555;margin:10px 0}
+.logout{background:#ff4757}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / SIGNUP CARD -->
+<div class="card" id="authCard">
+  <div class="logo">JETHO<span>LIC</span></div>
+  <div class="sub">Welcome to Jetholic 🔥</div>
+
+  <input type="text" id="name" placeholder="Full Name (Signup me)" style="display:none">
+  <input type="email" id="email" placeholder="Email Address">
+  <input type="password" id="password" placeholder="Password (6+ Char)">
+
+  <button id="mainBtn" onclick="handleAuth()">Login</button>
+  <div id="msg"></div>
+
+  <div class="switch" id="switchText">Account nahi hai? <b onclick="toggleMode()">Signup Karo</b></div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card" id="dashboard">
+  <div class="logo">JETHO<span>LIC</span></div>
+  <h2>Welcome! 🎉</h2>
+  <p id="userEmail"></p>
+  <p>Login Successful! Tum Jetholic me aa gaye!</p>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
+  authDomain: "jetholic-f822e.firebaseapp.com",
+  projectId: "jetholic-f822e",
+  storageBucket: "jetholic-f822e.firebasestorage.app",
+  messagingSenderId: "295681781812",
+  appId: "1:295681781812:web:7e8c6014c0034109399a61",
+  measurementId: "G-CT57HM3CC3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let isSignup = false;
+window.toggleMode = () => {
+  isSignup = !isSignup;
+  document.getElementById('name').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('mainBtn').innerText = isSignup ? 'Signup' : 'Login';
+  document.getElementById('switchText').innerHTML = isSignup ? 'Account hai? <b onclick="toggleMode()">Login Karo</b>' : 'Account nahi hai? <b onclick="toggleMode()">Signup Karo</b>';
+};
+
+window.handleAuth = async () => {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const msg = document.getElementById('msg');
+  if(!email || !pass){ msg.innerText="Email aur Password bhado!"; return; }
+  if(pass.length < 6){ msg.innerText="Password 6 se zyada ka rakho!"; return; }
+  msg.style.color="green"; msg.innerText="Please wait...";
+  try{
+    if(isSignup){
+      const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", userCred.user.uid), { name: name, email: email, createdAt: new Date().toISOString() });
+      msg.innerText="Signup Successful! 🎉";
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      msg.innerText="Login Successful! 🎉";
+    }
+  }catch(e){ msg.style.color="red"; msg.innerText=e.message.replace("Firebase: ",""); }
+};
+
+window.logout = async () => { await signOut(auth); };
+
+onAuthStateChanged(auth, (user)=>{
+  if(user){
+    document.getElementById('authCard').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+    document.getElementById('userEmail').innerText="Email: "+user.email;
+  }else{
+    document.getElementById('authCard').style.display='block';
+    document.getElementById('dashboard').style.display='none';
+  }
+});
+</script>
+</body>
+</html>
