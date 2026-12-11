@@ -2,206 +2,89 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JETHOLIC | Premium Network</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>JETHOLIC | Premium Network - FINAL</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;color:white;font-family:Arial,sans-serif;background:linear-gradient(#080d1bd9,#080d1bf0),url("wallpaper.jpg") center/cover fixed}
-header{text-align:center;padding:24px;background:#10182bee;border-bottom:1px solid #ffffff25}
-.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#82adff}
-.sub{font-size:11px;color:#aaa;margin-top:7px}
-nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:13px;background:#10182b;position:sticky;top:0;z-index:5}
-button{background:linear-gradient(135deg,#3277ff,#783bce);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:bold;margin:4px;cursor:pointer;box-shadow:0 5px 15px #0007}
-button:active{transform:scale(.96)}
-.container{max-width:850px;margin:auto;padding:14px}
-.card{background:#151f35ed;border:1px solid #ffffff20;padding:20px;border-radius:17px;margin:15px 0;box-shadow:0 10px 30px #0008;backdrop-filter:blur(12px)}
-.hero{text-align:center;padding:42px 15px}
-.hero h1{font-size:35px;color:#82adff}
-input,textarea,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ffffff30;border-radius:9px;background:#0c1425;color:white}
-textarea{min-height:100px}
-.hidden{display:none!important}
-.count{font-size:29px;color:#80adff;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{padding:16px;background:#ffffff0b;border-radius:13px}
-.post{padding:15px;margin:12px 0;background:#ffffff0b;border-radius:12px;overflow-wrap:anywhere}
-.post img,.post video{width:100%;border-radius:10px;margin-top:10px}
-.small{font-size:12px;color:#aabbd8}
-.success{background:linear-gradient(135deg,#13875d,#0875a0)}
-.danger{background:linear-gradient(135deg,#c52e48,#8c2042)}
-.view-badge{display:inline-block;background:#00000080;padding:5px 10px;border-radius:20px;font-size:12px;margin-top:8px}
-.like-btn{background:#ffffff20!important;font-size:13px;padding:8px 12px!important}
-footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
-a{color:#80adff}
-#preview img,#preview video{width:100%;border-radius:10px;margin-top:10px}
-.tab-btn.active{outline:2px solid #ffcc00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;color:white;font-family:Arial;background:#080d1b;zoom:1!important}
+header{text-align:center;padding:24px;background:#10182b}.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#82adff}.sub{font-size:11px;color:#aaa;margin-top:7px}nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:13px;background:#10182b;position:sticky;top:0;z-index:5}button{background:linear-gradient(135deg,#3277ff,#783bce);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:bold;margin:4px;cursor:pointer}button:active{transform:scale(.96)}.container{max-width:850px;margin:auto;padding:14px}.card{background:#151f35ed;border:1px solid #ffffff20;padding:20px;border-radius:17px;margin:15px 0}.hero{text-align:center;padding:42px 15px}.hero h1{font-size:35px;color:#82adff}input,textarea,select{width:100%;padding:14px;margin:9px 0;border:1px solid #ffffff30;border-radius:9px;background:#0c1425;color:white}textarea{min-height:80px}.hidden{display:none!important}.count{font-size:29px;color:#80adff;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{padding:16px;background:#ffffff0b;border-radius:13px}.post{padding:15px;margin:12px 0;background:#ffffff0b;border-radius:12px}.post img,.post video{width:100%;border-radius:10px;margin-top:10px}.small{font-size:12px;color:#aabbd8}.success{background:linear-gradient(135deg,#13875d,#0875a0)}.danger{background:linear-gradient(135deg,#c52e48,#8c2042)}.view-badge{display:inline-block;background:#00000080;padding:5px 10px;border-radius:20px;font-size:12px;margin-top:8px}footer{text-align:center;padding:25px;color:#aaa;font-size:12px}a{color:#80adff}#preview img,#preview video{width:100%;border-radius:10px;margin-top:10px}.vip-box{background:linear-gradient(135deg,#ffcc00,#ff9800);color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin:10px 0}
+.chat-box{background:#0c1425;border-radius:16px;padding:12px;margin-top:12px}.chat-input-row{display:flex;gap:6px;align-items:center}.chat-input-row input{flex:1;margin:0}.icon-btn{background:#ffffff20!important;padding:12px!important;font-size:20px!important;border-radius:50%!important}.sticker-panel{display:none;grid-template-columns:repeat(5,1fr);gap:8px;background:#1e2a3a;padding:12px;border-radius:14px;margin-top:10px}.sticker-panel.open{display:grid}.stk{font-size:36px;text-align:center;padding:10px;background:#ffffff10;border-radius:12px;cursor:pointer;animation:float 1.5s infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) scale(1.15)}}@keyframes rainbow{0%{color:#ff0000}20%{color:#ffcc00}40%{color:#00ff00}60%{color:#00c2ff}80%{color:#ff00ff}100%{color:#ff0000}}@keyframes glow{0%,100%{text-shadow:0 0 5px #82adff}50%{text-shadow:0 0 20px #82adff}}@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}.anim-rainbow{animation:rainbow 2s infinite;font-weight:bold}.anim-glow{animation:glow 1.5s infinite;font-weight:bold}.anim-big{font-size:28px!important;animation:float 1s infinite}.msg-bubble{background:#3277ff;padding:10px 14px;border-radius:16px;margin:8px 0;display:inline-block;animation:pop .3s}.big-sticker{font-size:55px!important;display:block;text-align:center;animation:float 1s infinite}
+.channel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#1e2a3a;padding:14px;border-radius:14px;margin-bottom:12px}.sub-btn{background:#ffcc00!important;color:#000!important}.subbed{background:#00e676!important;color:#000!important}.bell-btn{background:#ffffff20!important;font-size:20px!important}.muted{opacity:.5}.reaction-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.react-btn{background:#ffffff15!important;padding:8px 10px!important;font-size:14px!important;border-radius:20px!important}.react-btn.active{background:#3277ff!important;transform:scale(1.1)}
+#shotShield{position:fixed;inset:0;background:#000;z-index:9999;display:none;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:bold;color:#fff}#watermark{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.12;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:40px;overflow:hidden}#watermark span{transform:rotate(-30deg);white-space:nowrap}
 </style>
 </head>
 <body>
-<header><div class="logo">⚡ JETHOLIC</div><div class="sub">PREMIUM CHANNEL NETWORK</div></header>
-<nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('public')">🌍 Public</button>
-<button onclick="show('video')">🎬 Video</button>
-<button onclick="show('vip')">👑 VIP</button>
-<button onclick="show('request')">🎫 Request</button>
-<button onclick="show('admin')">⚙️ Admin</button>
-</nav>
+<div id="watermark"></div>
+<div id="shotShield">⚡ JETHOLIC<br><br>🚫 SCREENSHOT NOT ALLOWED<br><small>Protected Content</small></div>
+<header><div class="logo">⚡ JETHOLIC</div><div class="sub">PREMIUM CHANNEL NETWORK - FINAL</div></header>
+<nav><button onclick="show('home')">🏠 Home</button><button onclick="show('public')">🌍 Public</button><button onclick="show('video')">🎬 Video</button><button onclick="show('vip')">👑 VIP</button><button onclick="show('request')">🎫 Request</button><button onclick="show('admin')">⚙️ Admin</button></nav>
 <div class="container">
-<section id="home">
-<div class="card hero"><h1>WELCOME TO JETHOLIC</h1><p>Welcome to our premium community network.</p><button onclick="show('public')">🌍 Explore Public</button><button onclick="show('request')">👑 Get VIP Access</button></div>
-<div class="grid"><div class="card">🌍<h3>Public Channel</h3><p class="small">Open for everyone</p></div><div class="card">🎬<h3>Video Channel</h3><p class="small">All Videos - Sab Dekh Sakte Hai</p></div><div class="card">👑<h3>VIP Channel</h3><p class="small">Exclusive access</p></div><div class="card">🎫<h3>VIP Request</h3><p class="small">Apply with Game ID</p></div></div>
-<div class="card"><h3>🔥 LATEST - Sabke Liye</h3><p class="small">Neeche Public + Video dono ka Latest Post yaha dikhega!</p><div id="homePosts"></div></div>
-</section>
+<section id="home"><div class="card hero"><h1>WELCOME TO JETHOLIC</h1><p>Telegram Jaisa Chat + Sticker + Reaction + Subscribe + No Zoom + No Screenshot!</p><button onclick="show('public')">🌍 Explore Public</button><button onclick="show('request')">👑 Get VIP Access</button></div><div class="grid"><div class="card">🌍<h3>Public Channel</h3><p class="small" id="homePublicSub">Not Subscribed</p></div><div class="card">🎬<h3>Video Channel</h3><p class="small">All Videos</p></div><div class="card">👑<h3>VIP Channel</h3><p class="small" id="homeVipSub">Password: 845449</p></div><div class="card">🎫<h3>VIP Request</h3><p class="small">Apply with Game ID</p></div></div><div class="card"><h3>🔥 LATEST</h3><div id="homePosts"></div></div></section>
 
 <section id="public" class="hidden">
-<div class="card"><h2>🌍 PUBLIC CHANNEL</h2><p>Public Members</p><div class="count" id="publicCount">0</div><button onclick="joinPublic()">＋ Join Channel</button><div id="publicPosts"></div></div>
+<div class="channel-head"><div><h2 style="margin:0">🌍 PUBLIC CHANNEL</h2><p class="small" style="margin:4px 0"><span id="publicSubCount">0</span> Subscribers • <span id="publicBellState">🔔 Bell ON</span></p></div><div><button id="btnSubPublic" class="sub-btn" onclick="toggleSubscribe('public')">🔔 Subscribe</button><button id="btnBellPublic" class="bell-btn" onclick="toggleBell('public')">🔔</button></div></div>
+<div class="card"><p>Public Members</p><div class="count" id="publicCount">0</div><button onclick="joinPublic()">＋ Join Channel</button><div id="publicPosts"></div>
+<div class="chat-box"><h3>💬 Telegram Chat - Public</h3><div id="publicChat"></div><div class="chat-input-row"><input id="publicChatInput" placeholder="Type karo... Sticker bhi bhej sakte ho!"><button class="icon-btn" onclick="toggleSticker('public')">😀</button><button class="icon-btn" onclick="sendChat('public')">➤</button></div><div><button onclick="setAnim('public','rainbow')">🌈 Rainbow</button><button onclick="setAnim('public','glow')">✨ Glow</button><button onclick="setAnim('public','big')">🔥 Big</button><button onclick="setAnim('public','')">Normal</button></div><div id="sticker-public" class="sticker-panel"></div></div></div>
 </section>
 
-<section id="video" class="hidden">
-<div class="card"><h2>🎬 VIDEO CHANNEL</h2><p class="small">Admin ke saare Photo / Video - Har Member dekh sakta hai!</p>
-<div><button class="tab-btn active" onclick="filterVideo('all',this)">All</button><button class="tab-btn" onclick="filterVideo('video',this)">🎬 Videos Only</button><button class="tab-btn" onclick="filterVideo('image',this)">🖼️ Photos Only</button></div>
-<div id="videoPosts"></div></div>
-</section>
+<section id="video" class="hidden"><div class="card"><h2>🎬 VIDEO CHANNEL</h2><p class="small">Admin ke Photo/Video - Har Member dekh sakta hai!</p><div id="videoPosts"></div></div></section>
 
 <section id="request" class="hidden">
-<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">अपना 9 अंकों का Game ID डालें।</p><input id="gameId" maxlength="9" inputmode="numeric" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit Request</button><p id="requestMessage"></p></div>
+<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Apna 9 अंकों का Game ID डालें। Admin Verify karke Approve karega.</p><input id="gameId" maxlength="9" inputmode="numeric" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit Request</button><p id="requestMessage"></p></div>
 <div class="card"><h3>🔎 CHECK REQUEST STATUS</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter Game ID"><button onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
 </section>
 
 <section id="vip" class="hidden">
-<div class="card"><h2>👑 VIP PRIVATE CHANNEL</h2><p class="small">Approved members can enter their Game ID to access VIP content.</p><input id="vipAccessId" maxlength="9" inputmode="numeric" placeholder="Approved 9 Digit Game ID"><button onclick="openVip()">Unlock VIP Channel</button><p id="vipMessage"></p><div id="vipArea" class="hidden"><h3>⭐ VIP MEMBERS AREA</h3><p>VIP Members</p><div class="count" id="vipCount">0</div><div id="vipPosts"></div></div></div>
+<div class="channel-head"><div><h2 style="margin:0">👑 VIP PRIVATE CHANNEL</h2><p class="small" style="margin:4px 0"><span id="vipSubCount">0</span> Subscribers • <span id="vipBellState">🔔 Bell ON</span></p></div><div><button id="btnSubVip" class="sub-btn" onclick="toggleSubscribe('vip')">🔔 Subscribe</button><button id="btnBellVip" class="bell-btn" onclick="toggleBell('vip')">🔔</button></div></div>
+<div class="card"><p class="small">Sirf Approved Members! 9 Digit ID + VIP Password dalo.</p><div class="vip-box">🔑 VIP PASSWORD: 845449</div><input id="vipAccessId" maxlength="9" inputmode="numeric" placeholder="Approved 9 Digit Game ID"><input id="vipPass" type="password" placeholder="VIP Password - 845449"><button onclick="openVip()">🔓 Unlock VIP Channel</button><p id="vipMessage"></p>
+<div id="vipArea" class="hidden"><h3>⭐ VIP MEMBERS AREA</h3><div class="count" id="vipCount">0</div><div id="vipPosts"></div>
+<div class="chat-box"><h3>💬 VIP Telegram Chat</h3><div id="vipChat"></div><div class="chat-input-row"><input id="vipChatInput" placeholder="VIP me Type karo..."><button class="icon-btn" onclick="toggleSticker('vip')">😀</button><button class="icon-btn" onclick="sendChat('vip')">➤</button></div><div><button onclick="setAnim('vip','rainbow')">🌈 Rainbow</button><button onclick="setAnim('vip','glow')">✨ Glow</button><button onclick="setAnim('vip','big')">🔥 Big</button><button onclick="setAnim('vip','')">Normal</button></div><div id="sticker-vip" class="sticker-panel"></div></div>
+</div></div>
 </section>
 
 <section id="admin" class="hidden">
-<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Username"><input id="adminPass" type="password" placeholder="Password"><button onclick="adminLogin()">Login Dashboard</button><p id="adminMessage"></p><p class="small">Username: zishan | Password: 80845449</p></div>
+<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Username - zishan"><input id="adminPass" type="password" placeholder="Password - 80845449"><button onclick="adminLogin()">Login Dashboard</button><p id="adminMessage"></p></div>
 <div id="adminPanel" class="hidden">
-<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><button class="danger" onclick="adminLogout()">Logout</button></div>
+<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p>VIP Password: <b>845449</b> | Admin: <b>zishan / 80845449</b></p><button class="danger" onclick="adminLogout()">Logout</button></div>
 <div class="grid"><div class="stat">Public Members<div class="count" id="adminPublic">0</div></div><div class="stat">VIP Members<div class="count" id="adminVip">0</div></div><div class="stat">Pending Requests<div class="count" id="pendingCount">0</div></div><div class="stat">Total Views<div class="count" id="totalViews">0</div></div></div>
-<div class="card"><h3>📢 PUBLISH POST - PHOTO / VIDEO</h3><textarea id="postText" placeholder="Write your announcement"></textarea>
-<input type="file" id="postFile" accept="image/*,video/*" onchange="previewFile()"><div id="preview"></div><p class="small">Photo ya Video select karo - 5MB tak chalega. Preview upar dikhega!</p>
-<select id="postChannel"><option value="public">🌍 Public Channel</option><option value="video">🎬 Video Channel</option><option value="vip">👑 VIP Channel</option></select>
-<button onclick="addPost()">📤 Publish Post</button></div>
-<div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
-<div class="card"><h3>🔗 VIP CHANNEL INVITATION LINK</h3><input id="vipLink" placeholder="Paste VIP Channel Link"><button onclick="saveVipLink()">Save Link</button></div>
+<div class="card"><h3>📢 PUBLISH POST - PHOTO / VIDEO + STICKER</h3><textarea id="postText" placeholder="Write..."></textarea><div><button onclick="addEmojiToPost('🔥')">🔥</button><button onclick="addEmojiToPost('⚡')">⚡</button><button onclick="addEmojiToPost('👑')">👑</button><button onclick="addEmojiToPost('🎮')">🎮</button><button onclick="addEmojiToPost('❤️')">❤️</button><button onclick="addEmojiToPost('😎')">😎</button><button onclick="addEmojiToPost('🚀')">🚀</button><button onclick="addEmojiToPost('💎')">💎</button></div><input type="file" id="postFile" accept="image/*,video/*" onchange="previewFile()"><div id="preview"></div><select id="postChannel"><option value="public">🌍 Public</option><option value="video">🎬 Video</option><option value="vip">👑 VIP</option></select><button onclick="addPost()">📤 Publish Post</button></div>
+<div class="card"><h3>🎫 VIP REQUEST - VERIFY & APPROVE</h3><div id="adminRequests"></div></div>
+<div class="card"><h3>🔗 VIP LINK</h3><input id="vipLink" placeholder="Paste VIP Channel Link"><button onclick="saveVipLink()">Save Link</button></div>
 <div class="card"><h3>🗑️ MANAGE POSTS</h3><div id="adminPosts"></div></div>
 </div>
 </section>
 </div>
 <footer>JETHOLIC PREMIUM NETWORK<br>© 2026 All Rights Reserved</footer>
 <script>
-const ADMIN_USER="zishan"; const ADMIN_PASS="80845449";
-let isAdmin=false; let videoFilter='all';
-function getData(k,d){ try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d} }
-function save(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
-let members=getData("publicMembers",[]); let requests=getData("vipRequests",[]); let posts=getData("channelPosts",[]); let vipMembers=getData("vipMembers",[]); let vipLink=localStorage.getItem("vipLink")||"";
-posts.forEach(p=>{ if(p.views===undefined)p.views=0; if(p.likes===undefined)p.likes=0; });
-
-function show(id){
- document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- if(id==="admin"&&isAdmin)renderAdmin();
- if(id==="public")renderPosts("public");
- if(id==="video")renderVideo();
- if(id==="vip")renderPosts("vip");
- if(id==="home")renderHome();
- updateCounts();
-}
-function joinPublic(){ if(localStorage.getItem("publicJoined")){alert("You already joined!");return;} members.push("member"); save("publicMembers",members); localStorage.setItem("publicJoined","yes"); updateCounts(); alert("Successfully joined!"); }
-function sendRequest(){
- const id=document.getElementById("gameId").value.trim(); const msg=document.getElementById("requestMessage");
- if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter exactly 9 digits.";return;}
- if(requests.some(r=>r.id===id)){msg.innerText="Request already submitted.";return;}
- requests.push({id:id,status:"Pending",date:new Date().toLocaleString()}); save("vipRequests",requests); document.getElementById("gameId").value=""; msg.innerText="Request submitted successfully!"; updateCounts();
-}
-function checkRequest(){
- const id=document.getElementById("checkId").value.trim(); const out=document.getElementById("requestStatus"); out.innerHTML="";
- if(!/^[0-9]{9}$/.test(id)){out.innerText="Enter a valid 9 digit ID.";return;}
- const r=requests.find(x=>x.id===id); if(!r){out.innerText="Request not found.";return}
- if(r.status==="Pending"){out.innerText="⏳ Waiting for Admin Approval";}
- else if(r.status==="Rejected"){out.innerText="❌ Request Rejected";}
- else{ const h=document.createElement("h3"); h.textContent="✅ VIP APPROVED"; const p=document.createElement("p"); p.textContent="Your VIP request has been approved."; out.append(h,p); if(r.link){const a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="OPEN VIP CHANNEL"; out.append(a);} }
-}
-function openVip(){
- const id=document.getElementById("vipAccessId").value.trim(); const msg=document.getElementById("vipMessage");
- if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter a valid 9 digit ID.";return;}
- const r=requests.find(x=>x.id===id&&x.status==="Approved"); if(!r){msg.innerText="VIP access not approved.";return;}
- document.getElementById("vipArea").classList.remove("hidden"); msg.innerText="Welcome to VIP Channel!"; renderPosts("vip");
-}
-function adminLogin(){
- const u=document.getElementById("adminUser").value; const p=document.getElementById("adminPass").value;
- if(u===ADMIN_USER&&p===ADMIN_PASS){ isAdmin=true; document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); }
- else{ document.getElementById("adminMessage").innerText="Wrong Login Details!"; }
-}
-function adminLogout(){ isAdmin=false; document.getElementById("adminLogin").classList.remove("hidden"); document.getElementById("adminPanel").classList.add("hidden"); document.getElementById("adminPass").value=""; }
-function approveRequest(id){ if(!isAdmin)return; if(!vipLink){alert("Save VIP Link first.");return} const r=requests.find(x=>x.id===id); if(!r)return; r.status="Approved"; r.link=vipLink; if(!vipMembers.includes(id))vipMembers.push(id); save("vipRequests",requests); save("vipMembers",vipMembers); renderAdmin(); alert("Approved!"); }
-function rejectRequest(id){ if(!isAdmin)return; const r=requests.find(x=>x.id===id); if(!r)return; r.status="Rejected"; save("vipRequests",requests); renderAdmin(); }
-function saveVipLink(){ if(!isAdmin)return; const link=document.getElementById("vipLink").value.trim(); try{const url=new URL(link); if(url.protocol!=="https:")throw Error();}catch(e){alert("Enter a valid HTTPS link.");return;} vipLink=link; localStorage.setItem("vipLink",vipLink); alert("VIP Link saved!"); }
-
-// NEW: Preview before post
-function previewFile(){
- const f=document.getElementById("postFile").files[0]; const pv=document.getElementById("preview"); pv.innerHTML="";
- if(!f)return; const url=URL.createObjectURL(f);
- if(f.type.startsWith("image/")){ pv.innerHTML='<p class="small">Preview:</p><img src="'+url+'">'; }
- else if(f.type.startsWith("video/")){ pv.innerHTML='<p class="small">Preview:</p><video src="'+url+'" controls></video>'; }
-}
-function addPost(){
- if(!isAdmin)return; const text=document.getElementById("postText").value.trim(); const file=document.getElementById("postFile").files[0]; const channel=document.getElementById("postChannel").value;
- if(!text&&!file){alert("Add text or select media.");return}
- if(file&&file.size>5*1024*1024){alert("File 5MB se bada hai! Chhota Photo/Video choose karo.");return;}
- const post={id:Date.now(),text:text,channel:channel,file:null,type:null,views:0,likes:0,date:new Date().toLocaleString()};
- function finish(){ posts.unshift(post); try{save("channelPosts",posts);}catch(e){posts.shift(); alert("Storage full! Purana post delete karo."); return;} document.getElementById("postText").value=""; document.getElementById("postFile").value=""; document.getElementById("preview").innerHTML=""; renderAdmin(); renderPosts(channel); renderVideo(); renderHome(); alert("Post published! Sab members dekh sakte hai!"); }
- if(file){ const reader=new FileReader(); reader.onload=()=>{ post.file=reader.result; post.type=file.type; finish(); }; reader.onerror=()=>alert("File could not be read."); reader.readAsDataURL(file); } else { finish(); }
-}
-
-// NEW: View Count - Jab koi dekhega to +1 hoga, sabko dikhega
-function addView(id){ const p=posts.find(x=>x.id===id); if(p){ p.views=(p.views||0)+1; save("channelPosts",posts); } }
-function likePost(id,btn){ const p=posts.find(x=>x.id===id); if(p){ p.likes=(p.likes||0)+1; save("channelPosts",posts); btn.innerText="❤️ "+p.likes; } }
-function createPostEl(p,countView){
- const div=document.createElement("div"); div.className="post";
- const para=document.createElement("p"); para.textContent=p.text||""; div.appendChild(para);
- if(p.file&&p.type&&p.type.startsWith("image/")){ const img=document.createElement("img"); img.src=p.file; div.appendChild(img); }
- if(p.file&&p.type&&p.type.startsWith("video/")){ const v=document.createElement("video"); v.src=p.file; v.controls=true; v.setAttribute("playsinline",""); div.appendChild(v); }
- const meta=document.createElement("div"); meta.className="small"; meta.textContent=(p.date||"")+" • "+(p.channel==="video"?"🎬 Video":p.channel==="vip"?"👑 VIP":"🌍 Public"); div.appendChild(meta);
- const badge=document.createElement("div"); badge.className="view-badge"; badge.innerHTML="👁️ "+(p.views||0)+" Views &nbsp; ❤️ "+(p.likes||0)+" Likes"; div.appendChild(badge);
- const lb=document.createElement("button"); lb.className="like-btn"; lb.textContent="❤️ "+(p.likes||0); lb.onclick=()=>likePost(p.id,lb); div.appendChild(lb);
- if(countView){ addView(p.id); badge.innerHTML="👁️ "+(p.views||0)+" Views &nbsp; ❤️ "+(p.likes||0)+" Likes"; }
- return div;
-}
-function renderPosts(channel){
- const target=document.getElementById(channel==="public"?"publicPosts":"vipPosts"); if(!target)return; target.innerHTML="";
- const list=posts.filter(p=>p.channel===channel);
- if(list.length===0){ target.innerHTML="<p class='small'>Abhi koi post nahi hai.</p>"; return; }
- list.forEach(p=>target.appendChild(createPostEl(p,true)));
-}
-function filterVideo(type,btn){ videoFilter=type; document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); renderVideo(false); }
-function renderVideo(count=true){
- const target=document.getElementById("videoPosts"); if(!target)return; target.innerHTML="";
- let list=posts.filter(p=>p.channel==="video"||(p.file&&p.type));
- if(videoFilter==="video") list=list.filter(p=>p.type&&p.type.startsWith("video/"));
- if(videoFilter==="image") list=list.filter(p=>p.type&&p.type.startsWith("image/"));
- if(list.length===0){ target.innerHTML="<p class='small'>Abhi koi Video/Photo nahi hai. Admin post karega to yaha dikhega!</p>"; return; }
- list.forEach(p=>target.appendChild(createPostEl(p,count)));
-}
-function renderHome(){
- const t=document.getElementById("homePosts"); if(!t)return; t.innerHTML="";
- const list=posts.slice(0,3);
- if(list.length===0){ t.innerHTML="<p class='small'>Abhi koi post nahi hai.</p>"; return; }
- list.forEach(p=>t.appendChild(createPostEl(p,false)));
-}
-function renderAdmin(){
- if(!isAdmin)return; const area=document.getElementById("adminRequests"); area.innerHTML="";
- requests.forEach(r=>{ const div=document.createElement("div"); div.className="post"; const title=document.createElement("h3"); title.textContent="Game ID: "+r.id; const status=document.createElement("p"); status.textContent="Status: "+r.status+" | "+r.date; div.append(title,status); if(r.status==="Pending"){ const a=document.createElement("button"); a.className="success"; a.textContent="✓ Accept"; a.onclick=()=>approveRequest(r.id); const rej=document.createElement("button"); rej.className="danger"; rej.textContent="✕ Reject"; rej.onclick=()=>rejectRequest(r.id); div.append(a,rej); } area.appendChild(div); });
- const list=document.getElementById("adminPosts"); list.innerHTML="";
- posts.forEach(p=>{ const div=document.createElement("div"); div.className="post"; const para=document.createElement("p"); para.textContent=(p.channel==="public"?"🌍 PUBLIC: ":p.channel==="video"?"🎬 VIDEO: ":"👑 VIP: ")+(p.text||"Media Post")+" | 👁️ "+(p.views||0)+" Views"; const del=document.createElement("button"); del.className="danger"; del.textContent="Delete"; del.onclick=()=>{ posts=posts.filter(x=>x.id!==p.id); save("channelPosts",posts); renderAdmin(); renderPosts("public"); renderPosts("vip"); renderVideo(false); }; div.append(para,del); list.appendChild(div); });
- document.getElementById("vipLink").value=vipLink; updateCounts();
-}
-function updateCounts(){
- document.getElementById("publicCount").innerText=members.length; document.getElementById("vipCount").innerText=vipMembers.length;
- let tv=0; posts.forEach(p=>tv+=(p.views||0));
- document.getElementById("totalViews").innerText=tv;
- if(isAdmin){ document.getElementById("adminPublic").innerText=members.length; document.getElementById("adminVip").innerText=vipMembers.length; document.getElementById("pendingCount").innerText=requests.filter(r=>r.status==="Pending").length; }
-}
-renderHome(); updateCounts();
-</script>
-</body>
-</html>
+const ADMIN_USER="zishan"; const ADMIN_PASS="80845449"; const VIP_PASS="845449";
+let isAdmin=false; let currentAnim={public:'',vip:''};
+let stickers=["🔥","⚡","👑","🎮","😎","❤️","🚀","💎","😂","🥳","😍","😱","👍","👏","🎉","💪","🦁","🐉","⚔️","🏆"];
+let reactions=["❤️","🔥","👍","😂","😮","👏"];
+function getData(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+let members=getData("publicMembers",[]); let requests=getData("vipRequests",[]); let posts=getData("channelPosts",[]); let vipMembers=getData("vipMembers",[]); let vipLink=localStorage.getItem("vipLink")||""; let chats=getData("jetholic_chats",{public:[],vip:[]});
+let subs=getData("jetholic_subs",{public:false,vip:false,publicCount:1250,vipCount:320}); let bells=getData("jetholic_bells",{public:true,vip:true});
+posts.forEach(p=>{if(p.views===undefined)p.views=0; if(!p.reacts)p.reacts={}; if(p.likes===undefined)p.likes=0;});
+function show(id){document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="admin"&&isAdmin)renderAdmin();if(id==="public"){renderPosts("public");renderChat("public");}if(id==="video")renderVideo();if(id==="vip")renderPosts("vip");if(id==="home")renderHome();updateCounts();buildStickers();updateSubUI();}
+function toggleSubscribe(ch){subs[ch]=!subs[ch]; if(subs[ch]){subs[ch+"Count"]++; alert(ch==="public"?"✅ Public Subscribed!":"✅ VIP Subscribed!");}else{subs[ch+"Count"]--; alert("Unsubscribed!");} save("jetholic_subs",subs); updateSubUI();}
+function toggleBell(ch){bells[ch]=!bells[ch]; save("jetholic_bells",bells); alert(bells[ch]?"🔔 Bell ON! Notification ayega!":"🔕 Mute Ho Gaya!"); updateSubUI();}
+function updateSubUI(){["public","vip"].forEach(ch=>{const b=document.getElementById(ch==="public"?"btnSubPublic":"btnSubVip"); const bell=document.getElementById(ch==="public"?"btnBellPublic":"btnBellVip"); const cnt=document.getElementById(ch==="public"?"publicSubCount":"vipSubCount"); const st=document.getElementById(ch==="public"?"publicBellState":"vipBellState"); if(b){b.textContent=subs[ch]?"✅ Subscribed - Unsubscribe":"🔔 Subscribe"; b.className=subs[ch]?"subbed":"sub-btn";} if(bell){bell.textContent=bells[ch]?"🔔":"🔕"; bell.classList.toggle("muted",!bells[ch]);} if(cnt)cnt.textContent=subs[ch+"Count"]; if(st)st.textContent=bells[ch]?"🔔 Bell ON":"🔕 Muted";}); const hp=document.getElementById("homePublicSub"); if(hp)hp.textContent=subs.public?"✅ Subscribed • "+subs.publicCount:"Not Subscribed • "+subs.publicCount; const hv=document.getElementById("homeVipSub"); if(hv)hv.textContent=subs.vip?"✅ Subscribed • VIP: 845449":"Password: 845449 • "+subs.vipCount;}
+function buildStickers(){["public","vip"].forEach(ch=>{const el=document.getElementById("sticker-"+ch);if(el&&el.innerHTML===""){el.innerHTML=stickers.map(s=>'<div class="stk" onclick="sendSticker(\''+ch+'\',\''+s+'\')">'+s+'</div>').join("");}});}
+function toggleSticker(ch){document.getElementById("sticker-"+ch).classList.toggle("open");}
+function setAnim(ch,type){currentAnim[ch]=type;alert(type?("Ab Text "+type+" style me jayega!"):"Normal Text!");}
+function sendChat(ch){const inp=document.getElementById(ch+"ChatInput");const txt=inp.value.trim();if(!txt)return;chats[ch].push({text:txt,anim:currentAnim[ch],time:new Date().toLocaleTimeString()});save("jetholic_chats",chats);inp.value="";renderChat(ch);}
+function sendSticker(ch,st){chats[ch].push({text:st,anim:"sticker",time:new Date().toLocaleTimeString()});save("jetholic_chats",chats);document.getElementById("sticker-"+ch).classList.remove("open");renderChat(ch);}
+function renderChat(ch){const box=document.getElementById(ch+"Chat");if(!box)return;box.innerHTML="";chats[ch].forEach(c=>{const d=document.createElement("div");if(c.anim==="sticker"){d.innerHTML='<div class="big-sticker">'+c.text+'</div>';}else{let cls="";if(c.anim==="rainbow")cls="anim-rainbow";if(c.anim==="glow")cls="anim-glow";if(c.anim==="big")cls="anim-big";d.innerHTML='<div class="msg-bubble"><span class="'+cls+'">'+c.text+'</span><br><small style="font-size:10px;opacity:.7">'+c.time+'</small></div>';}box.appendChild(d);});}
+function addEmojiToPost(e){document.getElementById("postText").value+=e+" ";}
+function doReact(id,emoji,btn){const p=posts.find(x=>x.id===id);if(!p)return;if(!p.reacts)p.reacts={};p.reacts[emoji]=(p.reacts[emoji]||0)+1;save("channelPosts",posts);const row=btn.parentElement;row.querySelectorAll(".react-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");btn.innerHTML=emoji+" "+p.reacts[emoji];}
+function joinPublic(){if(localStorage.getItem("publicJoined")){alert("You already joined!");return;}members.push("member");save("publicMembers",members);localStorage.setItem("publicJoined","yes");updateCounts();alert("Successfully joined!");}
+function sendRequest(){const id=document.getElementById("gameId").value.trim();const msg=document.getElementById("requestMessage");if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter exactly 9 digits.";return;}if(requests.some(r=>r.id===id)){msg.innerText="Request already submitted.";return;}requests.push({id:id,status:"Pending",date:new Date().toLocaleString()});save("vipRequests",requests);document.getElementById("gameId").value="";msg.innerText="Request submitted! Admin Verify karega. Phir VIP Password 845449 se Unlock hoga!";updateCounts();}
+function checkRequest(){const id=document.getElementById("checkId").value.trim();const out=document.getElementById("requestStatus");out.innerHTML="";if(!/^[0-9]{9}$/.test(id)){out.innerText="Enter a valid 9 digit ID.";return;}const r=requests.find(x=>x.id===id);if(!r){out.innerText="Request not found.";return}if(r.status==="Pending"){out.innerText="⏳ Waiting for Admin Approval...";}else if(r.status==="Rejected"){out.innerText="❌ Request Rejected";}else{out.innerHTML="<h3>✅ VERIFIED - VIP APPROVED</h3><p>Ab VIP Password 845449 se VIP Unlock karo!</p>";if(r.link)out.innerHTML+='<a href="'+r.link+'" target="_blank">OPEN VIP CHANNEL</a>';}}
+function openVip(){const id=document.getElementById("vipAccessId").value.trim();const pass=document.getElementById("vipPass").value.trim();const msg=document.getElementById("vipMessage");if(!/^[0-9]{9}$/.test(id)){msg.innerText="Enter a valid 9 digit ID.";return;}if(pass!==VIP_PASS){msg.innerText="❌ Galat VIP Password! Sahi hai: 845449";return;}const r=requests.find(x=>x.id===id&&x.status==="Approved");if(!r){msg.innerText="❌ Not approved. Pehle Request bhejo!";return;}document.getElementById("vipArea").classList.remove("hidden");msg.innerText="✅ Welcome to VIP!";renderPosts("vip");renderChat("vip");}
+function adminLogin(){const u=document.getElementById("adminUser").value.trim().toLowerCase();const p=document.getElementById("adminPass").value.trim();if((u==="zishan"||u==="admin")&&(p==="80845449"||p==="1234")){isAdmin=true;document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminPanel").classList.remove("hidden");renderAdmin();}else{document.getElementById("adminMessage").innerText="Wrong! zishan / 80845449";}}
+function adminLogout(){isAdmin=false;document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminPanel").classList.add("hidden");}
+function approveRequest(id){if(!isAdmin)return;const r=requests.find(x=>x.id===id);if(!r)return;r.status="Approved";r.link=vipLink;if(!vipMembers.includes(id))vipMembers.push(id);save("vipRequests",requests);save("vipMembers",vipMembers);renderAdmin();alert("✅ VERIFIED! Banda Automatic VIP me Add Ho Gaya!");}
+function rejectRequest(id){if(!isAdmin)return;const r=requests.find(x=>x.id===id);if(!r)return;r.status="Rejected";save("vipRequests",requests);renderAdmin();}
+function saveVipLink(){if(!isAdmin)return;const link=document.getElementById("vipLink").value.trim();try{const url=new URL(link);if(url.protocol!=="https:")throw Error();}catch(e){alert("Enter valid HTTPS link.");r
