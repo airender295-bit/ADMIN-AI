@@ -3,102 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JETHOLIC</title>
+<title>JETHOLIC - Premium Store & Channel</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Arial;background:#1a222e;color:#fff;padding:12px;padding-bottom:20px}
-.top{text-align:center;padding:10px}
-.top h1{margin:0;font-size:30px;letter-spacing:2px}
-.top p{margin:4px;color:#aaa;font-size:12px;letter-spacing:2px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.nav button{border:none;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer;touch-action:manipulation}
-.b1{background:#ffcc00}.b2{background:#00c2ff;color:#fff}.b3{background:#a100ff;color:#fff}.b4{background:#ffaa00}.b5{background:#00e676}
-.page{display:none;background:#232f3e;border-radius:16px;padding:20px;text-align:center;margin-top:10px}
-.page.active{display:block}
-.big{font-size:42px}
-.btn{border:none;padding:12px 16px;border-radius:20px;font-weight:bold;margin:6px;cursor:pointer}
-.blue{background:#00c2ff;color:#fff}.yellow{background:#ffcc00}
-.cards{display:flex;gap:10px;margin-top:14px}
-.card{flex:1;background:#232f3e;border-radius:14px;padding:14px;text-align:center}
-.card span{font-size:28px}
-input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+body{margin:0;font-family:Arial;background:#0f1622;color:#fff;padding:12px;padding-bottom:30px}
+.top{text-align:center;padding:8px}
+.top h1{margin:0;font-size:32px;letter-spacing:3px}
+.top p{margin:4px;color:#ffcc00;font-size:12px;letter-spacing:2px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.nav button{border:none;padding:11px 13px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
+.c1{background:#ffcc00}.c2{background:#00c2ff;color:#fff}.c3{background:#a100ff;color:#fff}.c4{background:#ff9800}.c5{background:#00e676}.c6{background:#ff4081;color:#fff}
+.page{display:none}.page.active{display:block}
+.hero{background:#1e2a3a;border-radius:18px;padding:22px;text-align:center}
+.hero h2{font-size:26px;margin:10px 0}
+.btn{border:none;padding:13px 16px;border-radius:20px;font-weight:bold;margin:6px;cursor:pointer;font-size:15px}
+.b-blue{background:#00c2ff;color:#fff}.b-yellow{background:#ffcc00}.b-green{background:#25D366;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{background:#1e2a3a;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:130px;object-fit:cover}
+.card-body{padding:10px}
+.card-body h3{margin:0;font-size:16px}
+.card-body p{margin:5px 0;color:#aaa;font-size:12px}
+.price{color:#00e676;font-weight:bold;font-size:16px}
+.small-btn{width:100%;padding:10px;border:none;border-radius:8px;font-weight:bold;margin-top:6px;cursor:pointer}
+.box{background:#1e2a3a;border-radius:16px;padding:16px;margin-top:12px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:none;font-size:15px;background:#fff;color:#000}
+.badge{background:#ffcc00;color:#000;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
+.sticker-row{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.sticker{flex:0 0 100px;background:#1e2a3a;border-radius:12px;padding:10px;text-align:center;font-size:30px}
 </style>
 </head>
 <body>
-<div class="top"><h1>JETHOLIC</h1><p>PREMIUM CHANNEL NETWORK</p></div>
+<div class="top"><h1>⚡ JETHOLIC</h1><p>PREMIUM STORE • CHANNEL • VIP</p></div>
 
 <div class="nav">
-<button class="b1" onclick="showPage('home')">🏠 Home</button>
-<button class="b2" onclick="showPage('public')">🌐 Public</button>
-<button class="b3" onclick="showPage('vip')">👑 VIP</button>
-<button class="b4" onclick="showPage('request')">🎟️ VIP Request</button>
-<button class="b5" onclick="showPage('admin')">⚙️ Admin</button>
+<button class="c1" onclick="showPage('home')">🏠 Home</button>
+<button class="c2" onclick="showPage('shop')">🛍️ Shop</button>
+<button class="c2" onclick="showPage('public')">🌐 Public</button>
+<button class="c3" onclick="showPage('vip')">👑 VIP</button>
+<button class="c4" onclick="showPage('request')">🎟️ VIP Request</button>
+<button class="c6" onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+<button class="c5" onclick="showPage('admin')">⚙️ Admin</button>
 </div>
 
+<!-- HOME -->
 <div id="home" class="page active">
-<div class="big">⚡</div>
+<div class="hero">
+<div style="font-size:45px">⚡</div>
 <h2>WELCOME TO<br>JETHOLIC</h2>
-<p style="color:#ccc">Explore Public Channel and request access to our exclusive VIP community.</p>
-<button class="btn blue" onclick="showPage('public')">🌐 Explore Public</button>
-<button class="btn yellow" onclick="showPage('request')">⭐ Get VIP Access</button>
-<div class="cards">
-<div class="card" onclick="showPage('public')"><span>🌐</span><br><b>Public Channel</b><br><small>Open for everyone</small></div>
-<div class="card" onclick="showPage('vip')"><span>👑</span><br><b>VIP Channel</b><br><small>Exclusive approved access</small></div>
-<div class="card" onclick="showPage('request')"><span>🎟️</span><br><b>VIP Requests</b><br><small>Submit your Game ID</small></div>
+<p style="color:#ccc">Charger • Pen • Stickers • VIP Channel - Sab Kuch Ek Jagah!</p>
+<button class="btn b-blue" onclick="showPage('shop')">🛍️ Shop Dekho</button>
+<button class="btn b-yellow" onclick="showPage('request')">⭐ VIP Join Karo</button>
 </div>
-<p style="color:#666;font-size:11px;margin-top:16px">JETHOLIC CHANNEL PLATFORM</p>
+<div style="text-align:center;margin:14px 0"><b>🔥 TRENDING STICKERS 🔥</b></div>
+<div class="sticker-row">
+<div class="sticker">🔥<br><small>Fire</small><br><b>₹19</b></div>
+<div class="sticker">⚡<br><small>Power</small><br><b>₹19</b></div>
+<div class="sticker">👑<br><small>King</small><br><b>₹29</b></div>
+<div class="sticker">🎮<br><small>Gaming</small><br><b>₹29</b></div>
+<div class="sticker">😎<br><small>Cool</small><br><b>₹19</b></div>
+</div>
+<div class="grid">
+<div class="card" onclick="showPage('shop')"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"><div class="card-body"><h3>Fast Charger</h3><p>65W Super Fast</p><div class="price">₹499</div></div></div>
+<div class="card" onclick="showPage('shop')"><img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500"><div class="card-body"><h3>JETHOLIC Pen</h3><p>Premium Metal</p><div class="price">₹99</div></div></div>
+</div>
 </div>
 
+<!-- SHOP -->
+<div id="shop" class="page">
+<h2>🛍️ JETHOLIC SHOP</h2>
+<div id="shopList"></div>
+</div>
+
+<!-- PUBLIC -->
 <div id="public" class="page">
-<div class="big">🌐</div><h2>PUBLIC CHANNEL</h2><p>Ye sabke liye khula hai!</p>
-<p>🔥 Daily Updates<br>🎮 Game Tips<br>💬 Community Chat</p>
-<button class="btn yellow" onclick="showPage('request')">VIP Join Karo</button>
-<button class="btn blue" onclick="showPage('home')">⬅ Back Home</button>
+<div class="box" style="text-align:center"><div style="font-size:40px">🌐</div><h2>PUBLIC CHANNEL</h2><p>Daily Updates • Game Tips • Free Stickers</p><button class="btn b-yellow" onclick="showPage('request')">VIP Join Karo</button></div>
+<div class="box">🔥 <b>Today's Update:</b> New Charger Stock Aa Gaya!<br><br>🎮 <b>Game Tip:</b> VIP me Secret Tricks Milte Hai!</div>
 </div>
 
+<!-- VIP -->
 <div id="vip" class="page">
-<div class="big">👑</div><h2>VIP CHANNEL</h2><p>Sirf Approved Members ke liye!</p>
-<p>✅ VIP Access Chahiye to pehle Request bhejo.</p>
-<button class="btn yellow" onclick="showPage('request')">Request Bhejo</button>
-<button class="btn blue" onclick="showPage('home')">⬅ Back Home</button>
+<div class="box" style="text-align:center"><div style="font-size:40px">👑</div><h2>VIP CHANNEL</h2><p>Only Approved Members</p><p>✅ Secret Deals<br>✅ Early Access<br>✅ VIP Stickers Free</p><button class="btn b-yellow" onclick="showPage('request')">Request Bhejo</button></div>
 </div>
 
+<!-- REQUEST -->
 <div id="request" class="page">
-<div class="big">🎟️</div><h2>VIP REQUEST</h2><p>Apna Game ID likho:</p>
-<input id="gid" placeholder="Apna Game ID likho...">
-<input id="gname" placeholder="Apna Naam likho...">
-<button class="btn yellow" style="width:100%" onclick="sendReq()">Request Bhejo ✅</button>
-<p id="msg" style="color:#00e676;font-weight:bold"></p>
-<button class="btn blue" onclick="showPage('home')">⬅ Back Home</button>
+<div class="box"><h2>🎟️ VIP REQUEST</h2>
+<input id="rName" placeholder="Apna Naam">
+<input id="rGame" placeholder="Game ID / Free Fire ID">
+<input id="rPhone" placeholder="WhatsApp Number">
+<button class="btn b-green" style="width:100%" onclick="sendVIP()">WhatsApp Pe Request Bhejo ✅</button>
+<p id="reqMsg" style="color:#00e676;font-weight:bold"></p>
+</div>
+<div class="box"><h3>📋 Meri Requests</h3><div id="myReq">Abhi koi request nahi hai.</div></div>
 </div>
 
+<!-- CART -->
+<div id="cart" class="page">
+<div class="box"><h2>🛒 MY CART</h2><div id="cartItems">Cart Khali Hai!</div><h3 id="total">Total: ₹0</h3><button class="btn b-green" style="width:100%" onclick="checkout()">WhatsApp Pe Order Karo</button><button class="btn b-blue" onclick="clearCart()">Cart Clear Karo</button></div>
+</div>
+
+<!-- ADMIN -->
 <div id="admin" class="page">
-<div class="big">⚙️</div><h2>ADMIN PANEL</h2><p>Admin Login</p>
-<input id="pass" type="password" placeholder="Password likho...">
-<button class="btn yellow" style="width:100%" onclick="login()">Login</button>
-<p id="amsg"></p>
-<button class="btn blue" onclick="showPage('home')">⬅ Back Home</button>
+<div class="box"><h2>⚙️ ADMIN PANEL</h2><p>Password: <b>1234</b></p><input id="adminPass" type="password" placeholder="Password"><button class="btn b-yellow" style="width:100%" onclick="adminLogin()">Login</button><p id="adminMsg"></p></div>
+<div id="adminArea" style="display:none">
+<div class="box"><h3>➕ Naya Product Add Karo</h3><input id="pName" placeholder="Product Naam - Jaise Charger"><input id="pPrice" type="number" placeholder="Price - Jaise 499"><input id="pDesc" placeholder="Description"><button class="btn b-green" style="width:100%" onclick="addProduct()">Product Add Karo</button></div>
+<div class="box"><h3>📦 Sab Products</h3><div id="adminProducts"></div></div>
+<div class="box"><h3>🎟️ VIP Requests</h3><div id="adminReq"></div></div>
+<div class="box"><h3>📊 Total Orders: <span id="orderCount">0</span></h3><button class="btn b-blue" onclick="alert('Sab Data Clear Ho Gaya!');localStorage.clear();location.reload()">Sab Data Clear Karo</button></div>
+</div>
 </div>
 
 <script>
+let products=[
+{name:"65W Fast Charger",price:499,desc:"Super Fast • Type-C • 1 Year Warranty",img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"},
+{name:"JETHOLIC Premium Pen",price:99,desc:"Metal Body • Smooth Writing",img:"https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500"},
+{name:"JETHOLIC Sticker Pack (10)",price:99,desc:"Waterproof • Cool Designs",img:"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500"},
+{name:"Type-C Cable 1.5m",price:149,desc:"Fast Charging • Strong",img:"https://images.unsplash.com/photo-1588508065123-287b28e013da?w=500"},
+{name:"Wireless Earbuds",price:799,desc:"Bass • Bluetooth 5.3",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"},
+{name:"Gaming Sticker - Fire",price:29,desc:"Premium Vinyl Sticker",img:"https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500"}
+];
+let cart=JSON.parse(localStorage.getItem('jetholic_cart')||'[]');
+let requests=JSON.parse(localStorage.getItem('jetholic_req')||'[]');
+let savedProducts=JSON.parse(localStorage.getItem('jetholic_products')||'null');
+if(savedProducts){ products=savedProducts; }
+
 function showPage(id){
-  var all=document.querySelectorAll('.page');
-  for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
 }
-function sendReq(){
-  var g=document.getElementById('gid').value;
-  var n=document.getElementById('gname').value;
-  if(!g||!n){ alert('Game ID aur Naam dono likho!'); return; }
-  document.getElementById('msg').innerText='✅ Request Bhej Di Gayi! '+n+' - '+g;
-  alert('Request Bhej Di Gayi!');
+function renderShop(){
+  let h='';
+  products.forEach((p,i)=>{
+    h+='<div class="card" style="margin-bottom:12px"><img src="'+p.img+'"><div class="card-body"><h3>'+p.name+' <span class="badge">NEW</span></h3><p>'+p.desc+'</p><div class="price">₹'+p.price+' <del style="color:#999;font-size:13px">₹'+(p.price*2)+'</del></div><button class="small-btn" style="background:#25D366;color:#fff" onclick="buyNow('+i+')">WhatsApp Pe Order</button><button class="small-btn" style="background:#fff" onclick="addToCart('+i+')">🛒 Add To Cart</button></div></div>';
+  });
+  document.getElementById('shopList').innerHTML=h;
+  renderAdminProducts();
 }
-function login(){
-  var p=document.getElementById('pass').value;
-  if(p==='1234'){ document.getElementById('amsg').innerText='✅ Welcome Admin!'; alert('Login Ho Gaya!'); }
-  else{ alert('Galat Password! Password hai: 1234'); }
+function addToCart(i){ cart.push(products[i]); saveCart(); alert(products[i].name+' Cart me add ho gaya!'); }
+function saveCart(){ localStorage.setItem('jetholic_cart',JSON.stringify(cart)); document.getElementById('cartCount').innerText=cart.length; renderCart(); }
+function renderCart(){
+  if(cart.length===0){ document.getElementById('cartItems').innerHTML='Cart Khali Hai!'; document.getElementById('total').innerText='Total: ₹0'; return; }
+  let h='',t=0;
+  cart.forEach((p,i)=>{ h+='<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #333"><span>'+p.name+'</span><b>₹'+p.price+' <span onclick="removeItem('+i+')" style="color:red;cursor:pointer">❌</span></b></div>'; t+=p.price; });
+  document.getElementById('cartItems').innerHTML=h;
+  document.getElementById('total').innerText='Total: ₹'+t;
 }
+function removeItem(i){ cart.splice(i,1); saveCart(); }
+function clearCart(){ cart=[]; saveCart(); }
+function buyNow(i){ let p=products[i]; window.open('https://wa.me/919876543210?text='+encodeURIComponent('Mujhe chahiye: '+p.name+' - ₹'+p.price),'_blank'); }
+function checkout(){
+  if(cart.length===0){ alert('Cart Khali Hai!'); return; }
+  let msg='Mujhe Order Karna Hai:\n'; cart.forEach(p=>msg+='- '+p.name+' ₹'+p.price+'\n');
+  window.open('https://wa.me/919876543210?text='+encodeURIComponent(msg),'_blank');
+}
+function sendVIP(){
+  let n=document.getElementById('rName').value, g=document.getElementById('rGame').value, ph=document.getElementById('rPhone').value;
+  if(!n||!g){ alert('Naam aur Game ID likho!'); return; }
+  requests.push({name:n,game:g,phone:ph});
+  localStorage.setItem('jetholic_req',JSON.stringify(requests));
+  document.getElementById('reqMsg').innerText='✅ Request Bhej Di Gayi! '+n;
+  document.getElementById('myReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' - '+r.game+'</div>').join('');
+  alert('VIP Request Bhej Di Gayi!');
+}
+function adminLogin(){
+  if(document.getElementById('adminPass').value==='1234'){
+    document.getElementById('adminArea').style.display='block';
+    document.getElementById('adminMsg').innerText='✅ Welcome Admin!';
+    renderAdminReq();
+  } else { alert('Galat Password! Password hai: 1234'); }
+}
+function addProduct(){
+  let n=document.getElementById('pName').value, pr=parseInt(document.getElementById('pPrice').value), d=document.getElementById('pDesc').value||'New Product';
+  if(!n||!pr){ alert('Naam aur Price likho!'); return; }
+  products.push({name:n,price:pr,desc:d,img:'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=500'});
+  localStorage.setItem('jetholic_products',JSON.stringify(products));
+  renderShop(); alert('Product Add Ho Gaya!');
+}
+function renderAdminProducts(){
+  document.getElementById('adminProducts').innerHTML=products.map((p,i)=>'<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333"><span>'+p.name+' - ₹'+p.price+'</span><span onclick="delProduct('+i+')" style="color:red;cursor:pointer">Delete ❌</span></div>').join('');
+}
+function delProduct(i){ products.splice(i,1); localStorage.setItem('jetholic_products',JSON.stringify(products)); renderShop(); }
+function renderAdminReq(){
+  if(requests.length===0){ document.getElementById('adminReq').innerHTML='Koi Request Nahi Hai'; return; }
+  document.getElementById('adminReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' | 🎮 '+r.game+' | 📱 '+r.phone+'</div>').join('');
+}
+renderShop(); saveCart();
+if(requests.length>0){ document.getElementById('myReq').innerHTML=requests.map(r=>'<div>👤 '+r.name+' - '+r.game+'</div>').join(''); }
 </script>
 </body>
 </html>
