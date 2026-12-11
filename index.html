@@ -4,280 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JETHOLIC | Channel Platform</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
- --blue:#477dff;
- --purple:#9b5cff;
- --glass:rgba(15,22,39,.82);
- --border:rgba(255,255,255,.13);
-}
-body{
- margin:0;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- background:
- linear-gradient(rgba(4,8,18,.72),rgba(4,8,18,.88)),
- url("wallpaper.jpg") center/cover fixed;
-}
-header{
- padding:22px 15px;
- text-align:center;
- background:rgba(8,12,25,.85);
- border-bottom:1px solid var(--border);
- backdrop-filter:blur(15px);
-}
-.logo{
- font-size:25px;
- font-weight:900;
- letter-spacing:2px;
- background:linear-gradient(90deg,#fff,#58a4ff,#b78aff);
- -webkit-background-clip:text;
- color:transparent;
-}
+:root{--blue:#477dff;--purple:#9b5cff;--glass:rgba(15,22,39,.82);--border:rgba(255,255,255,.13)}
+body{margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;background:linear-gradient(rgba(4,8,18,.72),rgba(4,8,18,.88)),url("wallpaper.jpg") center/cover fixed}
+header{padding:22px 15px;text-align:center;background:rgba(8,12,25,.85);border-bottom:1px solid var(--border);backdrop-filter:blur(15px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#58a4ff,#b78aff);-webkit-background-clip:text;color:transparent}
 .subtitle{font-size:11px;color:#aab8d5;margin-top:7px}
-nav{
- display:flex;
- gap:9px;
- padding:12px;
- justify-content:center;
- flex-wrap:wrap;
- background:rgba(10,15,30,.8);
-}
-button{
- border:1px solid rgba(255,255,255,.15);
- padding:12px 16px;
- border-radius:11px;
- color:white;
- font-weight:bold;
- background:linear-gradient(135deg,#2865ee,#7045d9);
- cursor:pointer;
- box-shadow:0 5px 15px #0006;
- transition:.2s;
-}
+nav{display:flex;gap:9px;padding:12px;justify-content:center;flex-wrap:wrap;background:rgba(10,15,30,.8)}
+button{border:1px solid rgba(255,255,255,.15);padding:12px 16px;border-radius:11px;color:white;font-weight:bold;background:linear-gradient(135deg,#2865ee,#7045d9);cursor:pointer;box-shadow:0 5px 15px #0006}
 button:active{transform:scale(.96)}
-button:hover{filter:brightness(1.2)}
 .container{max-width:850px;margin:auto;padding:16px}
-.card{
- background:var(--glass);
- border:1px solid var(--border);
- border-radius:19px;
- padding:20px;
- margin:16px 0;
- backdrop-filter:blur(16px);
- box-shadow:0 12px 35px #0008;
-}
-h2{font-size:21px}
-h3{color:#91b7ff}
-.hero{
- text-align:center;
- padding:35px 15px;
-}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:19px;padding:20px;margin:16px 0;backdrop-filter:blur(16px);box-shadow:0 12px 35px #0008}
+h2{font-size:21px}h3{color:#91b7ff}
+.hero{text-align:center;padding:35px 15px}
 .hero h1{font-size:35px;margin:10px 0}
 .hero p{color:#c5cce0;line-height:1.6}
-.icon{
- display:inline-flex;
- width:53px;height:53px;
- justify-content:center;align-items:center;
- border-radius:16px;
- font-size:27px;
- background:linear-gradient(145deg,#456aff,#713cbd);
- box-shadow:0 8px 20px #0008,inset 0 2px 5px #ffffff55;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:12px;
-}
-.stat{
- background:#ffffff0b;
- border:1px solid var(--border);
- padding:16px;border-radius:15px;
-}
+.icon{display:inline-flex;width:53px;height:53px;justify-content:center;align-items:center;border-radius:16px;font-size:27px;background:linear-gradient(145deg,#456aff,#713cbd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{background:#ffffff0b;border:1px solid var(--border);padding:16px;border-radius:15px}
 .number{font-size:27px;font-weight:bold;color:#77aaff}
-input,textarea,select{
- width:100%;
- padding:14px;
- margin:8px 0;
- border:1px solid #ffffff25;
- border-radius:10px;
- background:#10182a;
- color:white;
- outline:none;
-}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ffffff25;border-radius:10px;background:#10182a;color:white;outline:none}
 textarea{min-height:100px;resize:vertical}
-label{font-size:13px;color:#c8d4ef}
 .hidden{display:none!important}
-.post{
- background:#ffffff0d;
- border:1px solid var(--border);
- border-radius:14px;
- padding:15px;margin:12px 0;
- overflow-wrap:anywhere;
-}
-.post img,.post video{
- max-width:100%;width:100%;
- border-radius:12px;margin-top:10px;
-}
+.post{background:#ffffff0d;border:1px solid var(--border);border-radius:14px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+.post img,.post video{max-width:100%;width:100%;border-radius:12px;margin-top:10px}
 .small{font-size:12px;color:#aab7d0}
 .danger{background:linear-gradient(135deg,#d92e4e,#921d42)}
 .success{background:linear-gradient(135deg,#168f6b,#1262a0)}
-footer{
- text-align:center;
- padding:25px;color:#aab5ca;font-size:12px;
-}
+footer{text-align:center;padding:25px;color:#aab5ca;font-size:12px}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">⚡ JETHOLIC</div>
- <div class="subtitle">PREMIUM CHANNEL NETWORK</div>
-</header>
-
+<header><div class="logo">⚡ JETHOLIC</div><div class="subtitle">PREMIUM CHANNEL NETWORK</div></header>
 <nav>
- <button onclick="showPage('home')">🏠 Home</button>
- <button onclick="showPage('public')">🌍 Public</button>
- <button onclick="showPage('vip')">👑 VIP</button>
- <button onclick="showPage('request')">🎫 VIP Request</button>
- <button onclick="showPage('admin')">⚙️ Admin</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('public')">🌍 Public</button>
+<button onclick="showPage('vip')">👑 VIP</button>
+<button onclick="showPage('request')">🎫 VIP Request</button>
+<button onclick="showPage('admin')">⚙️ Admin</button>
 </nav>
-
 <div class="container">
-
 <section id="home">
- <div class="card hero">
-  <div class="icon">⚡</div>
-  <h1>WELCOME TO<br>JETHOLIC</h1>
-  <p>Explore our Public Channel and request access to our exclusive VIP community.</p>
-  <button onclick="showPage('public')">🌍 Explore Public</button>
-  <button onclick="showPage('request')">👑 Get VIP Access</button>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <div class="icon">🌍</div>
-   <h3>Public Channel</h3>
-   <p class="small">Open for everyone.</p>
-  </div>
-  <div class="card">
-   <div class="icon">👑</div>
-   <h3>VIP Channel</h3>
-   <p class="small">Exclusive approved access.</p>
-  </div>
-  <div class="card">
-   <div class="icon">🎫</div>
-   <h3>VIP Requests</h3>
-   <p class="small">Submit your Game ID.</p>
-  </div>
- </div>
+<div class="card hero"><div class="icon">⚡</div><h1>WELCOME TO<br>JETHOLIC</h1><p>Explore our Public Channel and request access to our exclusive VIP community.</p><button onclick="showPage('public')">🌍 Explore Public</button><button onclick="showPage('request')">👑 Get VIP Access</button></div>
+<div class="grid"><div class="card"><div class="icon">🌍</div><h3>Public Channel</h3><p class="small">Open for everyone.</p></div><div class="card"><div class="icon">👑</div><h3>VIP Channel</h3><p class="small">Exclusive approved access.</p></div><div class="card"><div class="icon">🎫</div><h3>VIP Requests</h3><p class="small">Submit your Game ID.</p></div></div>
 </section>
-
 <section id="public" class="hidden">
- <div class="card">
-  <h2>🌍 Public Channel</h2>
-  <p>Everyone can view public posts.</p>
-  <div class="stat">
-   <div class="small">PUBLIC MEMBERS</div>
-   <div class="number" id="publicCount">0</div>
-  </div>
-  <button onclick="joinPublic()">＋ Join Public Channel</button>
-  <div id="publicPosts"></div>
- </div>
+<div class="card"><h2>🌍 Public Channel</h2><p>Everyone can view public posts.</p><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="publicCount">0</div></div><button onclick="joinPublic()">＋ Join Public Channel</button><div id="publicPosts"></div></div>
 </section>
-
 <section id="request" class="hidden">
- <div class="card">
-  <h2>🎫 VIP ACCESS REQUEST</h2>
-  <p class="small">Enter your 9-digit Game ID to request VIP membership.</p>
-  <input id="gameId" type="text" inputmode="numeric" maxlength="9" placeholder="Enter 9 Digit Game ID">
-  <button onclick="sendRequest()">Submit VIP Request</button>
-  <p id="requestMessage"></p>
- </div>
- <div class="card">
-  <h3>🔎 Check Request Status</h3>
-  <input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter your Game ID">
-  <button onclick="checkRequest()">Check Status</button>
-  <div id="requestStatus"></div>
- </div>
+<div class="card"><h2>🎫 VIP ACCESS REQUEST</h2><p class="small">Enter your 9-digit Game ID to request VIP membership.</p><input id="gameId" type="text" inputmode="numeric" maxlength="9" placeholder="Enter 9 Digit Game ID"><button onclick="sendRequest()">Submit VIP Request</button><p id="requestMessage"></p></div>
+<div class="card"><h3>🔎 Check Request Status</h3><input id="checkId" maxlength="9" inputmode="numeric" placeholder="Enter your Game ID"><button onclick="checkRequest()">Check Status</button><div id="requestStatus"></div></div>
 </section>
-
 <section id="vip" class="hidden">
- <div class="card">
-  <h2>👑 VIP CHANNEL</h2>
-  <p>Only approved members can access VIP content.</p>
-  <div class="stat">
-   <div class="small">VIP MEMBERS</div>
-   <div class="number" id="vipCount">0</div>
-  </div>
-  <p class="small">Submit your Game ID in VIP Request. After approval, check your status here.</p>
-  <button onclick="showPage('request')">🎫 Request VIP Access</button>
-  <div id="vipPosts"></div>
- </div>
+<div class="card"><h2>👑 VIP CHANNEL</h2><p>Only approved members can access VIP content.</p><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="vipCount">0</div></div><p class="small">Submit your Game ID in VIP Request. After approval, check your status here.</p><button onclick="showPage('request')">🎫 Request VIP Access</button><div id="vipPosts"></div></div>
 </section>
-
 <section id="admin" class="hidden">
- <div class="card" id="adminLogin">
-  <h2>🔐 ADMIN LOGIN</h2>
-  <input id="adminUser" placeholder="Admin Username">
-  <input id="adminPass" type="password" placeholder="Admin Password">
-  <button onclick="adminLogin()">Login to Dashboard</button>
-  <p id="adminMessage"></p>
- </div>
- <div id="adminPanel" class="hidden">
-  <div class="card">
-   <h2>⚙️ ADMIN CONTROL CENTER</h2>
-   <p class="small">Manage your channel platform.</p>
-   <button class="danger" onclick="adminLogout()">Logout</button>
-  </div>
-  <div class="grid">
-   <div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="adminPublic">0</div></div>
-   <div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="adminVip">0</div></div>
-   <div class="stat"><div class="small">PENDING REQUESTS</div><div class="number" id="pendingCount">0</div></div>
-  </div>
-  <div class="card">
-   <h3>📢 Publish New Post</h3>
-   <textarea id="postText" placeholder="Write your announcement..."></textarea>
-   <input type="file" id="postFile" accept="image/*,video/*">
-   <select id="postChannel"><option value="public">Public Channel</option><option value="vip">VIP Channel</option></select>
-   <button onclick="addPost()">Publish Post</button>
-  </div>
-  <div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
-  <div class="card"><h3>🔗 VIP Channel Invitation Link</h3><input id="vipLink" placeholder="Enter your VIP channel link"><button onclick="saveVipLink()">Save Invitation Link</button></div>
-  <div class="card"><h3>🗑️ Manage Posts</h3><div id="adminPosts"></div></div>
- </div>
+<div class="card" id="adminLogin"><h2>🔐 ADMIN LOGIN</h2><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login to Dashboard</button><p id="adminMessage"></p></div>
+<div id="adminPanel" class="hidden">
+<div class="card"><h2>⚙️ ADMIN CONTROL CENTER</h2><p class="small">Manage your channel platform.</p><button class="danger" onclick="adminLogout()">Logout</button></div>
+<div class="grid"><div class="stat"><div class="small">PUBLIC MEMBERS</div><div class="number" id="adminPublic">0</div></div><div class="stat"><div class="small">VIP MEMBERS</div><div class="number" id="adminVip">0</div></div><div class="stat"><div class="small">PENDING REQUESTS</div><div class="number" id="pendingCount">0</div></div></div>
+<div class="card"><h3>📢 Publish New Post</h3><textarea id="postText" placeholder="Write your announcement..."></textarea><input type="file" id="postFile" accept="image/*,video/*"><select id="postChannel"><option value="public">Public Channel</option><option value="vip">VIP Channel</option></select><button onclick="addPost()">Publish Post</button></div>
+<div class="card"><h3>🎫 VIP REQUEST MANAGEMENT</h3><div id="adminRequests"></div></div>
+<div class="card"><h3>🔗 VIP Channel Invitation Link</h3><input id="vipLink" placeholder="Enter your VIP channel link"><button onclick="saveVipLink()">Save Invitation Link</button></div>
+<div class="card"><h3>🗑️ Manage Posts</h3><div id="adminPosts"></div></div>
+</div>
 </section>
 </div>
-
 <footer>JETHOLIC CHANNEL PLATFORM<br>Professional Community Network</footer>
-
 <script>
 const ADMIN_USER = "ZISHAN";
 const ADMIN_PASS = "80845449";
-
 let isAdmin = false;
-
-function getData(key, fallback){
- try{ return JSON.parse(localStorage.getItem(key)) ?? fallback; }catch(e){return fallback;}
-}
+function getData(key, fallback){ try{ return JSON.parse(localStorage.getItem(key)) ?? fallback; }catch(e){return fallback;} }
 function save(key,value){ localStorage.setItem(key,JSON.stringify(value)); }
-
 let publicMembers=getData("publicMembers",[]);
 let requests=getData("vipRequests",[]);
 let posts=getData("channelPosts",[]);
 let vipLink=localStorage.getItem("vipLink") || "";
-
 function showPage(id){
  document.querySelectorAll("body > .container > section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
- if(id==="admin" && isAdmin){
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-  renderAdmin();
- }
+ if(id==="admin" && isAdmin){ document.getElementById("adminLogin").classList.add("hidden"); document.getElementById("adminPanel").classList.remove("hidden"); renderAdmin(); }
  if(id==="public") renderPosts("public");
  if(id==="vip") renderPosts("vip");
  updateCounts();
@@ -285,11 +93,7 @@ function showPage(id){
 function joinPublic(){
  let joined=localStorage.getItem("publicJoined");
  if(joined){ alert("You have already joined Public Channel."); return; }
- publicMembers.push("member");
- save("publicMembers",publicMembers);
- localStorage.setItem("publicJoined","yes");
- updateCounts();
- alert("Joined successfully!");
+ publicMembers.push("member"); save("publicMembers",publicMembers); localStorage.setItem("publicJoined","yes"); updateCounts(); alert("Joined successfully!");
 }
 function sendRequest(){
  const id=document.getElementById("gameId").value.trim();
@@ -297,9 +101,7 @@ function sendRequest(){
  if(!/^[0-9]{9}$/.test(id)){ msg.innerText="Please enter exactly 9 digits."; return; }
  if(requests.some(r=>r.id===id)){ msg.innerText="This Game ID already has a request."; return; }
  requests.push({ id:id, status:"Pending", message:"", date:new Date().toLocaleString() });
- save("vipRequests",requests);
- document.getElementById("gameId").value="";
- msg.innerText="Request submitted successfully!";
+ save("vipRequests",requests); document.getElementById("gameId").value=""; msg.innerText="Request submitted successfully!";
 }
 function checkRequest(){
  const id=document.getElementById("checkId").value.trim();
@@ -314,14 +116,12 @@ function checkRequest(){
   const title=document.createElement("h3"); title.textContent="✅ VIP REQUEST APPROVED!";
   const message=document.createElement("p"); message.textContent=r.message || "Your request is approved.";
   result.append(title,message);
-  if(r.link){
-   const a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="Open VIP Channel"; a.style.color="#83b5ff"; result.appendChild(a);
-  }
+  if(r.link){ const a=document.createElement("a"); a.href=r.link; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="Open VIP Channel"; a.style.color="#83b5ff"; result.appendChild(a); }
  }
 }
 function adminLogin(){
- const u=document.getElementById("adminUser").value;
- const p=document.getElementById("adminPass").value;
+ const u=document.getElementById("adminUser").value.trim();
+ const p=document.getElementById("adminPass").value.trim();
  if(u===ADMIN_USER && p===ADMIN_PASS){
   isAdmin=true;
   document.getElementById("adminLogin").classList.add("hidden");
@@ -329,22 +129,14 @@ function adminLogin(){
   renderAdmin();
  }else{ document.getElementById("adminMessage").innerText="Incorrect login details."; }
 }
-function adminLogout(){
- isAdmin=false;
- document.getElementById("adminLogin").classList.remove("hidden");
- document.getElementById("adminPanel").classList.add("hidden");
- document.getElementById("adminPass").value="";
-}
+function adminLogout(){ isAdmin=false; document.getElementById("adminLogin").classList.remove("hidden"); document.getElementById("adminPanel").classList.add("hidden"); document.getElementById("adminPass").value=""; }
 function approveRequest(id){
  if(!isAdmin)return;
  const r=requests.find(x=>x.id===id); if(!r)return;
  if(!vipLink){ alert("First save the VIP invitation link."); return; }
  r.status="Approved"; r.message="Congratulations! Your VIP request has been approved."; r.link=vipLink;
- if(!getData("vipMembers",[]).includes(id)){
-  let members=getData("vipMembers",[]); members.push(id); save("vipMembers",members);
- }
- save("vipRequests",requests); renderAdmin();
- alert("Request approved. User can now see the invitation link in Check Status.");
+ if(!getData("vipMembers",[]).includes(id)){ let members=getData("vipMembers",[]); members.push(id); save("vipMembers",members); }
+ save("vipRequests",requests); renderAdmin(); alert("Request approved.");
 }
 function rejectRequest(id){
  if(!isAdmin)return;
@@ -371,11 +163,7 @@ function addPost(){
   reader.onload=()=>{ post.file=reader.result; post.type=file.type; posts.unshift(post); save("channelPosts",posts); finishPost(); };
   reader.readAsDataURL(file);
  }else{ posts.unshift(post); save("channelPosts",posts); finishPost(); }
- function finishPost(){
-  document.getElementById("postText").value="";
-  document.getElementById("postFile").value="";
-  renderAdmin(); renderPosts(channel); alert("Post published!");
- }
+ function finishPost(){ document.getElementById("postText").value=""; document.getElementById("postFile").value=""; renderAdmin(); renderPosts(channel); alert("Post published!"); }
 }
 function renderPosts(channel){
  const target=document.getElementById(channel==="public"?"publicPosts":"vipPosts");
@@ -420,14 +208,9 @@ function updateCounts(){
  const pending=requests.filter(r=>r.status==="Pending").length;
  document.getElementById("publicCount").innerText=publicMembers.length;
  document.getElementById("vipCount").innerText=vipMembers.length;
- if(isAdmin){
-  document.getElementById("adminPublic").innerText=publicMembers.length;
-  document.getElementById("adminVip").innerText=vipMembers.length;
-  document.getElementById("pendingCount").innerText=pending;
- }
+ if(isAdmin){ document.getElementById("adminPublic").innerText=publicMembers.length; document.getElementById("adminVip").innerText=vipMembers.length; document.getElementById("pendingCount").innerText=pending; }
 }
 updateCounts();
 </script>
-
 </body>
 </html>
