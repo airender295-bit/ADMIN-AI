@@ -16,7 +16,7 @@ header{height:64px;position:sticky;top:0;z-index:5;background:#21131dee;backdrop
 .brandIcon{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff83a9,#c72c68);display:grid;place-items:center;font-weight:bold;font-size:19px;overflow:hidden}
 .brandIcon img{width:100%;height:100%;object-fit:cover}
 .brand{flex:1}
-.brand b{font-size:19px;cursor:pointer;user-select:none}
+.brand b{font-size:19px;cursor:pointer}
 .brand small{display:block;color:#a9c2b7;margin-top:3px}
 .headBtn{background:white;color:#222;width:40px;height:40px;border-radius:50%;font-size:20px}
 main{max-width:760px;margin:auto;padding:14px 10px 95px}
@@ -78,9 +78,10 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <div id="toast"></div>
 <div class="modal hidden" id="authModal">
 <div class="dialog">
-<h2>Admin Login - Hidden</h2>
-<p class="hint">Sirf Admin ke liye. Members ko ye dikhega hi nahi.</p>
-<input class="field" id="authEmail" type="text" placeholder="ID - jetholic">
+<h2>Admin Login</h2>
+<p class="hint">Sirf Admin ke liye.</p>
+<input type="hidden" id="authEmail" value="jetholic">
+<p class="hint" style="text-align:center">Admin ID: •••••••• (Hidden)</p>
 <input class="field" id="authPassword" type="password" placeholder="Password">
 <button class="action" id="loginBtn">Login</button>
 <button class="action secondary" id="googleBtn">Continue with Google</button>
@@ -162,14 +163,14 @@ let showMedia = false;
 let subscribed = false;
 let brand = { name:"JETHOLIC", icon:"" };
 let firstLoad = true;
-let tapCount = 0; let tapTimer = null;
+let tapCount = 0;
+let tapTimer = null;
 const emojiList = ["🔥","❤️","😍","😂","😎","👍","🎉","💯","🚀","👑","⭐","💥","🙏","🥳","😱","💎","⚡","🌹","🦋","🤝","😇","🤣","🫶","🎯"];
 function toast(t){ $("toast").textContent=t; $("toast").style.display="block"; setTimeout(()=>{ $("toast").style.display="none"; },2600); }
 function show(id){ $(id).classList.remove("hidden"); }
 function hide(id){ $(id).classList.add("hidden"); }
 function getGuestId(){ let g=localStorage.getItem("jetholic_guest"); if(!g){ g="guest_"+Date.now()+"_"+Math.floor(Math.random()*9999); localStorage.setItem("jetholic_guest",g); } return g; }
 document.querySelectorAll("[data-close]").forEach(b=>{ b.onclick=()=>hide(b.dataset.close); });
-// SECRET ADMIN LOGIN - Title pe 5 baar dabao
 $("siteTitle").onclick=()=>{ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{ tapCount=0; },1500); if(tapCount>=5){ tapCount=0; if(isAdmin){ show("adminModal"); }else{ show("authModal"); } } };
 $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
@@ -221,7 +222,6 @@ $("googleBtn").onclick=async()=>{ try{ await signInWithPopup(auth, new GoogleAut
 $("logoutBtn").onclick=()=>{ signOut(auth); hide("accountModal"); };
 $("accountBtn").onclick=()=>{ if(!isAdmin){ toast("Members FREE - No Login Needed"); return; } $("accountInfo").textContent = user.email || "Admin"; show("accountModal"); };
 $("openAdminBtn").onclick=()=>{ hide("accountModal"); show("adminModal"); };
-// MEMBERS FREE - Subscribe bina Login ke
 $("subscribeBtn").onclick=async()=>{ try{ const gid=getGuestId(); const r=doc(db,"subscriptions",gid); if(subscribed){ await setDoc(r,{active:false,updatedAt:serverTimestamp()},{merge:true}); }else{ await setDoc(r,{active:true,updatedAt:serverTimestamp(),email:"guest"},{merge:true}); } toast(subscribed?"Unsubscribed":"Subscribed"); }catch(e){ toast(e.message); } };
 $("allTab").onclick=()=>{ showMedia=false; $("allTab").classList.add("active"); $("mediaTab").classList.remove("active"); render(); };
 $("mediaTab").onclick=()=>{ showMedia=true; $("mediaTab").classList.add("active"); $("allTab").classList.remove("active"); render(); };
@@ -287,12 +287,12 @@ onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand,
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
 onAuthStateChanged(auth,async u=>{
   user=u;
-  if(!u){ isAdmin=false; $("adminBadge").classList.add("hidden"); $("openAdminBtn").classList.add("hidden"); return; }
+  if(!u){ isAdmin=false; hide("authModal"); $("adminBadge").classList.add("hidden"); $("openAdminBtn").classList.add("hidden"); return; }
   hide("authModal");
   isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;
   $("adminBadge").classList.toggle("hidden", !isAdmin);
   $("openAdminBtn").classList.toggle("hidden", !isAdmin);
-  if(isAdmin){ const s=await getDoc(doc(db,"subscriptions",getGuestId())); subscribed=s.exists()&& s.data().active===true; $("subscribeBtn").textContent=subscribed?"✓":"＋"; $("accountInfo").textContent=(u.email||"Admin")+" • ADMIN"; }
+  if(isAdmin){ $("accountInfo").textContent=(u.email||"Admin")+" • ADMIN"; }
 });
 const CLOUD_NAME = "fffvn0lq";
 const CLOUD_PRESET = "jetholic";
@@ -300,4 +300,7 @@ async function uploadFile(file){
   $("publishBtn").textContent = "Uploading...";
   const formData = new FormData();
   formData.append("file", file);
-  formData.append
+  formData.append("upload_preset", CLOUD_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method:"POST", body: formData });
+  const data = await res.json();
+  if(!data.secure_url) throw new Error(data.
