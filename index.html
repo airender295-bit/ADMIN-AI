@@ -16,7 +16,7 @@ header{height:64px;position:sticky;top:0;z-index:5;background:#21131dee;backdrop
 .brandIcon{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff83a9,#c72c68);display:grid;place-items:center;font-weight:bold;font-size:19px;overflow:hidden}
 .brandIcon img{width:100%;height:100%;object-fit:cover}
 .brand{flex:1}
-.brand b{font-size:19px}
+.brand b{font-size:19px;cursor:pointer;user-select:none}
 .brand small{display:block;color:#a9c2b7;margin-top:3px}
 .headBtn{background:white;color:#222;width:40px;height:40px;border-radius:50%;font-size:20px}
 main{max-width:760px;margin:auto;padding:14px 10px 95px}
@@ -30,7 +30,6 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 .post audio{width:100%;margin-top:8px;background:#111;border-radius:12px;padding:8px}
 .postFoot{display:flex;justify-content:space-between;align-items:center;color:#91a49d;font-size:13px;margin-top:9px}
 .postFoot button{background:none;color:#71857d;padding:5px}
-.reaction{font-size:18px}
 .empty{text-align:center;color:#d7c8d1;padding:55px 15px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#21131df2;backdrop-filter:blur(12px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px;z-index:5;border-top:1px solid #ffffff18}
 .bottom input{flex:1;min-width:0;border:0;border-radius:22px;padding:13px;background:white;color:#222}
@@ -77,16 +76,15 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <button class="send" id="quickSend" disabled>➤</button>
 </div>
 <div id="toast"></div>
-<div class="modal" id="authModal">
+<div class="modal hidden" id="authModal">
 <div class="dialog">
-<h2>Welcome to JETHOLIC</h2>
-<p class="hint">Sign in to subscribe and view channel posts.</p>
-<input class="field" id="authEmail" type="text" placeholder="Email ya ID - jetholic">
+<h2>Admin Login - Hidden</h2>
+<p class="hint">Sirf Admin ke liye. Members ko ye dikhega hi nahi.</p>
+<input class="field" id="authEmail" type="text" placeholder="ID - jetholic">
 <input class="field" id="authPassword" type="password" placeholder="Password">
 <button class="action" id="loginBtn">Login</button>
-<button class="action secondary" id="signupBtn">Create account with email</button>
 <button class="action secondary" id="googleBtn">Continue with Google</button>
-<p class="hint">Admin: Enter ID JETHOLIC in the email field. Password is verified through Firebase Authentication.</p>
+<button class="action secondary" data-close="authModal">Close</button>
 </div>
 </div>
 <div class="modal hidden" id="accountModal">
@@ -164,11 +162,15 @@ let showMedia = false;
 let subscribed = false;
 let brand = { name:"JETHOLIC", icon:"" };
 let firstLoad = true;
+let tapCount = 0; let tapTimer = null;
 const emojiList = ["🔥","❤️","😍","😂","😎","👍","🎉","💯","🚀","👑","⭐","💥","🙏","🥳","😱","💎","⚡","🌹","🦋","🤝","😇","🤣","🫶","🎯"];
 function toast(t){ $("toast").textContent=t; $("toast").style.display="block"; setTimeout(()=>{ $("toast").style.display="none"; },2600); }
 function show(id){ $(id).classList.remove("hidden"); }
 function hide(id){ $(id).classList.add("hidden"); }
+function getGuestId(){ let g=localStorage.getItem("jetholic_guest"); if(!g){ g="guest_"+Date.now()+"_"+Math.floor(Math.random()*9999); localStorage.setItem("jetholic_guest",g); } return g; }
 document.querySelectorAll("[data-close]").forEach(b=>{ b.onclick=()=>hide(b.dataset.close); });
+// SECRET ADMIN LOGIN - Title pe 5 baar dabao
+$("siteTitle").onclick=()=>{ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{ tapCount=0; },1500); if(tapCount>=5){ tapCount=0; if(isAdmin){ show("adminModal"); }else{ show("authModal"); } } };
 $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
 function wrapText(before, after){
@@ -214,13 +216,13 @@ const stickers = [
 $("stickerGrid").innerHTML = stickers.map(s=>`<img src="${s}" data-s="${s}">`).join("");
 $("stickerGrid").querySelectorAll("img").forEach(im=>{ im.onclick=()=>{ $("mediaUrl").value = im.dataset.s; toast("Sticker selected! Ab Publish dabao"); }; });
 function emailFromId(v){ return v.trim().toLowerCase()==="jetholic" ? "jetholic@jetholic.app" : v.trim(); }
-$("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); toast("Login success"); }catch(e){ toast(e.message); } };
-$("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); toast("Account created"); }catch(e){ toast(e.message); } };
+$("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); toast("Admin Login success"); }catch(e){ toast(e.message); } };
 $("googleBtn").onclick=async()=>{ try{ await signInWithPopup(auth, new GoogleAuthProvider()); }catch(e){ toast(e.message); } };
 $("logoutBtn").onclick=()=>{ signOut(auth); hide("accountModal"); };
-$("accountBtn").onclick=()=>{ if(!user){ show("authModal"); return; } $("accountInfo").textContent = user.email || user.displayName || "Signed in"; show("accountModal"); };
+$("accountBtn").onclick=()=>{ if(!isAdmin){ toast("Members FREE - No Login Needed"); return; } $("accountInfo").textContent = user.email || "Admin"; show("accountModal"); };
 $("openAdminBtn").onclick=()=>{ hide("accountModal"); show("adminModal"); };
-$("subscribeBtn").onclick=async()=>{ if(!user){ show("authModal"); return; } try{ const r=doc(db,"subscriptions",user.uid); if(subscribed){ await setDoc(r,{active:false,updatedAt:serverTimestamp()},{merge:true}); }else{ await setDoc(r,{active:true,updatedAt:serverTimestamp(),email:user.email||""},{merge:true}); } toast(subscribed?"Unsubscribed":"Subscribed"); }catch(e){ toast(e.message); } };
+// MEMBERS FREE - Subscribe bina Login ke
+$("subscribeBtn").onclick=async()=>{ try{ const gid=getGuestId(); const r=doc(db,"subscriptions",gid); if(subscribed){ await setDoc(r,{active:false,updatedAt:serverTimestamp()},{merge:true}); }else{ await setDoc(r,{active:true,updatedAt:serverTimestamp(),email:"guest"},{merge:true}); } toast(subscribed?"Unsubscribed":"Subscribed"); }catch(e){ toast(e.message); } };
 $("allTab").onclick=()=>{ showMedia=false; $("allTab").classList.add("active"); $("mediaTab").classList.remove("active"); render(); };
 $("mediaTab").onclick=()=>{ showMedia=true; $("mediaTab").classList.add("active"); $("allTab").classList.remove("active"); render(); };
 function guessType(url){
@@ -271,11 +273,9 @@ function render(){
   if(firstLoad){ firstLoad=false; setTimeout(()=>{ window.scrollTo({top: document.body.scrollHeight, behavior:"auto"}); }, 400); }
 }
 async function likePost(id){
-  if(!user){ show("authModal"); return; }
   try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ likes:increment(1) }); }); }catch(e){ toast(e.message); }
 }
 async function reactPost(id, field){
-  if(!user){ show("authModal"); return; }
   try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ [field]:increment(1) }); }); }catch(e){ toast(e.message); }
 }
 async function countView(id){
@@ -287,15 +287,12 @@ onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand,
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
 onAuthStateChanged(auth,async u=>{
   user=u;
-  if(!u){ show("authModal"); $("subscribeBtn").textContent="＋"; $("adminBadge").classList.add("hidden"); return; }
+  if(!u){ isAdmin=false; $("adminBadge").classList.add("hidden"); $("openAdminBtn").classList.add("hidden"); return; }
   hide("authModal");
   isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;
   $("adminBadge").classList.toggle("hidden", !isAdmin);
   $("openAdminBtn").classList.toggle("hidden", !isAdmin);
-  const s=await getDoc(doc(db,"subscriptions",u.uid));
-  subscribed=s.exists()&& s.data().active===true;
-  $("subscribeBtn").textContent=subscribed?"✓":"＋";
-  $("accountInfo").textContent=(u.email||u.displayName||"Member")+(isAdmin?" • ADMIN":"");
+  if(isAdmin){ const s=await getDoc(doc(db,"subscriptions",getGuestId())); subscribed=s.exists()&& s.data().active===true; $("subscribeBtn").textContent=subscribed?"✓":"＋"; $("accountInfo").textContent=(u.email||"Admin")+" • ADMIN"; }
 });
 const CLOUD_NAME = "fffvn0lq";
 const CLOUD_PRESET = "jetholic";
@@ -303,5 +300,4 @@ async function uploadFile(file){
   $("publishBtn").textContent = "Uploading...";
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("upload_preset", CLOUD_PRESET);
-  const res = await fetch(`https://api.cloudinary.com/v
+  formData.append
