@@ -25,7 +25,7 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 .pill.active{background:var(--pink)}
 .post{background:white;color:#171117;border-radius:20px 20px 20px 5px;padding:12px;margin:12px 0;max-width:96%;box-shadow:0 8px 25px #0003}
 .postHead{display:flex;justify-content:space-between;color:var(--pink);font-size:14px;margin-bottom:8px}
-.postText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.postText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin-top:10px}
 .postMedia{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#111;margin-top:8px}
 .post audio{width:100%;margin-top:8px}
 .postFoot{display:flex;justify-content:space-between;align-items:center;color:#91a49d;font-size:13px;margin-top:9px}
@@ -45,6 +45,7 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 .adminTag{color:#ffc0d5;font-size:12px}
 .stickerGrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .stickerGrid button{font-size:26px;background:#ffffff14;border-radius:10px;padding:7px}
+.stickerGrid img{width:80px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer}
 #toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:white;color:#222;padding:10px 15px;border-radius:22px;z-index:20;display:none;max-width:90%}
 </style>
 </head>
@@ -95,7 +96,19 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <h2>Admin • Create post</h2>
 <label class="hint">Post text / caption</label>
 <textarea class="field" id="postText" rows="3" placeholder="Write a message…"></textarea>
+<div style="display:flex;gap:8px;margin:10px 0">
+<button type="button" class="pill active" id="tabEmoji">Emoji</button>
+<button type="button" class="pill" id="tabGif">GIFs</button>
+<button type="button" class="pill" id="tabSticker">Stickers</button>
+</div>
 <div class="stickerGrid" id="emojiPicker"></div>
+<div id="gifBox" class="hidden">
+<input class="field" id="gifSearch" placeholder="Search GIF... funny, love...">
+<div class="stickerGrid" id="gifGrid"></div>
+</div>
+<div id="stickerBox" class="hidden">
+<div class="stickerGrid" id="stickerGrid"></div>
+</div>
 <label class="hint">Attach photo, video or audio</label>
 <input class="field" id="mediaFile" type="file" accept="image/*,video/*,audio/*">
 <label class="hint">Or paste a sticker / image URL</label>
@@ -132,6 +145,7 @@ let posts = [];
 let showMedia = false;
 let subscribed = false;
 let brand = { name:"JETHOLIC", icon:"" };
+let firstLoad = true;
 const emojiList = ["🔥","❤️","😍","😂","😎","👍","🎉","💯","🚀","👑","⭐","💥","🙏","🥳","😱","💎","⚡","🌹","🦋","🤝","😇","🤣","🫶","🎯"];
 function toast(t){ $("toast").textContent=t; $("toast").style.display="block"; setTimeout(()=>{ $("toast").style.display="none"; },2600); }
 function show(id){ $(id).classList.remove("hidden"); }
@@ -139,6 +153,36 @@ function hide(id){ $(id).classList.add("hidden"); }
 document.querySelectorAll("[data-close]").forEach(b=>{ b.onclick=()=>hide(b.dataset.close); });
 $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
+// --- GIF + STICKER ---
+const TENOR_KEY = "AIzaSyAyimkuYQYF_FXJJv6NJqsAOG5wMLg";
+async function loadGifs(q="trending"){
+  try{
+    const url = `https://tenor.googleapis.com/v2/search?q=${encodeURIComponent(q)}&key=${TENOR_KEY}&limit=20&media_filter=gif`;
+    const r = await fetch(url); const d = await r.json();
+    $("gifGrid").innerHTML = (d.results||[]).map(g=>`<img src="${g.media_formats.tinygif.url}" data-gif="${g.media_formats.gif.url}">`).join("");
+    $("gifGrid").querySelectorAll("img").forEach(im=>{ im.onclick=()=>{ $("mediaUrl").value = im.dataset.gif; toast("GIF selected! Ab Publish dabao"); }; });
+  }catch(e){ toast("GIF load fail"); }
+}
+function setTab(which){
+  ["tabEmoji","tabGif","tabSticker"].forEach(id=>$(id).classList.remove("active"));
+  if(which==="emoji"){ $("tabEmoji").classList.add("active"); show("emojiPicker"); hide("gifBox"); hide("stickerBox"); }
+  if(which==="gif"){ $("tabGif").classList.add("active"); hide("emojiPicker"); show("gifBox"); hide("stickerBox"); loadGifs("trending"); }
+  if(which==="sticker"){ $("tabSticker").classList.add("active"); hide("emojiPicker"); hide("gifBox"); show("stickerBox"); }
+}
+$("tabEmoji").onclick=()=>setTab("emoji");
+$("tabGif").onclick=()=>setTab("gif");
+$("tabSticker").onclick=()=>setTab("sticker");
+$("gifSearch").oninput=(e)=>{ if(e.target.value.length>2) loadGifs(e.target.value); };
+const stickers = [
+"https://media.tenor.com/1sN9x3s2R1AAAAAi/cat-cute.gif",
+"https://media.tenor.com/5Q1H1y-9QjAAAAAi/fire.gif",
+"https://media.tenor.com/8Uq7dK2lZtAAAAAi/love-heart.gif",
+"https://media.tenor.com/2roXv8e5aU8AAAAi/happy-dance.gif",
+"https://media.tenor.com/7vM7yK2lZtAAAAAi/angry-cat.gif",
+"https://media.tenor.com/9vM7yK2lZtAAAAAi/cool.gif"
+];
+$("stickerGrid").innerHTML = stickers.map(s=>`<img src="${s}" data-s="${s}">`).join("");
+$("stickerGrid").querySelectorAll("img").forEach(im=>{ im.onclick=()=>{ $("mediaUrl").value = im.dataset.s; toast("Sticker selected! Ab Publish dabao"); }; });
 function emailFromId(v){ return v.trim().toLowerCase()==="jetholic" ? "jetholic@jetholic.app" : v.trim(); }
 $("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
 $("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
@@ -151,15 +195,13 @@ $("allTab").onclick=()=>{ showMedia=false; $("allTab").classList.add("active"); 
 $("mediaTab").onclick=()=>{ showMedia=true; $("mediaTab").classList.add("active"); $("allTab").classList.remove("active"); render(); };
 function mediaMarkup(p){ if(!p.url)return ""; if(p.type==="image"){ return `<img class="postMedia" src="${p.url}" alt="Post image" loading="lazy">`; } if(p.type==="video"){ return `<video class="postMedia" src="${p.url}" controls playsinline preload="metadata"></video>`; } if(p.type==="audio"){ return `<audio controls src="${p.url}"></audio>`; } return ""; }
 function safe(s){ return String(s??"").replace(/[&<>"']/g,c=>({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
-function render(){ const list = showMedia ? posts.filter(p=>["image","video","audio"].includes(p.type)) : posts; $("feed").innerHTML = list.length ? list.map(p=>` <article class="post"><div class="postHead"><span>${safe(brand.name)}</span><span>${p.createdAt?.toDate ? p.createdAt.toDate().toLocaleString() : ""}</span></div>${p.text ?`<div class="postText">${safe(p.text)}</div>`:""}${mediaMarkup(p)}<div class="postFoot"><span>◉ <b>${Number(p.views||0)}</b> views</span><span class="reaction">${safe(p.reaction||"")}</span><button data-react="${p.id}">♡ ${Number(p.likes||0)}</button></div></article> `).join("") : `<div class="empty">No posts yet.</div>`; document.querySelectorAll("[data-react]").forEach(b=>{ b.onclick=()=>likePost(b.dataset.react); }); }
+function render(){ const list = showMedia ? posts.filter(p=>["image","video","audio"].includes(p.type)) : posts; $("feed").innerHTML = list.length ? list.map(p=>` <article class="post"><div class="postHead"><span>${safe(brand.name)}</span><span>${p.createdAt?.toDate ? p.createdAt.toDate().toLocaleString() : ""}</span></div>${mediaMarkup(p)}${p.text ?`<div class="postText">${safe(p.text)}</div>`:""}<div class="postFoot"><span>◉ <b>${Number(p.views||0)}</b> views</span><span class="reaction">${safe(p.reaction||"")}</span><button data-react="${p.id}">♡ ${Number(p.likes||0)}</button></div></article> `).join("") : `<div class="empty">No posts yet.</div>`; document.querySelectorAll("[data-react]").forEach(b=>{ b.onclick=()=>likePost(b.dataset.react); }); if(firstLoad){ firstLoad=false; setTimeout(()=>{ window.scrollTo({top: document.body.scrollHeight, behavior:"auto"}); }, 400); } }
 async function likePost(id){ if(!user){ show("authModal"); return; } try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ likes:increment(1) }); }); }catch(e){ toast(e.message); } }
 async function countView(id){ const key="jetholic_seen_"+id; if(sessionStorage.getItem(key))return; sessionStorage.setItem(key,"1"); try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(s.exists()){ tx.update(r,{ views:increment(1) }); } }); }catch(e){ console.warn("View count:",e); } }
-onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")), snap=>{ posts=snap.docs.map(d=>({ id:d.id, ...d.data() })); render(); posts.forEach(p=>countView(p.id)); }, e=>toast("Posts: "+e.message));
+onSnapshot(query(collection(db,"posts"),orderBy("createdAt","asc")), snap=>{ posts=snap.docs.map(d=>({ id:d.id, ...d.data() })); render(); posts.forEach(p=>countView(p.id)); }, e=>toast("Posts: "+e.message));
 onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand, ...s.data() }; $("siteTitle").textContent=brand.name||"JETHOLIC"; if(brand.icon){ $("brandIcon").innerHTML=`<img src="${brand.icon}" alt="">`; }else{ $("brandIcon").textContent=(brand.name||"J").slice(0,1); } } }, e=>console.warn(e));
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
 onAuthStateChanged(auth,async u=>{ user=u; hide("authModal"); if(!u){ show("authModal"); $("subscribeBtn").textContent="＋"; $("adminBadge").classList.add("hidden"); return; } isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL; $("adminBadge").classList.toggle("hidden", !isAdmin); $("openAdminBtn").classList.toggle("hidden", !isAdmin); const s=await getDoc(doc(db,"subscriptions",u.uid)); subscribed=s.exists()&& s.data().active===true; $("subscribeBtn").textContent=subscribed?"✓":"＋"; $("accountInfo").textContent=(u.email||u.displayName||"Member")+(isAdmin?" • ADMIN":""); });
-
-// --- CLOUDINARY - Bada Video + Photo Free ---
 const CLOUD_NAME = "fffvn0lq";
 const CLOUD_PRESET = "jetholic";
 async function uploadFile(file){
