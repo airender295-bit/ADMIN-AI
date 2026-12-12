@@ -50,9 +50,9 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 @keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.25)}}
 @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
 @keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-.anim{ display:inline-block; animation: bounce .8s infinite; }
-.anim-heart{ display:inline-block; animation: heartbeat .8s infinite; }
-.anim-wiggle{ display:inline-block; animation: wiggle .6s infinite; }
+.anim{display:inline-block;animation:bounce .8s infinite}
+.anim-heart{display:inline-block;animation:heartbeat .8s infinite}
+.anim-wiggle{display:inline-block;animation:wiggle .6s infinite}
 .reactBtn{background:#f0f0f0!important;border-radius:20px!important;padding:5px 10px!important;font-size:13px;color:#333!important}
 </style>
 </head>
@@ -81,7 +81,7 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <div class="dialog">
 <h2>Welcome to JETHOLIC</h2>
 <p class="hint">Sign in to subscribe and view channel posts.</p>
-<input class="field" id="authEmail" type="email" placeholder="Email address">
+<input class="field" id="authEmail" type="text" placeholder="Email ya ID - jetholic">
 <input class="field" id="authPassword" type="password" placeholder="Password">
 <button class="action" id="loginBtn">Login</button>
 <button class="action secondary" id="signupBtn">Create account with email</button>
@@ -143,7 +143,7 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig = {
 apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
 authDomain:"jetholic-f822e.firebaseapp.com",
@@ -171,7 +171,6 @@ function hide(id){ $(id).classList.add("hidden"); }
 document.querySelectorAll("[data-close]").forEach(b=>{ b.onclick=()=>hide(b.dataset.close); });
 $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
-// --- BOLD / FONTS ---
 function wrapText(before, after){
   const t = $("postText"); const s = t.selectionStart, e = t.selectionEnd;
   const sel = t.value.substring(s,e) || "JETHOLIC";
@@ -185,7 +184,6 @@ $("btnStrike").onclick=()=>wrapText("~~","~~");
 $("btnBig").onclick=()=>wrapText("<big>","</big>");
 $("btnSmall").onclick=()=>wrapText("<small>","</small>");
 $("emojiBtn").onclick=()=>{ setTab("emoji"); $("emojiPicker").scrollIntoView({behavior:"smooth"}); };
-// --- GIF + STICKER ---
 const TENOR_KEY = "AIzaSyAyimkuYQYF_FXJJv6NJqsAOG5wMLg";
 async function loadGifs(q="trending"){
   try{
@@ -216,10 +214,10 @@ const stickers = [
 $("stickerGrid").innerHTML = stickers.map(s=>`<img src="${s}" data-s="${s}">`).join("");
 $("stickerGrid").querySelectorAll("img").forEach(im=>{ im.onclick=()=>{ $("mediaUrl").value = im.dataset.s; toast("Sticker selected! Ab Publish dabao"); }; });
 function emailFromId(v){ return v.trim().toLowerCase()==="jetholic" ? "jetholic@jetholic.app" : v.trim(); }
-$("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
-$("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
+$("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); toast("Login success"); }catch(e){ toast(e.message); } };
+$("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); toast("Account created"); }catch(e){ toast(e.message); } };
 $("googleBtn").onclick=async()=>{ try{ await signInWithPopup(auth, new GoogleAuthProvider()); }catch(e){ toast(e.message); } };
-$("logoutBtn").onclick=()=>{ signOut(auth); };
+$("logoutBtn").onclick=()=>{ signOut(auth); hide("accountModal"); };
 $("accountBtn").onclick=()=>{ if(!user){ show("authModal"); return; } $("accountInfo").textContent = user.email || user.displayName || "Signed in"; show("accountModal"); };
 $("openAdminBtn").onclick=()=>{ hide("accountModal"); show("adminModal"); };
 $("subscribeBtn").onclick=async()=>{ if(!user){ show("authModal"); return; } try{ const r=doc(db,"subscriptions",user.uid); if(subscribed){ await setDoc(r,{active:false,updatedAt:serverTimestamp()},{merge:true}); }else{ await setDoc(r,{active:true,updatedAt:serverTimestamp(),email:user.email||""},{merge:true}); } toast(subscribed?"Unsubscribed":"Subscribed"); }catch(e){ toast(e.message); } };
@@ -229,7 +227,6 @@ function guessType(url){
   url=url.toLowerCase().split("?")[0];
   if(url.endsWith(".mp3")||url.endsWith(".wav")||url.endsWith(".ogg")||url.endsWith(".m4a")) return "audio";
   if(url.endsWith(".mp4")||url.endsWith(".mov")||url.endsWith(".webm")) return "video";
-  if(url.endsWith(".gif")) return "image";
   return "image";
 }
 function mediaMarkup(p){
@@ -239,7 +236,6 @@ function mediaMarkup(p){
   if(p.type==="audio"){ return `<audio controls src="${p.url}" preload="metadata"></audio>`; }
   return "";
 }
-// --- SAFE + BOLD + ANIMATION EMOJI ---
 function safe(s){
   let t = String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   t = t.replace(/\*\*(.*?)\*\*/g,"<b>$1</b>");
@@ -268,7 +264,7 @@ function render(){
       <button class="reactBtn" data-react="${p.id}" data-field="r_love">😍 ${Number(p.r_love||0)}</button>
       <button class="reactBtn" data-react="${p.id}" data-field="r_like">👍 ${Number(p.r_like||0)}</button>
     </div>
-    <div class="postFoot"><span>👁️ <b>${Number(p.views||0)}</b> views • Real-time</span><button data-like="${p.id}">♡ ${Number(p.likes||0)} Likes</button></div>
+    <div class="postFoot"><span>👁️ <b>${Number(p.views||0)}</b> views</span><button data-like="${p.id}">♡ ${Number(p.likes||0)} Likes</button></div>
   </article>`).join("") : `<div class="empty">No posts yet.</div>`;
   document.querySelectorAll("[data-like]").forEach(b=>{ b.onclick=()=>likePost(b.dataset.like); });
   document.querySelectorAll("[data-react]").forEach(b=>{ b.onclick=()=>reactPost(b.dataset.react, b.dataset.field); });
@@ -286,14 +282,26 @@ async function countView(id){
   const key="jetholic_seen_"+id; if(sessionStorage.getItem(key))return; sessionStorage.setItem(key,"1");
   try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(s.exists()){ tx.update(r,{ views:increment(1) }); } }); }catch(e){ console.warn("View count:",e); }
 }
-// REAL-TIME - onSnapshot se Views/Likes turant sabko dikhenge
 onSnapshot(query(collection(db,"posts"),orderBy("createdAt","asc")), snap=>{ posts=snap.docs.map(d=>({ id:d.id, ...d.data() })); render(); posts.forEach(p=>countView(p.id)); }, e=>toast("Posts: "+e.message));
 onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand, ...s.data() }; $("siteTitle").textContent=brand.name||"JETHOLIC"; if(brand.icon){ $("brandIcon").innerHTML=`<img src="${brand.icon}" alt="">`; }else{ $("brandIcon").textContent=(brand.name||"J").slice(0,1); } } }, e=>console.warn(e));
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
-onAuthStateChanged(auth,async u=>{ user=u; hide("authModal"); if(!u){ show("authModal"); $("subscribeBtn").textContent="＋"; $("adminBadge").classList.add("hidden"); return; } isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL; $("adminBadge").classList.toggle("hidden", !isAdmin); $("openAdminBtn").classList.toggle("hidden", !isAdmin); const s=await getDoc(doc(db,"subscriptions",u.uid)); subscribed=s.exists()&& s.data().active===true; $("subscribeBtn").textContent=subscribed?"✓":"＋"; $("accountInfo").textContent=(u.email||u.displayName||"Member")+(isAdmin?" • ADMIN":""); });
+onAuthStateChanged(auth,async u=>{
+  user=u;
+  if(!u){ show("authModal"); $("subscribeBtn").textContent="＋"; $("adminBadge").classList.add("hidden"); return; }
+  hide("authModal");
+  isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL;
+  $("adminBadge").classList.toggle("hidden", !isAdmin);
+  $("openAdminBtn").classList.toggle("hidden", !isAdmin);
+  const s=await getDoc(doc(db,"subscriptions",u.uid));
+  subscribed=s.exists()&& s.data().active===true;
+  $("subscribeBtn").textContent=subscribed?"✓":"＋";
+  $("accountInfo").textContent=(u.email||u.displayName||"Member")+(isAdmin?" • ADMIN":"");
+});
 const CLOUD_NAME = "fffvn0lq";
 const CLOUD_PRESET = "jetholic";
 async function uploadFile(file){
   $("publishBtn").textContent = "Uploading...";
   const formData = new FormData();
-  fo
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUD_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v
