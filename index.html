@@ -25,9 +25,9 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 .pill.active{background:var(--pink)}
 .post{background:white;color:#171117;border-radius:20px 20px 20px 5px;padding:12px;margin:12px 0;max-width:96%;box-shadow:0 8px 25px #0003}
 .postHead{display:flex;justify-content:space-between;color:var(--pink);font-size:14px;margin-bottom:8px}
-.postText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin-top:10px}
+.postText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin-top:10px;font-size:16px}
 .postMedia{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#111;margin-top:8px}
-.post audio{width:100%;margin-top:8px}
+.post audio{width:100%;margin-top:8px;background:#111;border-radius:12px;padding:8px}
 .postFoot{display:flex;justify-content:space-between;align-items:center;color:#91a49d;font-size:13px;margin-top:9px}
 .postFoot button{background:none;color:#71857d;padding:5px}
 .reaction{font-size:18px}
@@ -47,6 +47,13 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 .stickerGrid button{font-size:26px;background:#ffffff14;border-radius:10px;padding:7px}
 .stickerGrid img{width:80px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer}
 #toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:white;color:#222;padding:10px 15px;border-radius:22px;z-index:20;display:none;max-width:90%}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.25)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.anim{ display:inline-block; animation: bounce .8s infinite; }
+.anim-heart{ display:inline-block; animation: heartbeat .8s infinite; }
+.anim-wiggle{ display:inline-block; animation: wiggle .6s infinite; }
+.reactBtn{background:#f0f0f0!important;border-radius:20px!important;padding:5px 10px!important;font-size:13px;color:#333!important}
 </style>
 </head>
 <body>
@@ -94,8 +101,19 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <div class="modal hidden" id="adminModal">
 <div class="dialog">
 <h2>Admin • Create post</h2>
-<label class="hint">Post text / caption</label>
-<textarea class="field" id="postText" rows="3" placeholder="Write a message…"></textarea>
+<label class="hint">Post text / caption - Bold / Fonts</label>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+<button type="button" class="pill" id="btnBold"><b>B</b> Bold</button>
+<button type="button" class="pill" id="btnItalic"><i>I</i> Italic</button>
+<button type="button" class="pill" id="btnMono">Mono</button>
+<button type="button" class="pill" id="btnStrike"><s>S</s> Strike</button>
+<button type="button" class="pill" id="btnBig">BIG</button>
+<button type="button" class="pill" id="btnSmall">small</button>
+</div>
+<div style="position:relative">
+<textarea class="field" id="postText" rows="3" placeholder="Write a message… **Bold** __Italic__" style="padding-right:50px"></textarea>
+<button type="button" id="emojiBtn" style="position:absolute;right:10px;bottom:20px;background:none;font-size:24px">😊</button>
+</div>
 <div style="display:flex;gap:8px;margin:10px 0">
 <button type="button" class="pill active" id="tabEmoji">Emoji</button>
 <button type="button" class="pill" id="tabGif">GIFs</button>
@@ -109,9 +127,9 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <div id="stickerBox" class="hidden">
 <div class="stickerGrid" id="stickerGrid"></div>
 </div>
-<label class="hint">Attach photo, video or audio</label>
+<label class="hint">Attach photo, video or audio 🎵</label>
 <input class="field" id="mediaFile" type="file" accept="image/*,video/*,audio/*">
-<label class="hint">Or paste a sticker / image URL</label>
+<label class="hint">Or paste a sticker / image / audio URL</label>
 <input class="field" id="mediaUrl" placeholder="https://…">
 <button class="action" id="publishBtn">Publish to channel</button>
 <hr style="border-color:#ffffff22;margin:18px 0">
@@ -125,7 +143,7 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig = {
 apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
 authDomain:"jetholic-f822e.firebaseapp.com",
@@ -153,6 +171,20 @@ function hide(id){ $(id).classList.add("hidden"); }
 document.querySelectorAll("[data-close]").forEach(b=>{ b.onclick=()=>hide(b.dataset.close); });
 $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</button>`).join("");
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
+// --- BOLD / FONTS ---
+function wrapText(before, after){
+  const t = $("postText"); const s = t.selectionStart, e = t.selectionEnd;
+  const sel = t.value.substring(s,e) || "JETHOLIC";
+  t.value = t.value.substring(0,s) + before + sel + after + t.value.substring(e);
+  t.focus();
+}
+$("btnBold").onclick=()=>wrapText("**","**");
+$("btnItalic").onclick=()=>wrapText("__","__");
+$("btnMono").onclick=()=>wrapText("`","`");
+$("btnStrike").onclick=()=>wrapText("~~","~~");
+$("btnBig").onclick=()=>wrapText("<big>","</big>");
+$("btnSmall").onclick=()=>wrapText("<small>","</small>");
+$("emojiBtn").onclick=()=>{ setTab("emoji"); $("emojiPicker").scrollIntoView({behavior:"smooth"}); };
 // --- GIF + STICKER ---
 const TENOR_KEY = "AIzaSyAyimkuYQYF_FXJJv6NJqsAOG5wMLg";
 async function loadGifs(q="trending"){
@@ -193,11 +225,68 @@ $("openAdminBtn").onclick=()=>{ hide("accountModal"); show("adminModal"); };
 $("subscribeBtn").onclick=async()=>{ if(!user){ show("authModal"); return; } try{ const r=doc(db,"subscriptions",user.uid); if(subscribed){ await setDoc(r,{active:false,updatedAt:serverTimestamp()},{merge:true}); }else{ await setDoc(r,{active:true,updatedAt:serverTimestamp(),email:user.email||""},{merge:true}); } toast(subscribed?"Unsubscribed":"Subscribed"); }catch(e){ toast(e.message); } };
 $("allTab").onclick=()=>{ showMedia=false; $("allTab").classList.add("active"); $("mediaTab").classList.remove("active"); render(); };
 $("mediaTab").onclick=()=>{ showMedia=true; $("mediaTab").classList.add("active"); $("allTab").classList.remove("active"); render(); };
-function mediaMarkup(p){ if(!p.url)return ""; if(p.type==="image"){ return `<img class="postMedia" src="${p.url}" alt="Post image" loading="lazy">`; } if(p.type==="video"){ return `<video class="postMedia" src="${p.url}" controls playsinline preload="metadata"></video>`; } if(p.type==="audio"){ return `<audio controls src="${p.url}"></audio>`; } return ""; }
-function safe(s){ return String(s??"").replace(/[&<>"']/g,c=>({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
-function render(){ const list = showMedia ? posts.filter(p=>["image","video","audio"].includes(p.type)) : posts; $("feed").innerHTML = list.length ? list.map(p=>` <article class="post"><div class="postHead"><span>${safe(brand.name)}</span><span>${p.createdAt?.toDate ? p.createdAt.toDate().toLocaleString() : ""}</span></div>${mediaMarkup(p)}${p.text ?`<div class="postText">${safe(p.text)}</div>`:""}<div class="postFoot"><span>◉ <b>${Number(p.views||0)}</b> views</span><span class="reaction">${safe(p.reaction||"")}</span><button data-react="${p.id}">♡ ${Number(p.likes||0)}</button></div></article> `).join("") : `<div class="empty">No posts yet.</div>`; document.querySelectorAll("[data-react]").forEach(b=>{ b.onclick=()=>likePost(b.dataset.react); }); if(firstLoad){ firstLoad=false; setTimeout(()=>{ window.scrollTo({top: document.body.scrollHeight, behavior:"auto"}); }, 400); } }
-async function likePost(id){ if(!user){ show("authModal"); return; } try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ likes:increment(1) }); }); }catch(e){ toast(e.message); } }
-async function countView(id){ const key="jetholic_seen_"+id; if(sessionStorage.getItem(key))return; sessionStorage.setItem(key,"1"); try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(s.exists()){ tx.update(r,{ views:increment(1) }); } }); }catch(e){ console.warn("View count:",e); } }
+function guessType(url){
+  url=url.toLowerCase().split("?")[0];
+  if(url.endsWith(".mp3")||url.endsWith(".wav")||url.endsWith(".ogg")||url.endsWith(".m4a")) return "audio";
+  if(url.endsWith(".mp4")||url.endsWith(".mov")||url.endsWith(".webm")) return "video";
+  if(url.endsWith(".gif")) return "image";
+  return "image";
+}
+function mediaMarkup(p){
+  if(!p.url) return "";
+  if(p.type==="image"){ return `<img class="postMedia" src="${p.url}" alt="Post image" loading="lazy">`; }
+  if(p.type==="video"){ return `<video class="postMedia" src="${p.url}" controls playsinline preload="metadata"></video>`; }
+  if(p.type==="audio"){ return `<audio controls src="${p.url}" preload="metadata"></audio>`; }
+  return "";
+}
+// --- SAFE + BOLD + ANIMATION EMOJI ---
+function safe(s){
+  let t = String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  t = t.replace(/\*\*(.*?)\*\*/g,"<b>$1</b>");
+  t = t.replace(/__(.*?)__/g,"<i>$1</i>");
+  t = t.replace(/~~(.*?)~~/g,"<s>$1</s>");
+  t = t.replace(/`(.*?)`/g,"<code style='background:#ffe0ec;padding:2px 6px;border-radius:6px'>$1</code>");
+  t = t.replace(/&lt;big&gt;(.*?)&lt;\/big&gt;/g,"<span style='font-size:22px;font-weight:bold'>$1</span>");
+  t = t.replace(/&lt;small&gt;(.*?)&lt;\/small&gt;/g,"<span style='font-size:12px;opacity:.7'>$1</span>");
+  t = t.replace(/🔥/g,"<span class='anim'>🔥</span>");
+  t = t.replace(/❤️/g,"<span class='anim-heart'>❤️</span>");
+  t = t.replace(/😍/g,"<span class='anim'>😍</span>");
+  t = t.replace(/😂/g,"<span class='anim-wiggle'>😂</span>");
+  t = t.replace(/🎉/g,"<span class='anim'>🎉</span>");
+  return t;
+}
+function render(){
+  const list = showMedia ? posts.filter(p=>["image","video","audio"].includes(p.type)) : posts;
+  $("feed").innerHTML = list.length ? list.map(p=>`
+  <article class="post">
+    <div class="postHead"><span>${safe(brand.name)}</span><span>${p.createdAt?.toDate ? p.createdAt.toDate().toLocaleString() : ""}</span></div>
+    ${mediaMarkup(p)}
+    ${p.text ?`<div class="postText">${safe(p.text)}</div>`:""}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+      <button class="reactBtn" data-react="${p.id}" data-field="r_heart">❤️ ${Number(p.r_heart||0)}</button>
+      <button class="reactBtn" data-react="${p.id}" data-field="r_fire">🔥 ${Number(p.r_fire||0)}</button>
+      <button class="reactBtn" data-react="${p.id}" data-field="r_love">😍 ${Number(p.r_love||0)}</button>
+      <button class="reactBtn" data-react="${p.id}" data-field="r_like">👍 ${Number(p.r_like||0)}</button>
+    </div>
+    <div class="postFoot"><span>👁️ <b>${Number(p.views||0)}</b> views • Real-time</span><button data-like="${p.id}">♡ ${Number(p.likes||0)} Likes</button></div>
+  </article>`).join("") : `<div class="empty">No posts yet.</div>`;
+  document.querySelectorAll("[data-like]").forEach(b=>{ b.onclick=()=>likePost(b.dataset.like); });
+  document.querySelectorAll("[data-react]").forEach(b=>{ b.onclick=()=>reactPost(b.dataset.react, b.dataset.field); });
+  if(firstLoad){ firstLoad=false; setTimeout(()=>{ window.scrollTo({top: document.body.scrollHeight, behavior:"auto"}); }, 400); }
+}
+async function likePost(id){
+  if(!user){ show("authModal"); return; }
+  try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ likes:increment(1) }); }); }catch(e){ toast(e.message); }
+}
+async function reactPost(id, field){
+  if(!user){ show("authModal"); return; }
+  try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(!s.exists())return; tx.update(r,{ [field]:increment(1) }); }); }catch(e){ toast(e.message); }
+}
+async function countView(id){
+  const key="jetholic_seen_"+id; if(sessionStorage.getItem(key))return; sessionStorage.setItem(key,"1");
+  try{ await runTransaction(db,async tx=>{ const r=doc(db,"posts",id); const s=await tx.get(r); if(s.exists()){ tx.update(r,{ views:increment(1) }); } }); }catch(e){ console.warn("View count:",e); }
+}
+// REAL-TIME - onSnapshot se Views/Likes turant sabko dikhenge
 onSnapshot(query(collection(db,"posts"),orderBy("createdAt","asc")), snap=>{ posts=snap.docs.map(d=>({ id:d.id, ...d.data() })); render(); posts.forEach(p=>countView(p.id)); }, e=>toast("Posts: "+e.message));
 onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand, ...s.data() }; $("siteTitle").textContent=brand.name||"JETHOLIC"; if(brand.icon){ $("brandIcon").innerHTML=`<img src="${brand.icon}" alt="">`; }else{ $("brandIcon").textContent=(brand.name||"J").slice(0,1); } } }, e=>console.warn(e));
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
@@ -207,15 +296,4 @@ const CLOUD_PRESET = "jetholic";
 async function uploadFile(file){
   $("publishBtn").textContent = "Uploading...";
   const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", CLOUD_PRESET);
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method:"POST", body: formData });
-  const data = await res.json();
-  if(!data.secure_url) throw new Error(data.error?.message || "Upload failed - Preset me Unsigned ON karo");
-  return data.secure_url;
-}
-$("publishBtn").onclick=async()=>{ if(!isAdmin){ return toast("Admin only"); } const text=$("postText").value.trim(); const file=$("mediaFile").files[0]; const external=$("mediaUrl").value.trim(); if(!text&&!file&&!external){ return toast("Write text or attach media"); } try{ let url=""; let type="text"; if(file){ url=await uploadFile(file); type=file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : file.type.startsWith("audio/") ? "audio" : "file"; }else if(external){ url=external; type="image"; } await addDoc(collection(db,"posts"),{ text, url, type, views:0, likes:0, createdAt:serverTimestamp(), authorUid:user.uid }); $("postText").value=""; $("mediaFile").value=""; $("mediaUrl").value=""; $("publishBtn").textContent="Publish to channel"; hide("adminModal"); toast("Post published"); }catch(e){ $("publishBtn").textContent="Publish to channel"; toast(e.message); } };
-$("saveBrandBtn").onclick=async()=>{ if(!isAdmin){ return toast("Admin only"); } try{ let icon=brand.icon; const f=$("newIcon").files[0]; if(f){ icon=await uploadFile(f); } brand.name=$("newTitle").value.trim()||brand.name; brand.icon=icon; await setDoc(doc(db,"siteSettings","main"), brand, {merge:true}); toast("Appearance updated"); }catch(e){ toast(e.message); } };
-</script>
-</body>
-</html>
+  fo
