@@ -113,7 +113,6 @@ main{max-width:760px;margin:auto;padding:14px 10px 95px}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 const firebaseConfig = {
 apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
 authDomain:"jetholic-f822e.firebaseapp.com",
@@ -126,7 +125,6 @@ const ADMIN_EMAIL = "jetholic@jetholic.app";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 const $ = id => document.getElementById(id);
 let user = null;
 let isAdmin = false;
@@ -160,7 +158,20 @@ onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")), snap=>{ po
 onSnapshot(doc(db,"siteSettings","main"), s=>{ if(s.exists()){ brand={ ...brand, ...s.data() }; $("siteTitle").textContent=brand.name||"JETHOLIC"; if(brand.icon){ $("brandIcon").innerHTML=`<img src="${brand.icon}" alt="">`; }else{ $("brandIcon").textContent=(brand.name||"J").slice(0,1); } } }, e=>console.warn(e));
 onSnapshot(collection(db,"subscriptions"), snap=>{ let n=snap.docs.filter(d=>d.data().active===true).length; $("subscriberLine").textContent=n+" subscribers"; });
 onAuthStateChanged(auth,async u=>{ user=u; hide("authModal"); if(!u){ show("authModal"); $("subscribeBtn").textContent="＋"; $("adminBadge").classList.add("hidden"); return; } isAdmin=(u.email||"").toLowerCase()===ADMIN_EMAIL; $("adminBadge").classList.toggle("hidden", !isAdmin); $("openAdminBtn").classList.toggle("hidden", !isAdmin); const s=await getDoc(doc(db,"subscriptions",u.uid)); subscribed=s.exists()&& s.data().active===true; $("subscribeBtn").textContent=subscribed?"✓":"＋"; $("accountInfo").textContent=(u.email||u.displayName||"Member")+(isAdmin?" • ADMIN":""); });
-async function uploadFile(file){ const path=`uploads/${user.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`; const r=ref(storage,path); const task=uploadBytesResumable(r,file); return await new Promise((resolve,reject)=>{ task.on("state_changed", s=>{ const pct=Math.round(s.bytesTransferred/s.totalBytes*100); $("publishBtn").textContent="Uploading "+pct+"%"; }, reject, async()=>{ resolve(await getDownloadURL(task.snapshot.ref)); }); }); }
+
+// --- CLOUDINARY - Bada Video + Photo Free ---
+const CLOUD_NAME = "fffvn0lq";
+const CLOUD_PRESET = "ml_default";
+async function uploadFile(file){
+  $("publishBtn").textContent = "Uploading...";
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUD_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method:"POST", body: formData });
+  const data = await res.json();
+  if(!data.secure_url) throw new Error(data.error?.message || "Upload failed - Preset me Unsigned ON karo");
+  return data.secure_url;
+}
 $("publishBtn").onclick=async()=>{ if(!isAdmin){ return toast("Admin only"); } const text=$("postText").value.trim(); const file=$("mediaFile").files[0]; const external=$("mediaUrl").value.trim(); if(!text&&!file&&!external){ return toast("Write text or attach media"); } try{ let url=""; let type="text"; if(file){ url=await uploadFile(file); type=file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : file.type.startsWith("audio/") ? "audio" : "file"; }else if(external){ url=external; type="image"; } await addDoc(collection(db,"posts"),{ text, url, type, views:0, likes:0, createdAt:serverTimestamp(), authorUid:user.uid }); $("postText").value=""; $("mediaFile").value=""; $("mediaUrl").value=""; $("publishBtn").textContent="Publish to channel"; hide("adminModal"); toast("Post published"); }catch(e){ $("publishBtn").textContent="Publish to channel"; toast(e.message); } };
 $("saveBrandBtn").onclick=async()=>{ if(!isAdmin){ return toast("Admin only"); } try{ let icon=brand.icon; const f=$("newIcon").files[0]; if(f){ icon=await uploadFile(f); } brand.name=$("newTitle").value.trim()||brand.name; brand.icon=icon; await setDoc(doc(db,"siteSettings","main"), brand, {merge:true}); toast("Appearance updated"); }catch(e){ toast(e.message); } };
 </script>
