@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JETHOLIC #1 - AVIATOR Signals 🚀</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0e1621;color:#fff}
+.top{background:#17212b;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.top img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #2aabee}
+.top b{font-size:16px}.top span{font-size:12px;color:#2aabee}
+.subBtn{margin-left:auto;background:#2aabee;border:0;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.subBtn.sub{background:#555}
+.card{background:#17212b;margin:12px;border-radius:12px;padding:14px;max-width:700px;margin-left:auto;margin-right:auto}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#0e1621;color:#fff;outline:none}
+button{padding:12px;border:0;border-radius:10px;background:#2aabee;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:7px}
+button.g{background:#fff;color:#000}
+.post{background:#242f3d;border-radius:12px;padding:12px;margin:14px 0}
+.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
+.post audio{width:100%;margin-top:8px}
+.meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between;margin-top:8px}
+.react{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.react span{background:#17212b;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:14px}
+.react span:hover{background:#2aabee}
+.hidden{display:none}.tabs{display:flex;gap:8px;padding:10px;max-width:700px;margin:auto}
+.tabs button{background:#242f3d}.tabs button.on{background:#2aabee}
+.stat{display:flex;justify-content:space-around;text-align:center;padding:10px}
+.stat b{font-size:20px;color:#2aabee;display:block}
+#msg{font-size:13px;color:#ff6b6b;text-align:center;margin-top:8px}
+.badge{background:gold;color:#000;font-size:10px;padding:2px 6px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="top">
+<img src="https://i.ibb.co/3YhXv4z/aviator.jpg" onerror="this.src='https://via.placeholder.com/100'">
+<div><b>JETHOLIC #1 🚀 <span class="badge">✔</span></b><br><span id="memberCount">0 subscribers</span> • <span id="onlineCount">0 online</span></div>
+<button class="subBtn" id="subBtn" onclick="subscribe()">Subscribe</button>
+</div>
+<div class="tabs">
+<button class="on" onclick="showTab('feed',this)">Channel</button>
+<button onclick="showTab('auth',this)">Login / Register</button>
+<button onclick="showTab('admin',this)">Admin</button>
+</div>
+<div class="card" id="tab-auth" style="display:none">
+<h2>Login / Register</h2>
+<input id="email" type="email" placeholder="Email Address">
+<input id="pass" type="password" placeholder="Password (6+ char)">
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<button class="g" onclick="googleLogin()">Continue with Google 🔍</button>
+<button onclick="logout()">Logout</button>
+<p id="msg"></p>
+<p style="font-size:12px;color:#aaa;text-align:center">Login ke baad hi Post, Reaction aur Views count hoga.</p>
+</div>
+<div class="card" id="tab-admin" style="display:none">
+<h2>👑 Admin Only</h2>
+<div id="adminLoginBox">
+<input id="adminId" type="text" placeholder="Admin ID - jetholic">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Admin Login</button>
+<p id="adminMsg"></p>
+</div>
+<div id="adminPanel" class="hidden">
+<p style="color:#2aabee">Admin Login Ho Gaya ✅ Sirf Tum Post Kar Sakte Ho</p>
+<textarea id="postText" placeholder="Signal / Message likho..."></textarea>
+<input id="postFile" type="file" accept="image/*,video/*,audio/*">
+<select id="postType"><option value="signal">Signal Post</option><option value="video">Video Post</option><option value="audio">Audio / Voice Post</option><option value="photo">Photo Post</option></select>
+<button onclick="addPost()">Post Publish Karo 🚀</button>
+</div>
+</div>
+<div id="tab-feed">
+<div class="card"><div class="stat"><div><b id="totalMembers">0</b>Members</div><div><b id="totalViews">0</b>Total Views</div><div><b id="totalPosts">0</b>Posts</div></div>
+<p style="font-size:13px;color:#aaa;text-align:center">📌 Pinned: Lovely people lovely feedbacks ❤️ Dil khush ho jata hai jab apne members...</p></div>
+<div class="card" id="feed"><p>Loading posts...</p></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",authDomain:"jetholic-f822e.firebaseapp.com",projectId:"jetholic-f822e",storageBucket:"jetholic-f822e.firebasestorage.app",messagingSenderId:"295681781812",appId:"1:295681781812:web:7e8c6014c0034109399a61",measurementId:"G-CT57HM3CC3"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore(), storage=firebase.storage();
+const ADMIN_ID="jetholic";
+const ADMIN_PASS="80845449##";
+let currentUser=null, isAdmin=false, isSubscribed=false;
+function showTab(id,btn){['feed','auth','admin'].forEach(t=>document.getElementById('tab-'+t).style.display=t===id?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+async function register(){try{let c=await auth.createUserWithEmailAndPassword(email.value,pass.value);await db.collection('users').doc(c.user.uid).set({email:email.value,joined:firebase.firestore.FieldValue.serverTimestamp()});msg.innerText="Register Ho Gaya ✅";}catch(e){msg.innerText=e.message}}
+async function login(){try{await auth.signInWithEmailAndPassword(email.value,pass.value);msg.innerText="Login Ho Gaya ✅";}catch(e){msg.innerText=e.message}}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){msg.innerText=e.message}}
+async function logout(){await auth.signOut();location.reload()}
+function adminLogin(){if(adminId.value===ADMIN_ID && adminPass.value===ADMIN_PASS){isAdmin=true;adminLoginBox.classList.add('hidden');adminPanel.classList.remove('hidden');}else{adminMsg.innerText="Galat ID ya Password!"}}
+async function subscribe(){if(!currentUser){alert("Pehle Login Karo!");showTab('auth',document.querySelectorAll('.tabs button')[1]);return}isSubscribed=!isSubscribed;await db.collection('users').doc(currentUser.uid).set({subscribed:isSubscribed},{merge:true});updateSubBtn()}
+function updateSubBtn(){subBtn.innerText=isSubscribed?"Subscribed ✅":"Subscribe";subBtn.classList.toggle('sub',isSubscribed)}
+auth.onAuthStateChanged(async u=>{currentUser=u;if(u){let d=await db.collection('users').doc(u.uid).get();isSubscribed=d.exists&&d.data().subscribed;updateSubBtn();}});
+async function addPost(){if(!isAdmin){alert("Sirf Admin Post Kar Sakta Hai!");return}let text=postText.value,file=postFile.files[0],url="";if(file){let ref=storage.ref('posts/'+Date.now()+'_'+file.name);await ref.put(file);url=await ref.getDownloadURL();}await db.collection('posts').add({text,url,type:postType.value,views:0,reactions:{},createdAt:firebase.firestore.FieldValue.serverTimestamp(),by:"JETHOLIC #1"});postText.value="";postFile.value="";alert("Post Ho Gaya 🚀")}
+db.collection('posts').orderBy('createdAt','desc').onSnapshot(snap=>{let html="";let totalViews=0;snap.forEach(doc=>{let p=doc.data();totalViews+=p.views||0;let r=p.reactions||{};html+=`<div class="post"><b>JETHOLIC #1 🚀 ✔</b><p style="margin-top:8px">${p.text||""}</p>${p.url?(p.url.match(/\.(mp4|webm)/)?`<video src="${p.url}" controls></video>`:p.url.match(/\.(mp3|wav|ogg|m4a)/)?`<audio src="${p.url}" controls></audio>`:`<img src="${p.url}">`):""}<div class="meta"><span>👁 ${p.views||0} views</span><span>${p.type||""}</span></div><div class="react"><span onclick="react('${doc.id}','❤️')">❤️ ${r['❤️']||0}</span><span onclick="react('${doc.id}','🔥')">🔥 ${r['🔥']||0}</span><span onclick="react('${doc.id}','👍')">👍 ${r['👍']||0}</span><span onclick="react('${doc.id}','🏆')">🏆 ${r['🏆']||0}</span><span onclick="react('${doc.id}','💯')">💯 ${r['💯']||0}</span><span onclick="react('${doc.id}','🎉')">🎉 ${r['🎉']||0}</span></div></div>`});feed.innerHTML=html||"<p>Abhi koi post nahi hai</p>";totalViewsEl.innerText=totalViews;totalPosts.innerText=snap.size;snap.forEach(doc=>{db.collection('posts').doc(doc.id).update({views:firebase.firestore.FieldValue.increment(1)})});});
+async function react(id,emoji){if(!currentUser){alert("Reaction ke liye Login Karo!");return}let ref=db.collection('posts').doc(id);let d=await ref.get();let r=d.data().reactions||{};r[emoji]=(r[emoji]||0)+1;await ref.update({reactions:r})}
+db.collection('users').onSnapshot(s=>{totalMembers.innerText=s.size;memberCount.innerText=s.size+" subscribers";onlineCount.innerText=Math.floor(s.size*0.6+1)+" online"});
+</script>
+</body>
+</html>
