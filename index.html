@@ -114,8 +114,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/fireba
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, doc, addDoc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp, runTransaction, increment } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
-
-/* FIREBASE CONFIG - CONNECTED */
 const firebaseConfig = {
 apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
 authDomain:"jetholic-f822e.firebaseapp.com",
@@ -124,10 +122,7 @@ storageBucket:"jetholic-f822e.firebasestorage.app",
 messagingSenderId:"295681781812",
 appId:"1:295681781812:web:7e8c6014c0034109399a61"
 };
-
-/* ADMIN SET - EMAIL SE, UID KI ZAROORAT NAHI */
 const ADMIN_EMAIL = "jetholic@jetholic.app";
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -148,7 +143,7 @@ $("emojiPicker").innerHTML = emojiList.map(e=>`<button type="button">${e}</butto
 $("emojiPicker").querySelectorAll("button").forEach(b=>{ b.onclick=()=>{ $("postText").value+=b.textContent; }; });
 function emailFromId(v){ return v.trim().toLowerCase()==="jetholic" ? "jetholic@jetholic.app" : v.trim(); }
 $("loginBtn").onclick=async()=>{ try{ await signInWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
-$("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPassword").value); }catch(e){ toast(e.message); } };
+$("signupBtn").onclick=async()=>{ try{ await createUserWithEmailAndPassword(auth, emailFromId($("authEmail").value), $("authPassword").value); }catch(e){ toast(e.message); } };
 $("googleBtn").onclick=async()=>{ try{ await signInWithPopup(auth, new GoogleAuthProvider()); }catch(e){ toast(e.message); } };
 $("logoutBtn").onclick=()=>{ signOut(auth); };
 $("accountBtn").onclick=()=>{ if(!user){ show("authModal"); return; } $("accountInfo").textContent = user.email || user.displayName || "Signed in"; show("accountModal"); };
