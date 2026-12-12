@@ -1,103 +1,1123 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JETHOLIC #1 - AVIATOR Signals 🚀</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#160b12">
+<title>JETHOLIC</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0e1621;color:#fff}
-.top{background:#17212b;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.top img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #2aabee}
-.top b{font-size:16px}.top span{font-size:12px;color:#2aabee}
-.subBtn{margin-left:auto;background:#2aabee;border:0;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.subBtn.sub{background:#555}
-.card{background:#17212b;margin:12px;border-radius:12px;padding:14px;max-width:700px;margin-left:auto;margin-right:auto}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#0e1621;color:#fff;outline:none}
-button{padding:12px;border:0;border-radius:10px;background:#2aabee;color:#fff;font-weight:bold;cursor:pointer;width:100%;margin-top:7px}
-button.g{background:#fff;color:#000}
-.post{background:#242f3d;border-radius:12px;padding:12px;margin:14px 0}
-.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
-.post audio{width:100%;margin-top:8px}
-.meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between;margin-top:8px}
-.react{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.react span{background:#17212b;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:14px}
-.react span:hover{background:#2aabee}
-.hidden{display:none}.tabs{display:flex;gap:8px;padding:10px;max-width:700px;margin:auto}
-.tabs button{background:#242f3d}.tabs button.on{background:#2aabee}
-.stat{display:flex;justify-content:space-around;text-align:center;padding:10px}
-.stat b{font-size:20px;color:#2aabee;display:block}
-#msg{font-size:13px;color:#ff6b6b;text-align:center;margin-top:8px}
-.badge{background:gold;color:#000;font-size:10px;padding:2px 6px;border-radius:10px}
+:root{
+--pink:#f05c91;
+--bg:#120b10;
+--panel:#21131d;
+--muted:#a99aa4;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at 15% 5%,#6d0715 0,transparent 42%),
+radial-gradient(ellipse at 90% 60%,#32101f 0,transparent 45%),
+var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+header{
+height:64px;
+position:sticky;
+top:0;
+z-index:5;
+background:#21131dee;
+backdrop-filter:blur(14px);
+display:flex;
+align-items:center;
+padding:0 14px;
+gap:12px;
+border-bottom:1px solid #ffffff18;
+}
+.brandIcon{
+width:42px;height:42px;
+border-radius:50%;
+background:linear-gradient(135deg,#ff83a9,#c72c68);
+display:grid;
+place-items:center;
+font-weight:bold;
+font-size:19px;
+overflow:hidden;
+}
+.brandIcon img{
+width:100%;height:100%;
+object-fit:cover;
+}
+.brand{flex:1}
+.brand b{font-size:19px}
+.brand small{
+display:block;
+color:#a9c2b7;
+margin-top:3px;
+}
+.headBtn{
+background:white;
+color:#222;
+width:40px;
+height:40px;
+border-radius:50%;
+font-size:20px;
+}
+main{
+max-width:760px;
+margin:auto;
+padding:14px 10px 95px;
+}
+.toolbar{
+display:flex;
+gap:8px;
+align-items:center;
+margin-bottom:12px;
+}
+.pill{
+padding:10px 15px;
+border-radius:22px;
+background:#ffffff18;
+color:white;
+}
+.pill.active{background:var(--pink)}
+.post{
+background:white;
+color:#171117;
+border-radius:20px 20px 20px 5px;
+padding:12px;
+margin:12px 0;
+max-width:96%;
+box-shadow:0 8px 25px #0003;
+}
+.postHead{
+display:flex;
+justify-content:space-between;
+color:var(--pink);
+font-size:14px;
+margin-bottom:8px;
+}
+.postText{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.45;
+}
+.postMedia{
+display:block;
+width:100%;
+max-height:520px;
+object-fit:contain;
+border-radius:12px;
+background:#111;
+margin-top:8px;
+}
+.post audio{
+width:100%;
+margin-top:8px;
+}
+.postFoot{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:#91a49d;
+font-size:13px;
+margin-top:9px;
+}
+.postFoot button{
+background:none;
+color:#71857d;
+padding:5px;
+}
+.reaction{font-size:18px}
+.empty{
+text-align:center;
+color:#d7c8d1;
+padding:55px 15px;
+}
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#21131df2;
+backdrop-filter:blur(12px);
+padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+display:flex;
+gap:9px;
+z-index:5;
+border-top:1px solid #ffffff18;
+}
+.bottom input{
+flex:1;
+min-width:0;
+border:0;
+border-radius:22px;
+padding:13px;
+background:white;
+color:#222;
+}
+.send{
+background:var(--pink);
+color:white;
+border-radius:50%;
+width:46px;
+font-size:20px;
+}
+.modal{
+position:fixed;
+inset:0;
+background:#000b;
+z-index:10;
+display:grid;
+place-items:center;
+padding:16px;
+}
+.dialog{
+background:#241621;
+border:1px solid #ffffff22;
+border-radius:18px;
+padding:20px;
+width:min(480px,100%);
+max-height:90vh;
+overflow:auto;
+}
+.dialog h2{margin:0 0 16px}
+.field{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ffffff30;
+background:#130d13;
+color:white;
+margin:6px 0 12px;
+}
+.action{
+width:100%;
+padding:12px;
+border-radius:10px;
+background:var(--pink);
+color:white;
+margin:5px 0;
+font-weight:bold;
+}
+.secondary{background:#ffffff18}
+.hint{
+font-size:12px;
+color:#c7b7c1;
+line-height:1.5;
+}
+.adminTag{
+color:#ffc0d5;
+font-size:12px;
+}
+.stickerGrid{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:10px 0;
+}
+.stickerGrid button{
+font-size:26px;
+background:#ffffff14;
+border-radius:10px;
+padding:7px;
+}
+#toast{
+position:fixed;
+bottom:85px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+color:#222;
+padding:10px 15px;
+border-radius:22px;
+z-index:20;
+display:none;
+max-width:90%;
+}
 </style>
 </head>
+
 <body>
-<div class="top">
-<img src="https://i.ibb.co/3YhXv4z/aviator.jpg" onerror="this.src='https://via.placeholder.com/100'">
-<div><b>JETHOLIC #1 🚀 <span class="badge">✔</span></b><br><span id="memberCount">0 subscribers</span> • <span id="onlineCount">0 online</span></div>
-<button class="subBtn" id="subBtn" onclick="subscribe()">Subscribe</button>
+
+<header>
+<div class="brandIcon" id="brandIcon">J</div>
+
+<div class="brand">
+<b id="siteTitle">JETHOLIC</b>
+<small id="subscriberLine">Channel • connecting…</small>
 </div>
-<div class="tabs">
-<button class="on" onclick="showTab('feed',this)">Channel</button>
-<button onclick="showTab('auth',this)">Login / Register</button>
-<button onclick="showTab('admin',this)">Admin</button>
+
+<button class="headBtn" id="subscribeBtn">＋</button>
+<button class="headBtn" id="accountBtn">⋮</button>
+</header>
+
+<main>
+
+<div class="toolbar">
+<button class="pill active" id="allTab">All posts</button>
+<button class="pill" id="mediaTab">Media</button>
+<span style="flex:1"></span>
+<span class="adminTag hidden" id="adminBadge">ADMIN</span>
 </div>
-<div class="card" id="tab-auth" style="display:none">
-<h2>Login / Register</h2>
-<input id="email" type="email" placeholder="Email Address">
-<input id="pass" type="password" placeholder="Password (6+ char)">
-<button onclick="login()">Login</button>
-<button onclick="register()">Register</button>
-<button class="g" onclick="googleLogin()">Continue with Google 🔍</button>
-<button onclick="logout()">Logout</button>
-<p id="msg"></p>
-<p style="font-size:12px;color:#aaa;text-align:center">Login ke baad hi Post, Reaction aur Views count hoga.</p>
+
+<section id="feed">
+<div class="empty">Loading JETHOLIC…</div>
+</section>
+
+</main>
+
+<div class="bottom">
+<input id="quickInput"
+placeholder="Broadcast channel — members can view only"
+disabled>
+<button class="send" id="quickSend" disabled>➤</button>
 </div>
-<div class="card" id="tab-admin" style="display:none">
-<h2>👑 Admin Only</h2>
-<div id="adminLoginBox">
-<input id="adminId" type="text" placeholder="Admin ID - jetholic">
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Admin Login</button>
-<p id="adminMsg"></p>
+
+<div id="toast"></div>
+
+<!-- LOGIN PAGE -->
+
+<div class="modal" id="authModal">
+<div class="dialog">
+
+<h2>Welcome to JETHOLIC</h2>
+
+<p class="hint">
+Sign in to subscribe and view channel posts.
+</p>
+
+<input class="field"
+id="authEmail"
+type="email"
+placeholder="Email address">
+
+<input class="field"
+id="authPassword"
+type="password"
+placeholder="Password">
+
+<button class="action" id="loginBtn">
+Login
+</button>
+
+<button class="action secondary" id="signupBtn">
+Create account with email
+</button>
+
+<button class="action secondary" id="googleBtn">
+Continue with Google
+</button>
+
+<p class="hint">
+Admin: Enter ID JETHOLIC in the email field.
+Password is verified through Firebase Authentication.
+</p>
+
 </div>
-<div id="adminPanel" class="hidden">
-<p style="color:#2aabee">Admin Login Ho Gaya ✅ Sirf Tum Post Kar Sakte Ho</p>
-<textarea id="postText" placeholder="Signal / Message likho..."></textarea>
-<input id="postFile" type="file" accept="image/*,video/*,audio/*">
-<select id="postType"><option value="signal">Signal Post</option><option value="video">Video Post</option><option value="audio">Audio / Voice Post</option><option value="photo">Photo Post</option></select>
-<button onclick="addPost()">Post Publish Karo 🚀</button>
+</div>
+
+<!-- ACCOUNT -->
+
+<div class="modal hidden" id="accountModal">
+<div class="dialog">
+
+<h2>Account</h2>
+
+<p id="accountInfo" class="hint"></p>
+
+<button class="action hidden" id="openAdminBtn">
+Open Admin Panel
+</button>
+
+<button class="action secondary" id="logoutBtn">
+Log out
+</button>
+
+<button class="action secondary" data-close="accountModal">
+Close
+</button>
+
 </div>
 </div>
-<div id="tab-feed">
-<div class="card"><div class="stat"><div><b id="totalMembers">0</b>Members</div><div><b id="totalViews">0</b>Total Views</div><div><b id="totalPosts">0</b>Posts</div></div>
-<p style="font-size:13px;color:#aaa;text-align:center">📌 Pinned: Lovely people lovely feedbacks ❤️ Dil khush ho jata hai jab apne members...</p></div>
-<div class="card" id="feed"><p>Loading posts...</p></div>
+
+<!-- ADMIN PANEL -->
+
+<div class="modal hidden" id="adminModal">
+<div class="dialog">
+
+<h2>Admin • Create post</h2>
+
+<label class="hint">Post text / caption</label>
+
+<textarea class="field"
+id="postText"
+rows="3"
+placeholder="Write a message…"></textarea>
+
+<div class="stickerGrid" id="emojiPicker"></div>
+
+<label class="hint">
+Attach photo, video or audio
+</label>
+
+<input class="field"
+id="mediaFile"
+type="file"
+accept="image/*,video/*,audio/*">
+
+<label class="hint">
+Or paste a sticker / image URL
+</label>
+
+<input class="field"
+id="mediaUrl"
+placeholder="https://…">
+
+<button class="action" id="publishBtn">
+Publish to channel
+</button>
+
+<hr style="border-color:#ffffff22;margin:18px 0">
+
+<h3>Channel appearance</h3>
+
+<input class="field"
+id="newTitle"
+placeholder="Channel name">
+
+<input class="field"
+id="newIcon"
+type="file"
+accept="image/*">
+
+<button class="action secondary" id="saveBrandBtn">
+Save name / icon
+</button>
+
+<button class="action secondary" data-close="adminModal">
+Close panel
+</button>
+
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",authDomain:"jetholic-f822e.firebaseapp.com",projectId:"jetholic-f822e",storageBucket:"jetholic-f822e.firebasestorage.app",messagingSenderId:"295681781812",appId:"1:295681781812:web:7e8c6014c0034109399a61",measurementId:"G-CT57HM3CC3"};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore(), storage=firebase.storage();
-const ADMIN_ID="jetholic";
-const ADMIN_PASS="80845449##";
-let currentUser=null, isAdmin=false, isSubscribed=false;
-function showTab(id,btn){['feed','auth','admin'].forEach(t=>document.getElementById('tab-'+t).style.display=t===id?'block':'none');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
-async function register(){try{let c=await auth.createUserWithEmailAndPassword(email.value,pass.value);await db.collection('users').doc(c.user.uid).set({email:email.value,joined:firebase.firestore.FieldValue.serverTimestamp()});msg.innerText="Register Ho Gaya ✅";}catch(e){msg.innerText=e.message}}
-async function login(){try{await auth.signInWithEmailAndPassword(email.value,pass.value);msg.innerText="Login Ho Gaya ✅";}catch(e){msg.innerText=e.message}}
-async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){msg.innerText=e.message}}
-async function logout(){await auth.signOut();location.reload()}
-function adminLogin(){if(adminId.value===ADMIN_ID && adminPass.value===ADMIN_PASS){isAdmin=true;adminLoginBox.classList.add('hidden');adminPanel.classList.remove('hidden');}else{adminMsg.innerText="Galat ID ya Password!"}}
-async function subscribe(){if(!currentUser){alert("Pehle Login Karo!");showTab('auth',document.querySelectorAll('.tabs button')[1]);return}isSubscribed=!isSubscribed;await db.collection('users').doc(currentUser.uid).set({subscribed:isSubscribed},{merge:true});updateSubBtn()}
-function updateSubBtn(){subBtn.innerText=isSubscribed?"Subscribed ✅":"Subscribe";subBtn.classList.toggle('sub',isSubscribed)}
-auth.onAuthStateChanged(async u=>{currentUser=u;if(u){let d=await db.collection('users').doc(u.uid).get();isSubscribed=d.exists&&d.data().subscribed;updateSubBtn();}});
-async function addPost(){if(!isAdmin){alert("Sirf Admin Post Kar Sakta Hai!");return}let text=postText.value,file=postFile.files[0],url="";if(file){let ref=storage.ref('posts/'+Date.now()+'_'+file.name);await ref.put(file);url=await ref.getDownloadURL();}await db.collection('posts').add({text,url,type:postType.value,views:0,reactions:{},createdAt:firebase.firestore.FieldValue.serverTimestamp(),by:"JETHOLIC #1"});postText.value="";postFile.value="";alert("Post Ho Gaya 🚀")}
-db.collection('posts').orderBy('createdAt','desc').onSnapshot(snap=>{let html="";let totalViews=0;snap.forEach(doc=>{let p=doc.data();totalViews+=p.views||0;let r=p.reactions||{};html+=`<div class="post"><b>JETHOLIC #1 🚀 ✔</b><p style="margin-top:8px">${p.text||""}</p>${p.url?(p.url.match(/\.(mp4|webm)/)?`<video src="${p.url}" controls></video>`:p.url.match(/\.(mp3|wav|ogg|m4a)/)?`<audio src="${p.url}" controls></audio>`:`<img src="${p.url}">`):""}<div class="meta"><span>👁 ${p.views||0} views</span><span>${p.type||""}</span></div><div class="react"><span onclick="react('${doc.id}','❤️')">❤️ ${r['❤️']||0}</span><span onclick="react('${doc.id}','🔥')">🔥 ${r['🔥']||0}</span><span onclick="react('${doc.id}','👍')">👍 ${r['👍']||0}</span><span onclick="react('${doc.id}','🏆')">🏆 ${r['🏆']||0}</span><span onclick="react('${doc.id}','💯')">💯 ${r['💯']||0}</span><span onclick="react('${doc.id}','🎉')">🎉 ${r['🎉']||0}</span></div></div>`});feed.innerHTML=html||"<p>Abhi koi post nahi hai</p>";totalViewsEl.innerText=totalViews;totalPosts.innerText=snap.size;snap.forEach(doc=>{db.collection('posts').doc(doc.id).update({views:firebase.firestore.FieldValue.increment(1)})});});
-async function react(id,emoji){if(!currentUser){alert("Reaction ke liye Login Karo!");return}let ref=db.collection('posts').doc(id);let d=await ref.get();let r=d.data().reactions||{};r[emoji]=(r[emoji]||0)+1;await ref.update({reactions:r})}
-db.collection('users').onSnapshot(s=>{totalMembers.innerText=s.size;memberCount.innerText=s.size+" subscribers";onlineCount.innerText=Math.floor(s.size*0.6+1)+" online"});
+</div>
+
+<script type="module">
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signInWithEmailAndPassword,
+createUserWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithPopup,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+doc,
+addDoc,
+setDoc,
+getDoc,
+onSnapshot,
+query,
+orderBy,
+serverTimestamp,
+runTransaction,
+increment
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+getStorage,
+ref,
+uploadBytesResumable,
+getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
+authDomain:"jetholic-f822e.firebaseapp.com",
+projectId:"jetholic-f822e",
+storageBucket:"jetholic-f822e.firebasestorage.app",
+messagingSenderId:"295681781812",
+appId:"1:295681781812:web:7e8c6014c0034109399a61"
+};
+
+
+/* ADMIN UID */
+
+const ADMIN_UID = "PASTE_ADMIN_FIREBASE_UID_HERE";
+
+
+/* INITIALIZE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const $ = id => document.getElementById(id);
+
+let user = null;
+let isAdmin = false;
+let posts = [];
+let showMedia = false;
+let subscribed = false;
+
+let brand = {
+name:"JETHOLIC",
+icon:""
+};
+
+const emojiList = [
+"🔥","❤️","😍","😂","😎","👍",
+"🎉","💯","🚀","👑","⭐","💥",
+"🙏","🥳","😱","💎","⚡","🌹",
+"🦋","🤝","😇","🤣","🫶","🎯"
+];
+
+
+/* HELPERS */
+
+function toast(t){
+$("toast").textContent=t;
+$("toast").style.display="block";
+
+setTimeout(()=>{
+$("toast").style.display="none";
+},2600);
+}
+
+function show(id){
+$(id).classList.remove("hidden");
+}
+
+function hide(id){
+$(id).classList.add("hidden");
+}
+
+
+/* CLOSE MODALS */
+
+document.querySelectorAll("[data-close]").forEach(b=>{
+b.onclick=()=>hide(b.dataset.close);
+});
+
+
+/* EMOJI PICKER */
+
+$("emojiPicker").innerHTML =
+emojiList.map(e=>`<button type="button">${e}</button>`).join("");
+
+$("emojiPicker").querySelectorAll("button").forEach(b=>{
+b.onclick=()=>{
+$("postText").value+=b.textContent;
+};
+});
+
+
+/* ADMIN LOGIN ID */
+
+function emailFromId(v){
+return v.trim().toLowerCase()==="jetholic"
+?"jetholic@jetholic.app"
+:v.trim();
+}
+
+
+/* LOGIN */
+
+$("loginBtn").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(
+auth,
+emailFromId($("authEmail").value),
+$("authPassword").value
+);
+}catch(e){
+toast(e.message);
+}
+};
+
+
+/* EMAIL REGISTER */
+
+$("signupBtn").onclick=async()=>{
+try{
+await createUserWithEmailAndPassword(
+auth,
+$("authEmail").value.trim(),
+$("authPassword").value
+);
+}catch(e){
+toast(e.message);
+}
+};
+
+
+/* GOOGLE LOGIN */
+
+$("googleBtn").onclick=async()=>{
+try{
+await signInWithPopup(
+auth,
+new GoogleAuthProvider()
+);
+}catch(e){
+toast(e.message);
+}
+};
+
+
+/* LOGOUT */
+
+$("logoutBtn").onclick=()=>{
+signOut(auth);
+};
+
+
+/* ACCOUNT */
+
+$("accountBtn").onclick=()=>{
+if(!user){
+show("authModal");
+return;
+}
+
+$("accountInfo").textContent =
+user.email || user.displayName || "Signed in";
+
+show("accountModal");
+};
+
+
+/* OPEN ADMIN */
+
+$("openAdminBtn").onclick=()=>{
+hide("accountModal");
+show("adminModal");
+};
+
+
+/* SUBSCRIBE */
+
+$("subscribeBtn").onclick=async()=>{
+
+if(!user){
+show("authModal");
+return;
+}
+
+try{
+
+const r=doc(db,"subscriptions",user.uid);
+
+if(subscribed){
+
+await setDoc(r,{
+active:false,
+updatedAt:serverTimestamp()
+},{merge:true});
+
+}else{
+
+await setDoc(r,{
+active:true,
+updatedAt:serverTimestamp(),
+email:user.email||""
+},{merge:true});
+
+}
+
+toast(subscribed?"Unsubscribed":"Subscribed");
+
+}catch(e){
+toast(e.message);
+}
+
+};
+
+
+/* TABS */
+
+$("allTab").onclick=()=>{
+showMedia=false;
+
+$("allTab").classList.add("active");
+$("mediaTab").classList.remove("active");
+
+render();
+};
+
+$("mediaTab").onclick=()=>{
+showMedia=true;
+
+$("mediaTab").classList.add("active");
+$("allTab").classList.remove("active");
+
+render();
+};
+
+
+/* MEDIA */
+
+function mediaMarkup(p){
+
+if(!p.url)return "";
+
+if(p.type==="image"){
+return `<img class="postMedia"
+src="${p.url}" alt="Post image" loading="lazy">`;
+}
+
+if(p.type==="video"){
+return `<video class="postMedia"
+src="${p.url}" controls playsinline
+preload="metadata"></video>`;
+}
+
+if(p.type==="audio"){
+return `<audio controls src="${p.url}"></audio>`;
+}
+
+return "";
+}
+
+
+/* SAFE TEXT */
+
+function safe(s){
+
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+}
+
+
+/* RENDER POSTS */
+
+function render(){
+
+const list = showMedia
+? posts.filter(p=>["image","video","audio"].includes(p.type))
+: posts;
+
+$("feed").innerHTML = list.length
+
+? list.map(p=>`
+
+<article class="post">
+
+<div class="postHead">
+<span>${safe(brand.name)}</span>
+
+<span>
+${p.createdAt?.toDate
+?p.createdAt.toDate().toLocaleString()
+:""}
+</span>
+</div>
+
+${p.text
+?`<div class="postText">${safe(p.text)}</div>`
+:""}
+
+${mediaMarkup(p)}
+
+<div class="postFoot">
+
+<span>
+◉ <b>${Number(p.views||0)}</b> views
+</span>
+
+<span class="reaction">
+${safe(p.reaction||"")}
+</span>
+
+<button data-react="${p.id}">
+♡ ${Number(p.likes||0)}
+</button>
+
+</div>
+
+</article>
+
+`).join("")
+
+: `<div class="empty">No posts yet.</div>`;
+
+
+document.querySelectorAll("[data-react]").forEach(b=>{
+b.onclick=()=>likePost(b.dataset.react);
+});
+
+}
+
+
+/* LIKE */
+
+async function likePost(id){
+
+if(!user){
+show("authModal");
+return;
+}
+
+try{
+
+await runTransaction(db,async tx=>{
+
+const r=doc(db,"posts",id);
+const s=await tx.get(r);
+
+if(!s.exists())return;
+
+tx.update(r,{
+likes:increment(1)
+});
+
+});
+
+}catch(e){
+toast(e.message);
+}
+
+}
+
+
+/* VIEW COUNT */
+
+async function countView(id){
+
+const key="jetholic_seen_"+id;
+
+if(sessionStorage.getItem(key))return;
+
+sessionStorage.setItem(key,"1");
+
+try{
+
+await runTransaction(db,async tx=>{
+
+const r=doc(db,"posts",id);
+const s=await tx.get(r);
+
+if(s.exists()){
+tx.update(r,{
+views:increment(1)
+});
+}
+
+});
+
+}catch(e){
+console.warn("View count:",e);
+}
+
+}
+
+
+/* REAL TIME POSTS */
+
+onSnapshot(
+query(collection(db,"posts"),orderBy("createdAt","desc")),
+snap=>{
+
+posts=snap.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+render();
+
+posts.forEach(p=>countView(p.id));
+
+},
+e=>toast("Posts: "+e.message)
+);
+
+
+/* CHANNEL SETTINGS */
+
+onSnapshot(
+doc(db,"siteSettings","main"),
+s=>{
+
+if(s.exists()){
+
+brand={
+...brand,
+...s.data()
+};
+
+$("siteTitle").textContent=brand.name||"JETHOLIC";
+
+if(brand.icon){
+
+$("brandIcon").innerHTML=
+`<img src="${brand.icon}" alt="">`;
+
+}else{
+
+$("brandIcon").textContent=
+(brand.name||"J").slice(0,1);
+
+}
+
+}
+
+},
+e=>console.warn(e)
+);
+
+
+/* SUBSCRIBER COUNT */
+
+onSnapshot(
+collection(db,"subscriptions"),
+snap=>{
+
+let n=snap.docs.filter(
+d=>d.data().active===true
+).length;
+
+$("subscriberLine").textContent=
+n+" subscribers";
+
+}
+);
+
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth,async u=>{
+
+user=u;
+
+hide("authModal");
+
+if(!u){
+
+show("authModal");
+
+$("subscribeBtn").textContent="＋";
+
+$("adminBadge").classList.add("hidden");
+
+return;
+
+}
+
+isAdmin=u.uid===ADMIN_UID;
+
+$("adminBadge").classList.toggle(
+"hidden",
+!isAdmin
+);
+
+$("openAdminBtn").classList.toggle(
+"hidden",
+!isAdmin
+);
+
+const s=await getDoc(
+doc(db,"subscriptions",u.uid)
+);
+
+subscribed=s.exists()&&
+s.data().active===true;
+
+$("subscribeBtn").textContent=
+subscribed?"✓":"＋";
+
+$("accountInfo").textContent=
+(u.email||u.displayName||"Member")+
+(isAdmin?" • ADMIN":"");
+
+});
+
+
+/* UPLOAD MEDIA */
+
+async function uploadFile(file){
+
+const path =
+`uploads/${user.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+
+const r=ref(storage,path);
+
+const task=uploadBytesResumable(r,file);
+
+return await new Promise((resolve,reject)=>{
+
+task.on(
+"state_changed",
+
+s=>{
+
+const pct=Math.round(
+s.bytesTransferred/s.totalBytes*100
+);
+
+$("publishBtn").textContent=
+"Uploading "+pct+"%";
+
+},
+
+reject,
+
+async()=>{
+
+resolve(
+await getDownloadURL(task.snapshot.ref)
+);
+
+}
+
+);
+
+});
+
+}
+
+
+/* PUBLISH POST */
+
+$("publishBtn").onclick=async()=>{
+
+if(!isAdmin){
+return toast("Admin only");
+}
+
+const text=$("postText").value.trim();
+
+const file=$("mediaFile").files[0];
+
+const external=$("mediaUrl").value.trim();
+
+if(!text&&!file&&!external){
+return toast("Write text or attach media");
+}
+
+try{
+
+let url="";
+let type="text";
+
+if(file){
+
+url=await uploadFile(file);
+
+type=file.type.startsWith("image/")
+?"image"
+:file.type.startsWith("video/")
+?"video"
+:file.type.startsWith("audio/")
+?"audio"
+:"file";
+
+}else if(external){
+
+url=external;
+type="image";
+
+}
+
+await addDoc(
+collection(db,"posts"),
+{
+text,
+url,
+type,
+views:0,
+likes:0,
+createdAt:serverTimestamp(),
+authorUid:user.uid
+}
+);
+
+$("postText").value="";
+$("mediaFile").value="";
+$("mediaUrl").value="";
+
+$("publishBtn").textContent=
+"Publish to channel";
+
+hide("adminModal");
+
+toast("Post published");
+
+}catch(e){
+
+$("publishBtn").textContent=
+"Publish to channel";
+
+toast(e.message);
+
+}
+
+};
+
+
+/* CHANGE CHANNEL NAME AND ICON */
+
+$("saveBrandBtn").onclick=async()=>{
+
+if(!isAdmin){
+return toast("Admin only");
+}
+
+try{
+
+let icon=brand.icon;
+
+const f=$("newIcon").files[0];
+
+if(f){
+icon=await uploadFile(f);
+}
+
+brand.name=
+$("newTitle").value.trim()||brand.name;
+
+brand.icon=icon;
+
+await setDoc(
+doc(db,"siteSettings","main"),
+brand,
+{merge:true}
+);
+
+toast("Appearance updated");
+
+}catch(e){
+toast(e.message);
+}
+
+};
+
 </script>
+
 </body>
 </html>
