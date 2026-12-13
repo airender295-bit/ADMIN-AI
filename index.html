@@ -128,11 +128,13 @@ textarea.field{min-height:95px;resize:vertical}
   <div class="logo" style="margin-bottom:14px">J</div>
   <h1>JETHOLIC</h1>
   <p>Official channel. Google se Sign-Up karke Channel kholo. Apna Account banao, Apna Channel banao!</p>
+  <!-- LOGIN FIX - AB CHROME ME KHULEGA, WHATSAPP BROWSER ME NAHI -->
   <button type="button" class="primary" id="googleLoginBtn">G Continue with Google</button>
   <button type="button" class="ghost" id="guestBtn">Bina Login Ke Dekho</button>
+  <button type="button" class="ghost" id="openChromeBtn" style="border-color:#ffcf71;color:#ffdc8a">🌐 Chrome me Kholo - Login ke liye</button>
   <p id="authError" style="color:#ff9b9b"></p>
   <p id="debugInfo" style="color:#ffe27a;font-size:11px;word-break:break-all"></p>
-  <p style="color:#b9aab9;font-size:12px;text-align:center">Koi Registration nahi! Bas Google dabao, Channel khul jayega.</p>
+  <p id="loginHelp" style="color:#b9aab9;font-size:12px;text-align:center">Google nahi khul raha? Chrome me kholo! WhatsApp ke andar wale Browser me Google Login Block hota hai!</p>
  </div>
 </section>
 <section id="channelsPanel" class="hidden" style="position:fixed;inset:0;z-index:60;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px">
@@ -292,7 +294,7 @@ textarea.field{min-height:95px;resize:vertical}
 <div id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, increment, runTransaction, updateDoc, where } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 const firebaseConfig = {
  apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
@@ -304,6 +306,8 @@ const firebaseConfig = {
  measurementId: "G-CT57HM3CC3"
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+// LOGIN FIX - Login yaad rahega, baar-baar login nahi mangega
+setPersistence(auth, browserLocalPersistence).catch(()=>{});
 const $=id=>document.getElementById(id);
 let currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[], guestMode=false, realSubs=0, myStickerList=[], selectedBoostTime=2, selectedBoostView=5000, currentViewingChannel="main", allChannelsCache=[], gameListCache=[], gameFilter="all", gameSearchText="";
 const ADMIN_ID="JETHOLIC", ADMIN_EMAIL="jetholic@jetholic.app";
@@ -386,21 +390,40 @@ function startMembers(){
   onSnapshot(collection(db,"members"),snap=>{ if($("realMembersCount")) $("realMembersCount").textContent=snap.docs.length; });
 }
 startMembers(); startChannelSettings(); startPosts();
+// LOGIN FIX - POPUP FAIL HO TO REDIRECT, REDIRECT FAIL HO TO ERROR DIKHEGA
 async function doGoogleLogin(){
   $("authError").textContent="Google khul raha hai... Thoda wait karo...";
+  $("debugInfo").textContent="Browser: "+navigator.userAgent.slice(0,80);
   try{
     const provider=new GoogleAuthProvider();
-    const isMobile = /Android|iPhone|iPad|WhatsApp|Mobile/i.test(navigator.userAgent);
-    if(isMobile){ await signInWithRedirect(auth, provider); }
-    else { try{ const cred=await signInWithPopup(auth, provider); await saveMember(cred.user); } catch(e){ await signInWithRedirect(auth, provider); } }
-  }catch(e){ $("authError").textContent="Login Error: "+e.message; $("debugInfo").textContent=e.message; }
+    provider.setCustomParameters({prompt:"select_account"});
+    const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    const isInApp = /WhatsApp|Instagram|FBAN|FBAV|Telegram/i.test(navigator.userAgent);
+    if(isInApp){
+      $("authError").textContent="WhatsApp / Instagram ke andar Google Login Block hai! Neeche Chrome me Kholo dabao, fir Login karo!";
+      return;
+    }
+    if(isMobile){
+      await signInWithRedirect(auth, provider);
+    } else {
+      try{ const cred=await signInWithPopup(auth, provider); await saveMember(cred.user); toast("Google Login ho gaya!"); }
+      catch(e){
+        if(e.code==="auth/popup-blocked" || e.code==="auth/popup-closed-by-user"){
+          await signInWithRedirect(auth, provider);
+        } else { throw e; }
+      }
+    }
+  }catch(e){
+    $("authError").textContent="Login Error: "+e.message+" | Code: "+(e.code||"");
+    $("debugInfo").textContent="Agar 'unauthorized-domain' likha hai toh Firebase me airender295-bit.github.io add karo!";
+  }
 }
 async function saveMember(user){
   try{ await setDoc(doc(db,"members",user.uid),{memberId:(user.displayName||user.email.split("@")[0]),email:user.email,photo:user.photoURL||"",createdAt:serverTimestamp(),active:true},{merge:true}); }catch(e){ console.warn(e.message); }
 }
 getRedirectResult(auth).then(async (res)=>{
   if(res && res.user){ await saveMember(res.user); toast("Google Sign-Up success!"); }
-}).catch(e=>{ if($("authError")) $("authError").textContent=e.message; });
+}).catch(e=>{ if($("authError")) $("authError").textContent="Redirect Error: "+e.message; });
 function renderGameList(){
   const box=$("adminHelpList"); if(!box) return;
   let list=gameListCache.slice();
@@ -511,6 +534,12 @@ $("channelAvatar").addEventListener("click", ()=>{
   }
 });
 onTap("googleLoginBtn", doGoogleLogin);
+onTap("openChromeBtn", ()=>{
+  const url=window.location.href;
+  toast("Link Copy ho gaya! Chrome me paste karo!");
+  if(navigator.clipboard) navigator.clipboard.writeText(url);
+  window.open(url, "_blank");
+});
 onTap("guestBtn", ()=>{ guestMode=true; $("auth").classList.add("hidden"); startChannelSettings(); startPosts(); toast("Guest mode - Bina Login ke dekh rahe ho"); });
 onTap("channelsOpen", ()=>{ $("channelsPanel").classList.remove("hidden"); loadAllChannels(); });
 onTap("channelsClose", ()=>$("channelsPanel").classList.add("hidden"));
@@ -590,10 +619,9 @@ async function deletePost(id){ if(!isAdmin)return; if(!confirm("Delete this post
 document.querySelectorAll("[data-format]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"JETHOLIC"; let wrapped=sel; if(btn.dataset.format==="bold") wrapped=`**${sel}**`; if(btn.dataset.format==="italic") wrapped=`*${sel}*`; if(btn.dataset.format==="underline") wrapped=`__${sel}__`; if(btn.dataset.format==="upper") wrapped=sel.toUpperCase(); t.value=t.value.substring(0,s)+wrapped+t.value.substring(e); t.focus(); }; });
 document.querySelectorAll("[data-deco]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"Signal = Aviator"; const tag=btn.dataset.deco; t.value=t.value.substring(0,s)+`[${tag}]${sel}[/${tag}]`+t.value.substring(e); t.focus(); }; });
 $("stickerUpload").onchange=async(e)=>{ const file=e.target.files[0]; if(!file) return; if(!isAdmin){ toast("Admin login karo!"); return; } try{ toast("Sticker upload ho raha hai..."); const url=await uploadToCloudinary(file); await addDoc(collection(db,"stickers"),{url:url, createdAt:serverTimestamp()}); toast("Sticker ban gaya! Ab use karo!"); saveRecent(url); }catch(err){ toast("Sticker upload fail: "+err.message); } e.target.value=""; };
-onTap("publishBtn", async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const customV=Number($("customViewCount").value||0); const finalViews=customV>0?Math.round(customV/1000)*1000:selectedBoostView; const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,reactions:makeRandomReactions(Date.now().toString()),createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("customViewCount").value=""; $("publishStatus").textContent=`Post published! ${selectedBoostTime} Min me ${formatK(finalViews)} Views aa jayenge!`; toast("Post published"); loadAdminPosts(); autoBoostCustom(newRef.id, finalViews, selectedBoostTime); }catch(e){ $("publishStatus").textContent="
+onTap("publishBtn", async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const customV=Number($("customViewCount").value||0); const finalViews=customV>0?Math.round(customV/1000)*1000:selectedBoostView; const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,reactions:makeRandomReactions(Date.now().toString()),createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("customViewCount").value=""; $("publishStatus").textContent=`Post published! ${selectedBoostTime} Min me ${formatK(finalViews)} Views aa jayenge!`; toast("Post published"); loadAdminPosts(); autoBoostCustom(newRef.id, finalViews, selectedBoostTime); }catch(e){ $("publishStatus").textContent="Publish failed: "+e.message; } });
 onTap("boostAnyBtn", async()=>{ if(!isAdmin){ toast("Admin login karo!"); return; } const pid=($("boostPostId").value||"").trim(); const amt=Number($("boostViewAmount").value||0); if(!pid||!amt){ toast("Post ID aur View likho!"); return; } try{ await updateDoc(doc(db,"posts",pid),{views:increment(Math.round(amt/1000)*1000)}); toast(formatK(amt)+" View badh gaya!"); $("boostViewAmount").value=""; }catch(e){ toast("Boost fail: "+e.message); } });
 onTap("saveChannel", async()=>{ if(!isAdmin){ $("customStatus").textContent="Admin login required."; return; } try{ $("customStatus").textContent="Saving..."; let avatarUrl=channelSettings.avatarUrl||""; const f=$("customAvatar").files[0]; if(f){ avatarUrl=await uploadToCloudinary(f); } const data={name:$("customName").value.trim()||"JETHOLIC",bio:$("customBio").value.trim()||"Official Public Channel",customMembers:$("customMembers").value.trim()||"",avatarUrl,updatedAt:serverTimestamp()}; await setDoc(doc(db,"channel","settings"),data,{merge:true}); $("customStatus").textContent="Channel updated!"; toast("Channel updated"); }catch(e){ $("customStatus").textContent="Save failed: "+e.message; } });
 </script>
 </body>
 </html>
-
