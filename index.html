@@ -52,6 +52,20 @@ textarea.field{min-height:95px;resize:vertical}
 .membersBar b{color:var(--gold);font-size:14px}
 .helpBox{background:#1d1420;border:1px solid #ffffff22;border-radius:14px;padding:14px;margin:10px 0}
 .helpMsg{background:#241a27;border:1px solid #ffffff18;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}
+/* TELEGRAM JAISA STICKER + TEXT DECORATION */
+.stickerBig{font-size:52px;line-height:1.2;display:block;text-align:center;animation:bounceSticker 1.2s infinite}
+.stickerAnim{width:150px;height:150px;object-fit:contain;display:block;margin:8px auto;animation:bounceSticker 1.2s infinite}
+@keyframes bounceSticker{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(2deg)}}
+.bigText{font-size:22px;font-weight:900;letter-spacing:1px}
+.glowText{color:#ffe27a;text-shadow:0 0 12px #ffcf3f,0 0 25px #ff8a00;font-weight:900;font-size:19px}
+.rainbowText{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#a100ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;font-size:19px}
+.signalBox{background:linear-gradient(135deg,#0f9d58,#0a6e3c);border-radius:10px;padding:8px 12px;color:#fff;font-weight:900;display:inline-block;margin:4px 0}
+.fireText{font-weight:900;font-size:18px;color:#ff6b00;text-shadow:0 0 10px #ff9500}
+.stickerBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;background:#140f17;border:1px solid #49364b;border-radius:12px;padding:10px}
+.stickerBar button{background:#2e2133;border:1px solid #61485e;border-radius:10px;font-size:22px;padding:6px 10px}
+.stickerBar button:hover{background:#4a334f}
+.decoBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.decoBar button{background:#4b3719;color:#ffdc8a;border:1px solid #ffcf71;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:800}
 @media(min-width:650px){#app{border-left:1px solid #ffffff15;border-right:1px solid #ffffff15}.post{max-width:100%}}
 </style>
 </head>
@@ -110,9 +124,30 @@ textarea.field{min-height:95px;resize:vertical}
  </div>
  <div id="adminTools" class="hidden">
   <div class="admin-card">
-   <h3>Create a new post</h3>
+   <h3>Create a new post - Telegram Style</h3>
    <div class="toolbar"><button type="button" data-format="bold"><b>B</b></button><button type="button" data-format="italic"><i>I</i></button><button type="button" data-format="underline"><u>U</u></button><button type="button" data-format="upper">AA</button></div>
-   <textarea class="field" id="postCaption" placeholder="Write message / caption for photo, video or audio…"></textarea>
+   <label class="file-label">✨ Text Decoration - Select karke dabao</label>
+   <div class="decoBar">
+     <button type="button" data-deco="big">🔥 BIG Text</button>
+     <button type="button" data-deco="glow">✨ GLOW Text</button>
+     <button type="button" data-deco="rainbow">🌈 RAINBOW Text</button>
+     <button type="button" data-deco="signal">🟢 SIGNAL Box</button>
+     <button type="button" data-deco="fire">🔥 FIRE Text</button>
+   </div>
+   <label class="file-label">💎 Premium Sticker - Dabate hi Text me add hoga</label>
+   <div class="stickerBar" id="premiumStickers">
+     <button type="button" data-sticker="🔥">🔥</button><button type="button" data-sticker="💎">💎</button><button type="button" data-sticker="🚀">🚀</button><button type="button" data-sticker="💰">💰</button><button type="button" data-sticker="🎯">🎯</button><button type="button" data-sticker="🏆">🏆</button><button type="button" data-sticker="👑">👑</button><button type="button" data-sticker="😍">😍</button><button type="button" data-sticker="😎">😎</button><button type="button" data-sticker="💯">💯</button><button type="button" data-sticker="✅">✅</button><button type="button" data-sticker="📈">📈</button><button type="button" data-sticker="💸">💸</button><button type="button" data-sticker="🎰">🎰</button><button type="button" data-sticker="🤑">🤑</button><button type="button" data-sticker="❤️">❤️</button>
+   </div>
+   <label class="file-label">🎬 Animation Sticker - Dabate hi add hoga</label>
+   <div class="stickerBar" id="animStickers">
+     <button type="button" data-anim="https://media.tenor.com/4fR2r-0bW5AAAAAi/fire-flame.gif">🔥 Fire</button>
+     <button type="button" data-anim="https://media.tenor.com/8B2s2U7Kx-AAAAAi/money-flying.gif">💸 Money</button>
+     <button type="button" data-anim="https://media.tenor.com/1R6Z5kXJ7AAAAAi/rocket-launch.gif">🚀 Rocket</button>
+     <button type="button" data-anim="https://media.tenor.com/6nP8Q0x1QAAAAAi/cat-cute.gif">😺 Cat</button>
+     <button type="button" data-anim="https://media.tenor.com/9W6Z5kXJ7AAAAAi/trophy-win.gif">🏆 Win</button>
+     <button type="button" data-anim="https://media.tenor.com/5nP8Q0x1QAAAAAi/celebration-party.gif">🎉 Party</button>
+   </div>
+   <textarea class="field" id="postCaption" placeholder="Write message / caption for photo, video or audio…&#10;Example: [big]Signal = Aviator[/big] 🔥&#10;[glow]Cashout 3X To 7X[/glow]"></textarea>
    <label class="file-label">Attach photo, video or audio (optional)</label>
    <input class="field" id="postFile" type="file" accept="image/*,video/*,audio/*">
    <button class="primary" id="publishBtn" style="width:100%">Publish Post</button>
@@ -181,9 +216,9 @@ function linkify(text){
     return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
   });
 }
-function formatCaption(value=""){ let out=safeText(value); out=out.replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/\*(.+?)\*/gs,"<em>$1</em>").replace(/__(.+?)__/gs,"<u>$1</u>"); out=linkify(out); return out; }
+// TELEGRAM JAISA DECORATION + STICKER
+function formatCaption(value=""){ let out=safeText(value); out=out.replace(/\[anim\](.+?)\[\/anim\]/gs,'<img class="stickerAnim" src="$1" alt="sticker">'); out=out.replace(/\[sticker\](.+?)\[\/sticker\]/gs,'<span class="stickerBig">$1</span>'); out=out.replace(/\[big\](.+?)\[\/big\]/gs,'<span class="bigText">$1</span>'); out=out.replace(/\[glow\](.+?)\[\/glow\]/gs,'<span class="glowText">$1</span>'); out=out.replace(/\[rainbow\](.+?)\[\/rainbow\]/gs,'<span class="rainbowText">$1</span>'); out=out.replace(/\[signal\](.+?)\[\/signal\]/gs,'<span class="signalBox">$1</span>'); out=out.replace(/\[fire\](.+?)\[\/fire\]/gs,'<span class="fireText">$1</span>'); out=out.replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/\*(.+?)\*/gs,"<em>$1</em>").replace(/__(.+?)__/gs,"<u>$1</u>"); out=linkify(out); return out; }
 function mediaMarkup(p){ if(!p.mediaUrl)return ""; const u=safeText(p.mediaUrl); if(p.mediaType==="image")return `<img class="post-media" src="${u}" alt="Channel image" loading="lazy">`; if(p.mediaType==="video")return `<video class="post-media" src="${u}" controls playsinline preload="metadata"></video>`; if(p.mediaType==="audio")return `<audio src="${u}" controls preload="metadata"></audio>`; return ""; }
-// AUTO 5K - 10K VIEWS - POST KE 1-2 MIN ME APNE AAP
 async function autoBoost5k10k(postId){
   try{
     await runTransaction(db, async tx=>{
@@ -195,7 +230,6 @@ async function autoBoost5k10k(postId){
     });
   }catch(e){ console.warn("Boost:",e.message); }
 }
-// MEMBERS KA VIEW COUNT NAHI HOGA - SIRF AUTO 5K-10K
 function renderPosts(docs){ postCache=docs; const feed=$("feed"); updateAnalytics(); if(!docs.length){feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div><div class="empty">Welcome to JETHOLIC.<br>New channel posts will appear here.</div>';return} feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div>'+docs.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(p=>`<article class="post" id="post-${safeText(p.id)}">${p.pinned?`<div class="pinned-tag">📌 PINNED MESSAGE</div>`:""}${mediaMarkup(p)}${p.caption?`<div class="caption">${formatCaption(p.caption)}</div>`:""}<div class="post-meta"><span>${isAdmin?`◉ ${Number(p.views||0).toLocaleString("en-IN")} views (Admin Only)`:""}</span><span class="spacer"></span><span>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</span></div></article>`).join(""); feed.scrollTop=feed.scrollHeight; }
 function updateMembersDisplay(){
   const show = channelSettings.customMembers ? Number(channelSettings.customMembers) : realSubs;
@@ -262,7 +296,16 @@ function loadAdminPosts(){ $("adminPostList").innerHTML=postCache.slice().revers
 async function togglePin(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; try{await setDoc(doc(db,"posts",id),{pinned:!p.pinned},{merge:true});toast(p.pinned?"Post unpinned":"Post pinned");loadAdminPosts()}catch(e){toast("Pin update failed: "+e.message)} }
 async function editPost(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; const value=prompt("Edit post text:",p.caption||"");if(value===null)return; try{await setDoc(doc(db,"posts",id),{caption:value,editedAt:serverTimestamp()},{merge:true});toast("Post updated");loadAdminPosts()}catch(e){toast("Edit failed: "+e.message)} }
 async function deletePost(id){ if(!isAdmin)return; if(!confirm("Delete this post?"))return; try{ await deleteDoc(doc(db,"posts",id)); toast("Post deleted"); loadAdminPosts(); }catch(e){ toast("Delete failed: "+e.message); } }
+// STICKER + DECORATION INSERT - TEXT ME ADD HOGA
+function insertAtCursor(text){
+  const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd;
+  t.value=t.value.substring(0,s)+text+t.value.substring(e); t.focus();
+  t.selectionStart=t.selectionEnd=s+text.length;
+}
 document.querySelectorAll("[data-format]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"JETHOLIC"; let wrapped=sel; if(btn.dataset.format==="bold") wrapped=`**${sel}**`; if(btn.dataset.format==="italic") wrapped=`*${sel}*`; if(btn.dataset.format==="underline") wrapped=`__${sel}__`; if(btn.dataset.format==="upper") wrapped=sel.toUpperCase(); t.value=t.value.substring(0,s)+wrapped+t.value.substring(e); t.focus(); }; });
+document.querySelectorAll("[data-deco]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"Signal = Aviator"; const tag=btn.dataset.deco; t.value=t.value.substring(0,s)+`[${tag}]${sel}[/${tag}]`+t.value.substring(e); t.focus(); }; });
+document.querySelectorAll("[data-sticker]").forEach(btn=>{ btn.onclick=()=>{ insertAtCursor(` [sticker]${btn.dataset.sticker}[/sticker] `); }; });
+document.querySelectorAll("[data-anim]").forEach(btn=>{ btn.onclick=()=>{ insertAtCursor(`\n[anim]${btn.dataset.anim}[/anim]\n`); }; });
 $("publishBtn").onclick=async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("publishStatus").textContent="Post published! 1-2 min me 5K-10K views aa jayenge!"; toast("Post published"); loadAdminPosts(); setTimeout(()=>autoBoost5k10k(newRef.id), 90000); }catch(e){ $("publishStatus").textContent="Publish failed: "+e.message; } };
 $("saveChannel").onclick=async()=>{ if(!isAdmin){ $("customStatus").textContent="Admin login required."; return; } try{ $("customStatus").textContent="Saving..."; let avatarUrl=channelSettings.avatarUrl||""; const f=$("customAvatar").files[0]; if(f){ avatarUrl=await uploadToCloudinary(f); } const data={name:$("customName").value.trim()||"JETHOLIC",bio:$("customBio").value.trim()||"Official Public Channel",customMembers:$("customMembers").value.trim()||"",avatarUrl,updatedAt:serverTimestamp()}; await setDoc(doc(db,"channel","settings"),data,{merge:true}); $("customStatus").textContent="Channel updated!"; toast("Channel updated"); }catch(e){ $("customStatus").textContent="Save failed: "+e.message; } };
 </script>
