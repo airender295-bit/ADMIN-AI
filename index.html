@@ -68,24 +68,20 @@ textarea.field{min-height:95px;resize:vertical}
  </footer>
 </div>
 
+<!-- MEMBERS LOGIN / REGISTER - OTP HATAYA, ID / PASSWORD LAGAYA -->
 <section id="auth">
  <div class="authbox">
   <div class="logo" style="margin-bottom:14px">J</div>
   <h1>JETHOLIC</h1>
-  <p>Official channel. Sign in with your mobile number using a one-time verification code.</p>
-  <div id="phoneStep">
-   <label class="file-label">Mobile number with country code (India: +91)</label>
-   <input class="field" id="phone" type="tel" placeholder="+91XXXXXXXXXX" autocomplete="tel">
-   <div id="recaptcha-container"></div>
-   <button class="primary" id="sendOtp">Send verification code</button>
-  </div>
-  <div id="otpStep" class="hidden">
-   <label class="file-label">Enter the SMS verification code</label>
-   <input class="field" id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code">
-   <button class="primary" id="verifyOtp">Verify & Continue</button>
-   <button class="ghost" id="backPhone">Change phone number</button>
-  </div>
+  <p>Official channel. Apni ID aur Password se Login karo. Naye ho to pehle Register karo.</p>
+  <label class="file-label">Member ID (jaise: rahul123)</label>
+  <input class="field" id="memberId" type="text" placeholder="Apni ID likho" autocomplete="username">
+  <label class="file-label">Password (kam se kam 6 letter)</label>
+  <input class="field" id="memberPassword" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="primary" id="memberLoginBtn">Login</button>
+  <button class="ghost" id="memberRegisterBtn">New ID Banayo - Register</button>
   <p id="authError" style="color:#ff9b9b"></p>
+  <p style="color:#b9aab9;font-size:12px;text-align:center">Pehli baar ho? ID + Password daal ke Register dabao.<br>Phir usi ID se Login hoga.</p>
  </div>
 </section>
 
@@ -93,7 +89,6 @@ textarea.field{min-height:95px;resize:vertical}
  <div class="admin-head"><div><b style="color:var(--gold);font-size:20px">JETHOLIC ADMIN</b><div style="color:#aa9aaa;font-size:12px">Manage channel posts</div></div><button class="ghost" id="adminClose">✕ Close</button></div>
  <div id="adminLogin" class="admin-card">
   <h3>Admin Login</h3>
-  <!-- OLD ADMIN ID HIDDEN - Sirf Password mangega -->
   <input type="hidden" id="adminId" value="JETHOLIC">
   <p style="color:#c8b8c9;font-size:13px;text-align:center">Admin ID: •••••••• (Hidden)</p>
   <input class="field" id="adminPassword" type="password" placeholder="Admin password">
@@ -130,14 +125,11 @@ textarea.field{min-height:95px;resize:vertical}
  </div>
 </section>
 <div id="toast"></div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, increment, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
-
-// OLD FIREBASE - Wahi purana wala, kuch nahi badla
 const firebaseConfig = {
  apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
  authDomain: "jetholic-f822e.firebaseapp.com",
@@ -149,10 +141,20 @@ const firebaseConfig = {
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app);
 const $=id=>document.getElementById(id);
-let confirmation=null, recaptcha=null, currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[];
+let currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[];
 const ADMIN_ID="JETHOLIC", ADMIN_EMAIL="jetholic@jetholic.app";
 let unsubscribeSettings=null, channelSettings={name:"JETHOLIC",bio:"Official Public Channel",avatarUrl:""};
-
+const CLOUD_NAME="fffvn0lq";
+const CLOUD_PRESET="jetholic";
+async function uploadToCloudinary(file){
+  const fd=new FormData();
+  fd.append("file",file);
+  fd.append("upload_preset",CLOUD_PRESET);
+  const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,{method:"POST",body:fd});
+  const data=await res.json();
+  if(!data.secure_url) throw new Error(data.error?.message||"Cloudinary upload failed");
+  return data.secure_url;
+}
 function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2800)}
 function safeText(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function mediaKind(file){if(file.type.startsWith("image/"))return "image";if(file.type.startsWith("video/"))return "video";if(file.type.startsWith("audio/"))return "audio";return null}
@@ -218,27 +220,41 @@ $("subscribeBtn").onclick=async()=>{
  if(!currentUser)return;
  try{const r=doc(db,"subscriptions",currentUser.uid),s=await getDoc(r);
  if(s.exists()&&s.data().active){await deleteDoc(r);toast("Unsubscribed")}
- else{await setDoc(r,{uid:currentUser.uid,phone:currentUser.phoneNumber||"",active:true,createdAt:serverTimestamp()});toast("Subscribed successfully")}
+ else{await setDoc(r,{uid:currentUser.uid,memberId:currentUser.displayName||"",active:true,createdAt:serverTimestamp()});toast("Subscribed successfully")}
  updateSubscription()}catch(e){toast("Subscription failed: "+e.message)}
 };
-function showPhoneStep(){$("phoneStep").classList.remove("hidden");$("otpStep").classList.add("hidden")}
-$("sendOtp").onclick=async()=>{
- $("authError").textContent="";
- let phone=$("phone").value.trim().replace(/\s/g,"");
- if(/^\d{10}$/.test(phone))phone="+91"+phone;
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){$("authError").textContent="Enter a valid number with country code, e.g. +91XXXXXXXXXX";return}
- try{
-  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
-  confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);
-  $("phoneStep").classList.add("hidden");$("otpStep").classList.remove("hidden");
-  $("authError").textContent="Verification code sent by SMS.";
- }catch(e){$("authError").textContent=e.message;try{recaptcha?.clear()}catch{}recaptcha=null}
+// MEMBERS ID / PASSWORD - OTP REMOVED
+function memberEmailFromId(id){
+  const clean=String(id||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");
+  return clean + "@members.jetholic.app";
+}
+function checkMemberInput(){
+  const id=$("memberId").value.trim();
+  const pw=$("memberPassword").value;
+  if(!id){ $("authError").textContent="Apni ID likho, jaise: rahul123"; return null; }
+  if(id.length<3){ $("authError").textContent="ID kam se kam 3 letter ki honi chahiye"; return null; }
+  if(!pw || pw.length<6){ $("authError").textContent="Password kam se kam 6 letter ka rakho"; return null; }
+  if(id.toLowerCase()==="jetholic"){ $("authError").textContent="Ye ID Admin ki hai, dusri ID banao"; return null; }
+  return {id, pw, email: memberEmailFromId(id)};
+}
+$("memberLoginBtn").onclick=async()=>{
+  $("authError").textContent="";
+  const v=checkMemberInput(); if(!v) return;
+  try{ await signInWithEmailAndPassword(auth, v.email, v.pw); toast("Login success - Welcome "+v.id); }
+  catch(e){ $("authError").textContent="Login fail: ID ya Password galat hai. Pehle Register karo."; }
 };
-$("verifyOtp").onclick=async()=>{
- try{if(!confirmation)throw Error("Please request a new code.");await confirmation.confirm($("otp").value.trim())}
- catch(e){$("authError").textContent="Verification failed. Check the code and try again."}
+$("memberRegisterBtn").onclick=async()=>{
+  $("authError").textContent="";
+  const v=checkMemberInput(); if(!v) return;
+  try{
+    const cred=await createUserWithEmailAndPassword(auth, v.email, v.pw);
+    await setDoc(doc(db,"members",cred.user.uid),{memberId:v.id.toLowerCase(),createdAt:serverTimestamp(),active:true},{merge:true});
+    toast("ID ban gayi! Ab Login ho gaya - "+v.id);
+  }catch(e){
+    if(e.code==="auth/email-already-in-use"){ $("authError").textContent="Ye ID pehle se bani hai. Ab Login dabao."; }
+    else{ $("authError").textContent=e.message; }
+  }
 };
-$("backPhone").onclick=showPhoneStep;
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(user){$("auth").classList.add("hidden");startChannelSettings();startPosts();updateSubscription()}
@@ -248,8 +264,6 @@ $("logoutBtn").onclick=async()=>{if(confirm("Log out from this device?"))await s
 $("refreshBtn").onclick=()=>{startPosts();toast("Refreshing channel")};
 $("adminOpen").onclick=()=>{$("adminPanel").classList.remove("hidden");if(isAdmin){$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");loadAdminPosts();}else{$("adminLogin").classList.remove("hidden");$("adminTools").classList.add("hidden");}};
 $("adminClose").onclick=()=>$("adminPanel").classList.add("hidden");
-
-// OLD ADMIN CHECK - Purana wala, Firestore admins doc ki zaroorat nahi
 async function verifyAdmin(user){
  if((user.email||"").toLowerCase()===ADMIN_EMAIL) return true;
  try{ const s=await getDoc(doc(db,"admins",user.uid)); return s.exists()&&s.data().active===true&&s.data().role==="admin"; }catch(e){ return false; }
@@ -272,12 +286,4 @@ function updateAnalytics(){
  getDocs(collection(db,"subscriptions")).then(s=>$("totalSubs").textContent=s.docs.filter(d=>d.data().active===true).length).catch(()=>{});
 }
 function loadAdminPosts(){
- $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${safeText((p.caption||p.mediaType||"Post").slice(0,100))}</div><div class="toolbar"><button data-edit="${safeText(p.id)}">Edit text</button><button data-pin="${safeText(p.id)}">${p.pinned?"Unpin":"Pin"}</button><button data-delete="${safeText(p.id)}">Delete</button></div></div>`).join("")||"No posts yet.";
- $("adminPostList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
- $("adminPostList").querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>togglePin(b.dataset.pin));
- $("adminPostList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit));
- updateAnalytics();
-}
-async function togglePin(id){
- if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return;
- try{await setDoc(doc(db,"posts",id),{pinned:!p.pinned},{merge:true});toast(p.pinned?"Post unpinned":"P
+ $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${sa
