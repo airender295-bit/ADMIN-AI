@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHANNEL PLATFORM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{background:#20283b;padding:20px;text-align:center;font-size:23px;font-weight:bold}
+nav{display:flex;gap:8px;padding:12px;background:#171e2d;flex-wrap:wrap}
+button{background:#2865e9;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
+.container{padding:18px;max-width:800px;margin:auto}
+.card{background:#20283b;padding:18px;border-radius:13px;margin:15px 0}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #555;border-radius:8px;background:#101827;color:white}
+.hidden{display:none}
+.count{font-size:28px;color:#4b9cff;font-weight:bold}
+.post{background:#303c54;padding:15px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.post img,.post video{max-width:100%;border-radius:8px}
+</style>
+</head>
+<body>
+<header>‼️ CHANNEL PLATFORM ‼️</header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('public')">Public Channel</button>
+<button onclick="show('vip')">VIP Channel</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
+<div class="container">
+<section id="home">
+<div class="card">
+<h2>Welcome to Channel Platform</h2>
+<p>Public aur VIP channel par aapka swagat hai.</p>
+<button onclick="show('public')">Public Channel Join</button>
+<button onclick="show('vip')">VIP Channel Login</button>
+</div>
+</section>
+
+<section id="public" class="hidden">
+<div class="card">
+<h2>🌍 Public Channel</h2>
+<p>Sabhi log yahan post dekh sakte hain.</p>
+<p>Members</p>
+<div class="count" id="publicCount">0</div>
+<button onclick="joinPublic()">Join Public Channel</button>
+<div id="publicPosts"></div>
+</div>
+</section>
+
+<section id="vip" class="hidden">
+<div class="card" id="vipLogin">
+<h2>🔐 VIP Channel Login</h2>
+<input id="vipUser" placeholder="VIP Username">
+<input id="vipPass" type="password" placeholder="VIP Password">
+<button onclick="vipLogin()">Login to VIP</button>
+<p id="vipMessage"></p>
+</div>
+<div class="card hidden" id="vipArea">
+<h2>⭐ VIP Private Channel</h2>
+<p>VIP Members</p>
+<div class="count" id="vipCount">0</div>
+<div id="vipPosts"></div>
+</div>
+</section>
+<section id="admin" class="hidden">
+<div class="card" id="adminLogin">
+<h2>👑 Admin Login</h2>
+<input id="adminUser" placeholder="Admin Username">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login</button>
+<p id="adminMessage"></p>
+</div>
+
+<div class="card hidden" id="adminPanel">
+<h2>👑 Admin Dashboard</h2>
+<h3>Post Management</h3>
+<textarea id="postText" placeholder="Apna Text likhen"></textarea>
+<input id="postFile" type="file" accept="image/*,video/*">
+<select id="postChannel">
+<option value="public">Public Channel</option>
+<option value="vip">VIP Channel</option>
+</select>
+<button onclick="addPost()">Publish Post</button>
+<h3>Member Statistics</h3>
+<p>Public: <span id="adminPublicCount">0</span></p>
+<p>VIP: <span id="adminVipCount">0</span></p>
+</div>
+</section>
+</div>
+<script>
+const ADMIN_USER = "ZISHN";
+const ADMIN_PASS = "CHANGE_THIS_PASSWORD";
+const VIP_USER = "123";
+const VIP_PASS = "CHANGE_THIS_PASSWORD";
+let publicMembers = 0;
+let vipMembers = 0;
+let isAdmin = false;
+let isVip = false;
+
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function joinPublic(){
+ publicMembers++;
+ updateCounts();
+}
+
+function vipLogin(){
+ const u=document.getElementById("vipUser").value;
+ const p=document.getElementById("vipPass").value;
+ if(u===VIP_USER && p===VIP_PASS){
+  isVip=true;
+  vipMembers++;
+  document.getElementById("vipLogin").classList.add("hidden");
+  document.getElementById("vipArea").classList.remove("hidden");
+  updateCounts();
+ }else{
+  document.getElementById("vipMessage").innerText="Wrong Login Details!";
+ }
+}
+
+function adminLogin(){
+ const u=document.getElementById("adminUser").value;
+ const p=document.getElementById("adminPass").value;
+ if(u===ADMIN_USER && p===ADMIN_PASS){
+  isAdmin=true;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  updateCounts();
+ }else{
+  document.getElementById("adminMessage").innerText="Wrong Admin Login!";
+ }
+}
+function addPost(){
+ if(!isAdmin)return;
+ const text=document.getElementById("postText").value;
+ const file=document.getElementById("postFile").files[0];
+ const channel=document.getElementById("postChannel").value;
+ const container=document.getElementById(channel==="public"?"publicPosts":"vipPosts");
+ const post=document.createElement("div");
+ post.className="post";
+ if(text){
+  const p=document.createElement("p");
+  p.textContent=text;
+  post.appendChild(p);
+ }
+ if(file){
+  const url=URL.createObjectURL(file);
+  if(file.type.startsWith("image/")){
+   const img=document.createElement("img");
+   img.src=url;
+   post.appendChild(img);
+  }else if(file.type.startsWith("video/")){
+   const video=document.createElement("video");
+   video.src=url;
+   video.controls=true;
+   post.appendChild(video);
+  }
+ }
+ if(!text && !file)return;
+ container.prepend(post);
+ document.getElementById("postText").value="";
+ document.getElementById("postFile").value="";
+}
+function updateCounts(){
+ document.getElementById("publicCount").innerText=publicMembers;
+ document.getElementById("vipCount").innerText=vipMembers;
+ document.getElementById("adminPublicCount").innerText=publicMembers;
+ document.getElementById("adminVipCount").innerText=vipMembers;
+}
+</script>
+</body>
+</html>
+
+
+
+
+
