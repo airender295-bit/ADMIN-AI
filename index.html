@@ -1,181 +1,595 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHANNEL PLATFORM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#120b12">
+<title>JETHOLIC | Official Channel</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
-header{background:#20283b;padding:20px;text-align:center;font-size:23px;font-weight:bold}
-nav{display:flex;gap:8px;padding:12px;background:#171e2d;flex-wrap:wrap}
-button{background:#2865e9;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
-.container{padding:18px;max-width:800px;margin:auto}
-.card{background:#20283b;padding:18px;border-radius:13px;margin:15px 0}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #555;border-radius:8px;background:#101827;color:white}
-.hidden{display:none}
-.count{font-size:28px;color:#4b9cff;font-weight:bold}
-.post{background:#303c54;padding:15px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
-.post img,.post video{max-width:100%;border-radius:8px}
+:root{--bg:#100a12;--panel:#1c1420;--panel2:#251a2a;--gold:#f5c45b;--muted:#a99baa;--line:#3a2b3c;--green:#26c77a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;overscroll-behavior:none}
+body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at top,#49120f 0,#160c16 48%,#09070b 100%);color:#fff;font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+#app{height:100dvh;max-width:850px;margin:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#170d16ee,#100a12f5)}
+.top{height:72px;flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#21121deF;border-bottom:1px solid #ffffff16;box-shadow:0 4px 18px #0005}
+.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffcf71,#b35b22);color:#24120a;font-weight:900;font-size:20px;border:2px solid #ffe3a4;cursor:pointer;flex:none}
+.brand{min-width:0;flex:1}.brand b{display:block;font-size:18px;letter-spacing:1px}.brand small{color:#b8aab8;font-size:13px}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.toolbar button{background:#352638;color:#f6d78e;border:1px solid #61485e;border-radius:8px;padding:8px 11px;font-weight:700}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#140f17;border:1px solid #49364b;border-radius:12px;padding:12px}.stat b{display:block;color:var(--gold);font-size:21px}.stat small{color:#b9aab9}.pinned-tag{display:inline-block;background:#4b3719;color:#ffdc8a;border-radius:20px;padding:4px 9px;font-size:11px;margin:9px 12px 0}.caption strong{font-weight:900}.caption em{font-style:italic}.caption u{text-decoration:underline}
+.top button{background:#ffffff12;color:white;border:1px solid #ffffff18;border-radius:50%;width:40px;height:40px;font-size:19px;flex:none}
+#feed{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 20px;scrollbar-width:thin;scrollbar-color:#6c4a4c transparent}
+.date{text-align:center;color:#f8dba5;font-size:12px;font-weight:bold;background:#35202a;border-radius:20px;padding:5px 12px;width:max-content;margin:4px auto 14px}
+.post{background:#1a141c;border:1px solid #ffffff28;border-radius:16px;overflow:hidden;margin:0 0 14px;box-shadow:0 8px 24px #0005}
+.post-media{display:block;width:100%;max-height:520px;object-fit:contain;background:#08080a}
+.post audio{width:100%;padding:12px;background:#241a27}
+.caption{padding:12px 14px;line-height:1.5;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.caption a{color:#7cc7ff;text-decoration:underline;word-break:break-all}
+.post-meta{display:flex;align-items:center;gap:12px;padding:0 13px 11px;color:#b9aab9;font-size:12px}
+.post-meta .spacer{flex:1}
+.post-meta button{background:transparent;color:#e7c77f;padding:4px}
+.empty{text-align:center;color:#b8aab8;padding:65px 20px;line-height:1.7}
+.bottom{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#1b111b;border-top:1px solid #ffffff16}
+.bottom-inner{display:flex;align-items:center;gap:10px}
+.status{font-size:12px;color:#a99baa;text-align:center;margin-bottom:8px}
+.primary{background:linear-gradient(135deg,#f8d27d,#c58a34);color:#241407;font-weight:800;border-radius:12px;padding:12px 16px;touch-action:manipulation}
+.ghost{background:#ffffff12;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:11px 14px;touch-action:manipulation}
+#auth{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at top,#4c1712,#120b14 65%);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.authbox{width:min(100%,410px);background:#1d1420;border:1px solid #ffffff22;border-radius:22px;padding:24px;box-shadow:0 20px 70px #0009}
+.authbox h1{margin:0 0 5px;color:var(--gold);letter-spacing:2px}.authbox p{color:var(--muted);font-size:13px;line-height:1.5}
+.field{width:100%;padding:13px 14px;background:#100c13;color:white;border:1px solid #49364b;border-radius:11px;margin:7px 0 12px;outline:none}
+.field:focus{border-color:var(--gold)}
+.authbox button{width:100%;margin-top:7px}
+.hidden{display:none!important}
+#adminPanel{position:fixed;inset:0;z-index:40;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px; padding-bottom:30px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.admin-card{background:#211825;border:1px solid #ffffff20;border-radius:16px;padding:15px;margin:10px 0}
+.admin-card h3{margin:0 0 12px;color:var(--gold)}
+textarea.field{min-height:95px;resize:vertical}
+.file-label{display:block;color:#c8b8c9;font-size:13px;margin:8px 0}
+#toast{position:fixed;z-index:100;left:50%;bottom:90px;transform:translateX(-50%);background:#29202d;border:1px solid #ffffff2a;border-radius:12px;padding:11px 16px;max-width:90%;font-size:13px;display:none}
+.membersBar{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:#1b111b;border-bottom:1px solid #ffffff12;text-align:center}
+.membersBar b{color:var(--gold);font-size:14px}
+.helpBox{background:#1d1420;border:1px solid #ffffff22;border-radius:14px;padding:14px;margin:10px 0}
+.helpMsg{background:#241a27;border:1px solid #ffffff18;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}
+.stickerBig{font-size:52px;line-height:1.2;display:block;text-align:center;animation:bounceSticker 1.2s infinite}
+.stickerAnim{width:150px;height:150px;object-fit:contain;display:block;margin:8px auto;animation:bounceSticker 1.2s infinite}
+.stickerInPost{width:170px;height:170px;object-fit:contain;display:block;margin:8px auto}
+@keyframes bounceSticker{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(2deg)}}
+.bigText{font-size:22px;font-weight:900;letter-spacing:1px}
+.glowText{color:#ffe27a;text-shadow:0 0 12px #ffcf3f,0 0 25px #ff8a00;font-weight:900;font-size:19px}
+.rainbowText{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#a100ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;font-size:19px}
+.signalBox{background:linear-gradient(135deg,#0f9d58,#0a6e3c);border-radius:10px;padding:8px 12px;color:#fff;font-weight:900;display:inline-block;margin:4px 0}
+.fireText{font-weight:900;font-size:18px;color:#ff6b00;text-shadow:0 0 10px #ff9500}
+.animEmoji{display:inline-block;font-size:22px;animation:emojiDance 1.1s infinite;vertical-align:middle}
+@keyframes emojiDance{0%,100%{transform:scale(1) rotate(0deg)}25%{transform:scale(1.25) rotate(-8deg)}50%{transform:scale(1.1) rotate(8deg)}75%{transform:scale(1.3) rotate(-4deg)}}
+.stickerBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;background:#140f17;border:1px solid #49364b;border-radius:12px;padding:10px}
+.stickerBar button{background:#2e2133;border:1px solid #61485e;border-radius:10px;font-size:22px;padding:6px 10px}
+.decoBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.decoBar button{background:#4b3719;color:#ffdc8a;border:1px solid #ffcf71;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:800}
+.stickerPanel{background:#0d0a0f;border:1px solid #49364b;border-radius:14px;padding:12px;margin:10px 0}
+.stickerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stickerItem{aspect-ratio:1;background:#1c1420;border:1px solid #ffffff18;border-radius:12px;overflow:hidden;position:relative}
+.stickerItem img{width:100%;height:100%;object-fit:cover}
+.stickerItem:active{transform:scale(0.92)}
+.stickerCreate{aspect-ratio:1;background:#241a27;border:2px dashed #61485e;border-radius:12px;display:grid;place-items:center;text-align:center;color:#b9aab9;font-size:11px;cursor:pointer}
+.boostBox{background:#140f17;border:1px solid #ffcf71;border-radius:14px;padding:12px;margin:10px 0}
+.timeBtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.timeBtns button{background:#352638;color:#fff;border:1px solid #61485e;border-radius:20px;padding:8px 14px;font-weight:700;font-size:13px}
+.timeBtns button.active{background:#f5c45b;color:#241407;border-color:#f5c45b}
+.viewBtns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.viewBtns button{background:#241a27;color:#ffdc8a;border:1px solid #ffcf71;border-radius:20px;padding:8px 12px;font-weight:800;font-size:12px}
+.viewBtns button.active{background:#ffcf71;color:#241407}
+.fontSerif{font-family:Georgia,'Times New Roman',serif}
+.fontMono{font-family:'Courier New',monospace;background:#00000040;padding:2px 6px;border-radius:6px}
+.fontCursive{font-family:'Brush Script MT','Comic Sans MS',cursive;font-size:19px}
+.fontFancy{font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.fontType{font-family:'Trebuchet MS',Verdana,sans-serif}
+.fontHand{font-family:'Segoe Print','Comic Sans MS',cursive}
+.fontBoldBig{font-family:Arial Black,Arial,sans-serif;font-weight:900;letter-spacing:1px}
+.fontBar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.fontBar button{background:#2e2133;color:#fff;border:1px solid #61485e;border-radius:10px;padding:8px 12px;font-size:13px}
+.chanItem{display:flex;align-items:center;gap:10px;background:#1d1420;border:1px solid #ffffff18;border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}
+.chanItem img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.chanItem b{display:block}.chanItem small{color:#b9aab9}
+.reactBar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 13px 12px;border-top:1px solid #ffffff12}
+.reactPill{background:#241a27;border:1px solid #ffffff1a;border-radius:20px;padding:4px 10px;font-size:13px;display:flex;gap:4px;align-items:center}
+.reactPill b{font-size:12px;color:#ffd98a}
+.viewPill{color:#b9aab9;font-size:12px}
+.liveDot{width:10px;height:10px;background:#26ff7a;border-radius:50%;display:inline-block;animation:blinkDot 1s infinite}
+@keyframes blinkDot{0%,100%{opacity:1}50%{opacity:0.2}}
+.gameCard{background:#140f17;border:1px solid #ffcf71;border-radius:14px;padding:12px;margin:10px 0}
+.gameCard.new{border-color:#26ff7a;background:#12241a}
+.badgeNew{background:#ff3b30;color:#fff;border-radius:20px;padding:2px 8px;font-size:11px;font-weight:800}
+@media(min-width:650px){#app{border-left:1px solid #ffffff15;border-right:1px solid #ffffff15}.post{max-width:100%}}
 </style>
 </head>
 <body>
-<header>‼️ CHANNEL PLATFORM ‼️</header>
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('public')">Public Channel</button>
-<button onclick="show('vip')">VIP Channel</button>
-<button onclick="show('admin')">Admin</button>
-</nav>
-<div class="container">
-<section id="home">
-<div class="card">
-<h2>Welcome to Channel Platform</h2>
-<p>Public aur VIP channel par aapka swagat hai.</p>
-<button onclick="show('public')">Public Channel Join</button>
-<button onclick="show('vip')">VIP Channel Login</button>
+<div id="app">
+ <header class="top">
+  <div class="logo" id="channelAvatar">J</div>
+  <div class="brand"><b id="channelName">JETHOLIC</b><small id="memberLine">Official Public Channel</small></div>
+  <button type="button" id="channelsOpen" title="Channels">🔍</button>
+  <button type="button" id="helpOpen" title="Help">?</button>
+  <button type="button" id="logoutBtn" title="Logout">⋮</button>
+ </header>
+ <div class="membersBar"><b id="membersCount">👥 0 subscribers</b><button type="button" id="myChannelBtn" class="ghost" style="padding:6px 10px;font-size:12px">＋ Mera Channel</button></div>
+ <main id="feed"><div class="date">JETHOLIC CHANNEL</div><div class="empty">Loading channel posts…</div></main>
+ <footer class="bottom">
+  <div class="status" id="subscribeStatus">Join the official channel for updates</div>
+  <div class="bottom-inner">
+   <button type="button" class="primary" id="subscribeBtn" style="flex:1">＋ Subscribe</button>
+   <button type="button" class="ghost" id="refreshBtn">↻</button>
+  </div>
+ </footer>
 </div>
+<section id="auth">
+ <div class="authbox">
+  <div class="logo" style="margin-bottom:14px">J</div>
+  <h1>JETHOLIC</h1>
+  <p>Official channel. Google se Sign-Up karke Channel kholo. Apna Account banao, Apna Channel banao!</p>
+  <button type="button" class="primary" id="googleLoginBtn">G Continue with Google</button>
+  <button type="button" class="ghost" id="guestBtn">Bina Login Ke Dekho</button>
+  <p id="authError" style="color:#ff9b9b"></p>
+  <p id="debugInfo" style="color:#ffe27a;font-size:11px;word-break:break-all"></p>
+  <p style="color:#b9aab9;font-size:12px;text-align:center">Koi Registration nahi! Bas Google dabao, Channel khul jayega.</p>
+ </div>
 </section>
-
-<section id="public" class="hidden">
-<div class="card">
-<h2>🌍 Public Channel</h2>
-<p>Sabhi log yahan post dekh sakte hain.</p>
-<p>Members</p>
-<div class="count" id="publicCount">0</div>
-<button onclick="joinPublic()">Join Public Channel</button>
-<div id="publicPosts"></div>
-</div>
+<section id="channelsPanel" class="hidden" style="position:fixed;inset:0;z-index:60;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--gold);font-size:20px">🔍 Channel Search</b><button type="button" class="ghost" id="channelsClose">✕ Close</button></div>
+ <p style="color:#b9aab9;font-size:13px">Channel Name Search karo, kisi ka bhi Channel dekho!</p>
+ <input class="field" id="channelSearch" placeholder="Channel Name Search karo - Example: JETHOLIC, AVIATOR...">
+ <button type="button" class="primary" id="channelSearchBtn" style="width:100%">🔍 Search Karo</button>
+ <div style="margin-top:14px"><b>All Channels</b> <button type="button" class="ghost" id="backToMain" style="float:right">← JETHOLIC Main Channel</button></div>
+ <div id="allChannelsList">Loading...</div>
 </section>
-
-<section id="vip" class="hidden">
-<div class="card" id="vipLogin">
-<h2>🔐 VIP Channel Login</h2>
-<input id="vipUser" placeholder="VIP Username">
-<input id="vipPass" type="password" placeholder="VIP Password">
-<button onclick="vipLogin()">Login to VIP</button>
-<p id="vipMessage"></p>
-</div>
-<div class="card hidden" id="vipArea">
-<h2>⭐ VIP Private Channel</h2>
-<p>VIP Members</p>
-<div class="count" id="vipCount">0</div>
-<div id="vipPosts"></div>
-</div>
+<section id="myChannelPanel" class="hidden" style="position:fixed;inset:0;z-index:60;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--gold);font-size:20px">＋ Mera Channel Banao</b><button type="button" class="ghost" id="myChannelClose">✕ Close</button></div>
+ <p style="color:#b9aab9;font-size:13px">Telegram jaisa - Apna Channel banao, Post karo, Log Search karke dekhenge!</p>
+ <div class="helpBox">
+  <label class="file-label">Channel Name - Example: AVIATOR KING</label>
+  <input class="field" id="newChanName" maxlength="40" placeholder="Apne Channel ka Naam likho">
+  <label class="file-label">Channel Bio / Description</label>
+  <textarea class="field" id="newChanBio" placeholder="Mera Channel kis baare me hai..."></textarea>
+  <label class="file-label">Channel Photo / Logo</label>
+  <input class="field" id="newChanPhoto" type="file" accept="image/*">
+  <button type="button" class="primary" id="createChanBtn" style="width:100%">✅ Channel Banao</button>
+  <p id="createChanStatus" style="color:#c5b5c5;font-size:13px"></p>
+ </div>
+ <div class="helpBox"><h3 style="color:var(--gold);margin:0 0 10px">Mere Channels</h3><div id="myChannelsList">Pehle Google se Login karo</div></div>
+ <div class="helpBox"><h3 style="color:var(--gold);margin:0 0 10px">Mere Channel me Post Karo</h3>
+  <select class="field" id="myChanSelect"><option value="">Pehle Channel Select karo</option></select>
+  <textarea class="field" id="myChanPostText" placeholder="Apne Channel me Post likho..."></textarea>
+  <input class="field" id="myChanPostFile" type="file" accept="image/*,video/*,audio/*">
+  <button type="button" class="primary" id="myChanPostBtn" style="width:100%">📤 Mere Channel me Post Karo</button>
+  <p id="myChanPostStatus" style="color:#c5b5c5;font-size:13px"></p>
+ </div>
 </section>
-<section id="admin" class="hidden">
-<div class="card" id="adminLogin">
-<h2>👑 Admin Login</h2>
-<input id="adminUser" placeholder="Admin Username">
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Login</button>
-<p id="adminMessage"></p>
-</div>
-
-<div class="card hidden" id="adminPanel">
-<h2>👑 Admin Dashboard</h2>
-<h3>Post Management</h3>
-<textarea id="postText" placeholder="Apna Text likhen"></textarea>
-<input id="postFile" type="file" accept="image/*,video/*">
-<select id="postChannel">
-<option value="public">Public Channel</option>
-<option value="vip">VIP Channel</option>
-</select>
-<button onclick="addPost()">Publish Post</button>
-<h3>Member Statistics</h3>
-<p>Public: <span id="adminPublicCount">0</span></p>
-<p>VIP: <span id="adminVipCount">0</span></p>
-</div>
+<section id="helpPanel" class="hidden" style="position:fixed;inset:0;z-index:60;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--gold);font-size:20px">HELPLINE - JETHOLIC</b><button type="button" class="ghost" id="helpClose">✕ Close</button></div>
+ <p style="color:#b9aab9;font-size:13px">Game ID / UID bhejo - Admin check karke VIP Link bhejega.</p>
+ <div class="helpBox">
+  <label class="file-label">🎮 Game ID / UID - 9 Digit ka UID likho (Example: 123456789)</label>
+  <input class="field" id="helpUid" maxlength="9" placeholder="9 Digit UID likho">
+  <label class="file-label">Message likho - Konsa Game? Aviator / Wingo?</label>
+  <textarea class="field" id="helpMsg" placeholder="Mujhe VIP Channel chahiye... Game: Aviator"></textarea>
+  <button type="button" class="primary" id="helpSendBtn" style="width:100%">OK - Admin ko bhejo</button>
+  <p id="helpStatus" style="color:#c5b5c5;font-size:13px"></p>
+ </div>
+ <div class="helpBox"><h3 style="color:var(--gold);margin:0 0 10px">Mere Messages - Admin ka Reply + Link yahan aayega</h3><div id="myHelpList">Pehle Google se Login karo</div></div>
 </section>
-</div>
-<script>
-const ADMIN_USER = "ZISHN";
-const ADMIN_PASS = "CHANGE_THIS_PASSWORD";
-const VIP_USER = "123";
-const VIP_PASS = "CHANGE_THIS_PASSWORD";
-let publicMembers = 0;
-let vipMembers = 0;
-let isAdmin = false;
-let isVip = false;
-
-function show(id){
- document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
+<section id="adminPanel" class="hidden">
+ <div class="admin-head"><div><b style="color:var(--gold);font-size:20px">JETHOLIC ADMIN</b><div style="color:#aa9aaa;font-size:12px">Manage channel posts</div></div><button type="button" class="ghost" id="adminClose">✕ Close</button></div>
+ <div id="adminLogin" class="admin-card">
+  <h3>Admin Login</h3>
+  <input type="hidden" id="adminId" value="JETHOLIC">
+  <p style="color:#c8b8c9;font-size:13px;text-align:center">Admin ID: •••••••• (Hidden)</p>
+  <input class="field" id="adminPassword" type="password" placeholder="Admin password - Purana wala Password">
+  <button type="button" class="primary" id="adminLoginBtn" style="width:100%">Login to Admin Panel</button>
+  <p id="adminError"></p>
+ </div>
+ <div id="adminTools" class="hidden">
+  <div class="admin-card" style="border-color:#26ff7a">
+   <h3>🎮 GAME ID LIVE - <span class="liveDot"></span> LIVE <span id="pendingCount" style="background:#ff3b30;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px">0 New</span></h3>
+   <p style="color:#b9aab9;font-size:12px">Jab bhi koi Member Game ID / UID bhejega, yahan LIVE aa jayega! Refresh karne ki jarurat nahi!</p>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+     <button type="button" class="ghost" data-filtergame="all">All</button>
+     <button type="button" class="ghost" data-filtergame="pending">🟡 Pending</button>
+     <button type="button" class="ghost" data-filtergame="approved">🟢 Approved</button>
+     <button type="button" class="ghost" data-filtergame="rejected">🔴 Rejected</button>
+   </div>
+   <input class="field" id="gameSearch" placeholder="Search - UID / Gmail / Naam se dhoondo...">
+   <div id="adminHelpList">Loading Game IDs... Koi nahi aaya abhi.</div>
+  </div>
+  <div class="admin-card">
+   <h3>Create a new post - Telegram Style</h3>
+   <div class="toolbar"><button type="button" data-format="bold"><b>B</b></button><button type="button" data-format="italic"><i>I</i></button><button type="button" data-format="underline"><u>U</u></button><button type="button" data-format="upper">AA</button></div>
+   <label class="file-label">🔤 Fonts - Telegram Jaisa - Text Select karke Font dabao - A to Z</label>
+   <div class="fontBar" id="fontBar">
+     <button type="button" data-font="serif" style="font-family:Georgia,serif">Serif - JETHOLIC</button>
+     <button type="button" data-font="mono" style="font-family:'Courier New',monospace">Mono - JETHOLIC</button>
+     <button type="button" data-font="cursive" style="font-family:'Comic Sans MS',cursive">Cursive - JETHOLIC</button>
+     <button type="button" data-font="fancy" style="font-family:Impact,sans-serif;letter-spacing:2px">FANCY - JETHOLIC</button>
+     <button type="button" data-font="type" style="font-family:'Trebuchet MS',sans-serif">Type - JETHOLIC</button>
+     <button type="button" data-font="hand" style="font-family:'Comic Sans MS',cursive">Hand - JETHOLIC</button>
+     <button type="button" data-font="boldbig" style="font-family:'Arial Black',sans-serif;font-weight:900">BOLD BIG - JETHOLIC</button>
+     <button type="button" data-font="fancy2">𝓕𝓪𝓷𝓬𝔂 - JETHOLIC</button>
+     <button type="button" data-font="fancy3">🅹🅴🆃🅷🅾🅻🅸🅲</button>
+     <button type="button" data-font="fancy4">𝐉𝐄𝐓𝐇𝐎𝐋𝐈𝐂 Bold</button>
+   </div>
+   <label class="file-label">😀 Animation Emoji - Text ke andar hilta hua - Dabao</label>
+   <div class="stickerBar" id="animEmojiBar"></div>
+   <label class="file-label">✨ Text Decoration - Select karke dabao</label>
+   <div class="decoBar">
+     <button type="button" data-deco="big">🔥 BIG Text</button>
+     <button type="button" data-deco="glow">✨ GLOW Text</button>
+     <button type="button" data-deco="rainbow">🌈 RAINBOW Text</button>
+     <button type="button" data-deco="signal">🟢 SIGNAL Box</button>
+     <button type="button" data-deco="fire">🔥 FIRE Text</button>
+   </div>
+   <label class="file-label">😀 Sticker Panel - Telegram Jaisa</label>
+   <div class="stickerPanel">
+     <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#fff;font-size:13px">Recently Used</b><span style="color:#b9aab9;font-size:11px">Dabao = Text me add hoga</span></div>
+     <div class="stickerGrid" id="recentStickers"><div class="stickerCreate" onclick="document.getElementById('stickerUpload').click()">➕<br>Create<br>Sticker Banao</div></div>
+     <input type="file" id="stickerUpload" accept="image/*" style="display:none">
+     <div style="margin-top:14px"><b style="color:#fff;font-size:13px">Mere Stickers - JETHOLIC / ADMIN 24/7</b></div>
+     <div class="stickerGrid" id="myStickers"><div style="color:#b9aab9;font-size:12px;padding:10px">Abhi koi sticker nahi. Create dabake apna photo / JETHOLIC sticker upload karo!</div></div>
+     <div style="margin-top:14px"><b style="color:#fff;font-size:13px">Premium Stickers</b></div>
+     <div class="stickerGrid" id="premiumGrid"></div>
+   </div>
+   <textarea class="field" id="postCaption" placeholder="Example: [font=serif]JETHOLIC[/font] [e]🔥[/e] Signal = Aviator"></textarea>
+   <label class="file-label">Attach photo, video, audio ya link (optional)</label>
+   <input class="field" id="postFile" type="file" accept="image/*,video/*,audio/*">
+   <div class="boostBox">
+     <h3 style="color:var(--gold);margin:0 0 8px;font-size:15px">🚀 View Booster - Admin Select karega</h3>
+     <label class="file-label">⏱️ Kitne Minute me View aaye? Select karo</label>
+     <div class="timeBtns" id="timeBtns">
+       <button type="button" data-time="1">1 Minute</button>
+       <button type="button" data-time="2" class="active">2 Minute</button>
+       <button type="button" data-time="3">3 Minute</button>
+       <button type="button" data-time="4">4 Minute</button>
+       <button type="button" data-time="5">5 Minute</button>
+     </div>
+     <label class="file-label">👁️ Kitna View badhana hai? Select karo - Sirf K me jayega - 1K, 2K, 5K, 10K</label>
+     <div class="viewBtns" id="viewBtns">
+       <button type="button" data-view="1000">1K</button>
+       <button type="button" data-view="2000">2K</button>
+       <button type="button" data-view="5000" class="active">5K</button>
+       <button type="button" data-view="10000">10K</button>
+       <button type="button" data-view="15000">15K</button>
+       <button type="button" data-view="20000">20K</button>
+       <button type="button" data-view="50000">50K</button>
+     </div>
+     <label class="file-label">Ya Khud likho - Jitna chahe View</label>
+     <input class="field" id="customViewCount" type="number" placeholder="Example: 7500">
+     <p style="color:#b9aab9;font-size:12px">Example: 2 Minute + 5K select kiya = 2 Min me 5K Views aa jayenge! Reaction apne aap alag-alag aa jayenge!</p>
+   </div>
+   <button type="button" class="primary" id="publishBtn" style="width:100%">Publish Post</button>
+   <p id="publishStatus" style="color:#c5b5c5;font-size:13px"></p>
+  </div>
+  <div class="admin-card">
+   <h3>Channel customization</h3>
+   <label class="file-label">Channel name</label><input class="field" id="customName" maxlength="50" placeholder="JETHOLIC">
+   <label class="file-label">Channel description / bio</label><textarea class="field" id="customBio" maxlength="300" placeholder="Write your channel description…"></textarea>
+   <label class="file-label">Total Members / Subscribe - Telegram jaisa - 500, 1K, 2K, 5K, 15K, 50K - Admin badha-ghata sakta hai</label>
+   <input class="field" id="customMembers" type="number" placeholder="Example: 15000 = 15K dikhega">
+   <button type="button" class="primary" id="saveChannel" style="width:100%">Save channel customization</button>
+   <p id="customStatus" style="color:#c5b5c5;font-size:13px"></p>
+   <label class="file-label">Channel profile photo / logo</label><input class="field" id="customAvatar" type="file" accept="image/*">
+  </div>
+  <div class="admin-card">
+   <h3>Channel analytics</h3><div class="admin-grid"><div class="stat"><b id="totalViews">0</b><small>Total post views</small></div><div class="stat"><b id="totalSubs">0</b><small>Subscribers</small></div><div class="stat"><b id="realMembersCount">0</b><small>Real Members</small></div><div class="stat"><b id="totalPosts">0</b><small>Published posts</small></div><div class="stat"><b id="pinnedCount">0</b><small>Pinned posts</small></div><div class="stat"><b id="pendingGameCount">0</b><small>Pending Game ID</small></div></div>
+   <div style="margin-top:12px"><label class="file-label">Kisi bhi Post ka View badhao - Jab chahe, Jitna chahe</label><input class="field" id="boostPostId" placeholder="Post ID ya neeche se select karo"><input class="field" id="boostViewAmount" type="number" placeholder="Kitna View badhana hai? Example: 10000"><button type="button" class="primary" id="boostAnyBtn" style="width:100%">View Badhao</button></div>
+  </div>
+  <div class="admin-card">
+   <h3>Channel controls</h3>
+   <p style="color:#b9aab9;font-size:13px">Only authorized admin accounts can publish or delete posts. Members have read-only access.</p>
+   <button type="button" class="ghost" id="adminLogout" style="width:100%">Admin logout</button>
+  </div>
+  <div class="admin-card"><h3>Recent posts</h3><div id="adminPostList">Loading…</div></div>
+ </div>
+</section>
+<div id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, increment, runTransaction, updateDoc, where } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
+ authDomain: "jetholic-f822e.firebaseapp.com",
+ projectId: "jetholic-f822e",
+ storageBucket: "jetholic-f822e.firebasestorage.app",
+ messagingSenderId: "295681781812",
+ appId: "1:295681781812:web:7e8c6014c0034109399a61",
+ measurementId: "G-CT57HM3CC3"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[], guestMode=false, realSubs=0, myStickerList=[], selectedBoostTime=2, selectedBoostView=5000, currentViewingChannel="main", allChannelsCache=[], gameListCache=[], gameFilter="all", gameSearchText="";
+const ADMIN_ID="JETHOLIC", ADMIN_EMAIL="jetholic@jetholic.app";
+let unsubscribeSettings=null, channelSettings={name:"JETHOLIC",bio:"Official Public Channel",avatarUrl:"", customMembers:""};
+const CLOUD_NAME="fffvn0lq";
+const CLOUD_PRESET="jetholic";
+function onTap(id, fn){
+  const el=$(id); if(!el) return;
+  el.addEventListener("click", (e)=>{ e.preventDefault(); e.stopPropagation(); fn(e); });
+  el.addEventListener("touchend", (e)=>{ e.preventDefault(); fn(e); }, {passive:false});
 }
-
-function joinPublic(){
- publicMembers++;
- updateCounts();
+async function uploadToCloudinary(file){
+  const fd=new FormData(); fd.append("file",file); fd.append("upload_preset",CLOUD_PRESET);
+  const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,{method:"POST",body:fd});
+  const data=await res.json();
+  if(!data.secure_url) throw new Error(data.error?.message||"Cloudinary upload failed");
+  return data.secure_url;
 }
-
-function vipLogin(){
- const u=document.getElementById("vipUser").value;
- const p=document.getElementById("vipPass").value;
- if(u===VIP_USER && p===VIP_PASS){
-  isVip=true;
-  vipMembers++;
-  document.getElementById("vipLogin").classList.add("hidden");
-  document.getElementById("vipArea").classList.remove("hidden");
-  updateCounts();
- }else{
-  document.getElementById("vipMessage").innerText="Wrong Login Details!";
- }
+function toast(msg){ const t=$("toast"); if(!t) return; t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",2800)}
+function safeText(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function mediaKind(file){if(file.type.startsWith("image/"))return "image";if(file.type.startsWith("video/"))return "video";if(file.type.startsWith("audio/"))return "audio";return null}
+function linkify(text){
+  return text.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi, (url)=>{
+    let href=url; if(!/^https?:\/\//i.test(href)) href="https://"+href;
+    let clean=href.replace(/[.,;!?)]+$/,"");
+    let trail=href.slice(clean.length);
+    return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
+  });
 }
-
-function adminLogin(){
- const u=document.getElementById("adminUser").value;
- const p=document.getElementById("adminPass").value;
- if(u===ADMIN_USER && p===ADMIN_PASS){
-  isAdmin=true;
-  document.getElementById("adminLogin").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-  updateCounts();
- }else{
-  document.getElementById("adminMessage").innerText="Wrong Admin Login!";
- }
+function formatK(n){ n=Number(n||0); if(n>=1000){ let v=n/1000; let r=Math.round(v); return r+"K"; } return String(n); }
+function formatDateTime(ts){ if(!ts) return "Abhi"; try{ const d=ts.toDate?ts.toDate():new Date(ts); return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})+" • "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}); }catch(e){ return "Abhi"; } }
+function toFancy(text, style){
+  const mapBold={A:"𝐀",B:"𝐁",C:"𝐂",D:"𝐃",E:"𝐄",F:"𝐅",G:"𝐆",H:"𝐇",I:"𝐈",J:"𝐉",K:"𝐊",L:"𝐋",M:"𝐌",N:"𝐍",O:"𝐎",P:"𝐏",Q:"𝐐",R:"𝐑",S:"𝐒",T:"𝐓",U:"𝐔",V:"𝐕",W:"𝐖",X:"𝐗",Y:"𝐘",Z:"𝐙",a:"𝐚",b:"𝐛",c:"𝐜",d:"𝐝",e:"𝐞",f:"𝐟",g:"𝐠",h:"𝐡",i:"𝐢",j:"𝐣",k:"𝐤",l:"𝐥",m:"𝐦",n:"𝐧",o:"𝐨",p:"𝐩",q:"𝐪",r:"𝐫",s:"𝐬",t:"𝐭",u:"𝐮",v:"𝐯",w:"𝐰",x:"𝐱",y:"𝐲",z:"𝐳"};
+  const mapScript={A:"𝓐",B:"𝓑",C:"𝓒",D:"𝓓",E:"𝓔",F:"𝓕",G:"𝓖",H:"𝓗",I:"𝓘",J:"𝓙",K:"𝓚",L:"𝓛",M:"𝓜",N:"𝓝",O:"𝓞",P:"𝓟",Q:"𝓠",R:"𝓡",S:"𝓢",T:"𝓣",U:"𝓤",V:"𝓥",W:"𝓦",X:"𝓧",Y:"𝓨",Z:"𝓩",a:"𝓪",b:"𝓫",c:"𝓬",d:"𝓭",e:"𝓮",f:"𝓯",g:"𝓰",h:"𝓱",i:"𝓲",j:"𝓳",k:"𝓴",l:"𝓵",m:"𝓶",n:"𝓷",o:"𝓸",p:"𝓹",q:"𝓺",r:"𝓻",s:"𝓼",t:"𝓽",u:"𝓾",v:"𝓿",w:"𝔀",x:"𝔁",y:"𝔂",z:"𝔃"};
+  const mapCircle={A:"🅰",B:"🅱",C:"🅲",D:"🅳",E:"🅴",F:"🅵",G:"🅶",H:"🅷",I:"🅸",J:"🅹",K:"🅺",L:"🅻",M:"🅼",N:"🅽",O:"🅾",P:"🅿",Q:"🆀",R:"🆁",S:"🆂",T:"🆃",U:"🆄",V:"🆅",W:"🆆",X:"🆇",Y:"🆈",Z:"🆉",a:"🅰",b:"🅱",c:"🅲",d:"🅳",e:"🅴",f:"🅵",g:"🅶",h:"🅷",i:"🅸",j:"🅹",k:"🅺",l:"🅻",m:"🅼",n:"🅽",o:"🅾",p:"🅿",q:"🆀",r:"🆁",s:"🆂",t:"🆃",u:"🆄",v:"🆅",w:"🆆",x:"🆇",y:"🆈",z:"🆉"};
+  let m = style==="fancy2"?mapScript : style==="fancy3"?mapCircle : mapBold;
+  return text.split("").map(ch=>m[ch]||ch).join("");
 }
-function addPost(){
- if(!isAdmin)return;
- const text=document.getElementById("postText").value;
- const file=document.getElementById("postFile").files[0];
- const channel=document.getElementById("postChannel").value;
- const container=document.getElementById(channel==="public"?"publicPosts":"vipPosts");
- const post=document.createElement("div");
- post.className="post";
- if(text){
-  const p=document.createElement("p");
-  p.textContent=text;
-  post.appendChild(p);
- }
- if(file){
-  const url=URL.createObjectURL(file);
-  if(file.type.startsWith("image/")){
-   const img=document.createElement("img");
-   img.src=url;
-   post.appendChild(img);
-  }else if(file.type.startsWith("video/")){
-   const video=document.createElement("video");
-   video.src=url;
-   video.controls=true;
-   post.appendChild(video);
+function formatCaption(value=""){ let out=safeText(value); out=out.replace(/\[font=([a-z0-9]+)\](.+?)\[\/font\]/gs,(m,f,t)=>{ if(f==="serif") return `<span class="fontSerif">${t}</span>`; if(f==="mono") return `<span class="fontMono">${t}</span>`; if(f==="cursive") return `<span class="fontCursive">${t}</span>`; if(f==="fancy") return `<span class="fontFancy">${t}</span>`; if(f==="type") return `<span class="fontType">${t}</span>`; if(f==="hand") return `<span class="fontHand">${t}</span>`; if(f==="boldbig") return `<span class="fontBoldBig">${t}</span>`; if(f==="fancy2"||f==="fancy3"||f==="fancy4") return toFancy(t,f); return t; }); out=out.replace(/\[anim\](.+?)\[\/anim\]/gs,'<img class="stickerAnim" src="$1" alt="sticker">'); out=out.replace(/\[img\](.+?)\[\/img\]/gs,'<img class="stickerInPost" src="$1" alt="sticker">'); out=out.replace(/\[sticker\](.+?)\[\/sticker\]/gs,'<span class="stickerBig">$1</span>'); out=out.replace(/\[e\](.+?)\[\/e\]/gs,'<span class="animEmoji">$1</span>'); out=out.replace(/\[big\](.+?)\[\/big\]/gs,'<span class="bigText">$1</span>'); out=out.replace(/\[glow\](.+?)\[\/glow\]/gs,'<span class="glowText">$1</span>'); out=out.replace(/\[rainbow\](.+?)\[\/rainbow\]/gs,'<span class="rainbowText">$1</span>'); out=out.replace(/\[signal\](.+?)\[\/signal\]/gs,'<span class="signalBox">$1</span>'); out=out.replace(/\[fire\](.+?)\[\/fire\]/gs,'<span class="fireText">$1</span>'); out=out.replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/\*(.+?)\*/gs,"<em>$1</em>").replace(/__(.+?)__/gs,"<u>$1</u>"); out=linkify(out); return out; }
+function mediaMarkup(p){ if(!p.mediaUrl)return ""; const u=safeText(p.mediaUrl); if(p.mediaType==="image")return `<img class="post-media" src="${u}" alt="Channel image" loading="lazy">`; if(p.mediaType==="video")return `<video class="post-media" src="${u}" controls playsinline preload="metadata"></video>`; if(p.mediaType==="audio")return `<audio src="${u}" controls preload="metadata"></audio>`; return ""; }
+const REACT_EMOJIS=["🔥","❤️","😍","😮","😂","👍","🙏","💯","🎉"];
+function makeRandomReactions(postId){
+  let seed=0; for(let i=0;i<String(postId).length;i++) seed+=String(postId).charCodeAt(i)*(i+1);
+  const out={};
+  REACT_EMOJIS.forEach((e,idx)=>{ const r = 35 + ((seed*(idx+3)+idx*17)%55); out[e]=r; });
+  return out;
+}
+function reactHTML(p){
+  let reacts=p.reactions;
+  if(!reacts){ reacts=makeRandomReactions(p.id||"x"); }
+  const total=Object.values(reacts).reduce((a,b)=>a+Number(b),0);
+  const top=Object.entries(reacts).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  return `<div class="reactBar">${top.map(([e,c])=>`<span class="reactPill">${e} <b>${c}</b></span>`).join("")}<span class="reactPill" style="background:#2e2133">👥 ${formatK(total)} reactions</span><span class="spacer"></span><span class="viewPill">👁️ ${formatK(p.views||0)} views</span></div>`;
+}
+async function autoBoostCustom(postId, targetViews, minutes){
+  setTimeout(async()=>{
+    try{
+      await runTransaction(db, async tx=>{
+        const r=doc(db,"posts",postId); const s=await tx.get(r);
+        if(!s.exists()) return; if(s.data().boosted) return;
+        const rounded=Math.round(targetViews/1000)*1000;
+        const reacts=makeRandomReactions(postId);
+        tx.update(r,{views:rounded, boosted:true, reactions:reacts});
+      });
+    }catch(e){ console.warn("Boost:",e.message); }
+  }, minutes*60*1000);
+}
+function renderPosts(docs){ postCache=docs; const feed=$("feed"); updateAnalytics(); if(!docs.length){feed.innerHTML=`<div class="date">${safeText($("channelName").textContent)} CHANNEL</div><div class="empty">Welcome!<br>New channel posts will appear here.</div>`;return} feed.innerHTML=`<div class="date">${safeText($("channelName").textContent)} CHANNEL</div>`+docs.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(p=>`<article class="post" id="post-${safeText(p.id)}">${p.pinned?`<div class="pinned-tag">📌 PINNED MESSAGE</div>`:""}${mediaMarkup(p)}${p.caption?`<div class="caption">${formatCaption(p.caption)}</div>`:""}${reactHTML(p)}<div class="post-meta"><span class="spacer"></span><span>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</span></div></article>`).join(""); }
+function updateMembersDisplay(){
+  const show = channelSettings.customMembers ? Number(channelSettings.customMembers) : realSubs;
+  $("membersCount").textContent=`👥 ${formatK(show)} subscribers`;
+}
+function startChannelSettings(){ if(unsubscribeSettings)unsubscribeSettings(); unsubscribeSettings=onSnapshot(doc(db,"channel","settings"),snap=>{ if(snap.exists())channelSettings={...channelSettings,...snap.data()}; if(currentViewingChannel==="main"){ $("channelName").textContent=channelSettings.name||"JETHOLIC"; $("memberLine").textContent=channelSettings.bio||"Official Public Channel"; const av=$("channelAvatar"); if(channelSettings.avatarUrl){ av.innerHTML=`<img src="${safeText(channelSettings.avatarUrl)}" alt="Channel logo">`; } else { av.textContent="J"; } } $("customName").value=channelSettings.name||"JETHOLIC"; $("customBio").value=channelSettings.bio||""; $("customMembers").value=channelSettings.customMembers||""; updateMembersDisplay(); },e=>console.warn("Channel settings:",e.message)); }
+function startPosts(){ if(unsubscribePosts)unsubscribePosts(); let q; if(currentViewingChannel==="main"){ q=query(collection(db,"posts"),orderBy("createdAt","asc")); } else { q=query(collection(db,"userPosts"),where("channelId","==",currentViewingChannel),orderBy("createdAt","asc")); } unsubscribePosts=onSnapshot(q,s=>renderPosts(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);$("feed").innerHTML='<div class="empty">Could not load posts. Check Firestore Rules and database setup.</div>'}); }
+function startMembers(){
+  onSnapshot(collection(db,"subscriptions"),snap=>{
+    const list=snap.docs.filter(d=>d.data().active===true && d.data().uid && !String(d.data().uid).startsWith("guest_"));
+    realSubs=list.length; updateMembersDisplay();
+  },e=>console.warn("Members:",e.message));
+  onSnapshot(collection(db,"members"),snap=>{ if($("realMembersCount")) $("realMembersCount").textContent=snap.docs.length; });
+}
+startMembers(); startChannelSettings(); startPosts();
+async function doGoogleLogin(){
+  $("authError").textContent="Google khul raha hai... Thoda wait karo...";
+  try{
+    const provider=new GoogleAuthProvider();
+    const isMobile = /Android|iPhone|iPad|WhatsApp|Mobile/i.test(navigator.userAgent);
+    if(isMobile){ await signInWithRedirect(auth, provider); }
+    else { try{ const cred=await signInWithPopup(auth, provider); await saveMember(cred.user); } catch(e){ await signInWithRedirect(auth, provider); } }
+  }catch(e){ $("authError").textContent="Login Error: "+e.message; $("debugInfo").textContent=e.message; }
+}
+async function saveMember(user){
+  try{ await setDoc(doc(db,"members",user.uid),{memberId:(user.displayName||user.email.split("@")[0]),email:user.email,photo:user.photoURL||"",createdAt:serverTimestamp(),active:true},{merge:true}); }catch(e){ console.warn(e.message); }
+}
+getRedirectResult(auth).then(async (res)=>{
+  if(res && res.user){ await saveMember(res.user); toast("Google Sign-Up success!"); }
+}).catch(e=>{ if($("authError")) $("authError").textContent=e.message; });
+function renderGameList(){
+  const box=$("adminHelpList"); if(!box) return;
+  let list=gameListCache.slice();
+  if(gameFilter!=="all"){ list=list.filter(x=>(x.status||"pending")===gameFilter); }
+  if(gameSearchText){ const f=gameSearchText.toLowerCase(); list=list.filter(x=>String(x.uid||"").includes(f)||String(x.email||"").toLowerCase().includes(f)||String(x.name||"").toLowerCase().includes(f)||String(x.message||"").toLowerCase().includes(f)); }
+  const pending=gameListCache.filter(x=>(x.status||"pending")==="pending").length;
+  if($("pendingCount")) $("pendingCount").textContent=pending+" New";
+  if($("pendingGameCount")) $("pendingGameCount").textContent=pending;
+  if(!list.length){ box.innerHTML=`<div style="color:#b9aab9;padding:15px;text-align:center">Koi Game ID nahi aaya abhi.<br>Member bhejega toh yahan LIVE aa jayega!</div>`; return; }
+  box.innerHTML=list.map(m=>{
+    const isNew=(m.status||"pending")==="pending";
+    const statusColor=m.status==="approved"?"#26c77a":m.status==="rejected"?"#ff3b30":"#ffcf71";
+    return `<div class="gameCard ${isNew?"new":""}">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>🎮 Game ID: ${safeText(m.uid)}</b> ${isNew?`<span class="badgeNew">● NEW</span>`:""} <span style="color:${statusColor};font-size:12px;font-weight:800">${safeText((m.status||"pending").toUpperCase())}</span></div>
+    <div style="font-size:12px;color:#b9aab9;margin:6px 0">📅 Date: ${formatDateTime(m.createdAt)}<br>📧 Gmail: ${safeText(m.email||"No Gmail")}<br>👤 Naam: ${safeText(m.name||"Member")}<br>💬 Message: ${safeText(m.message||"")}</div>
+    ${m.adminReply?`<div style="font-size:12px;color:#f5c45b">↩️ Tumhara Reply: ${safeText(m.adminReply)}</div>`:""}
+    ${m.vipLink?`<div style="font-size:12px;color:#7cc7ff">🔗 VIP Link: ${safeText(m.vipLink)}</div>`:""}
+    <input class="field" id="reply-${m.id}" placeholder="Reply likho - Example: Approved! VIP join karo" value="${safeText(m.adminReply||"")}">
+    <input class="field" id="vip-${m.id}" placeholder="VIP Channel Link - https://..." value="${safeText(m.vipLink||"")}">
+    <div class="toolbar"><button type="button" data-approve="${m.id}" style="background:#26c77a;color:#000">✅ Approve + Link Bhejo</button><button type="button" data-reply="${m.id}">💬 Sirf Reply Bhejo</button><button type="button" data-reject="${m.id}" style="background:#ff3b30;color:#fff">❌ Reject</button><button type="button" data-copy="${m.id}">📋 UID Copy</button></div>
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.approve; const reply=document.getElementById("reply-"+id).value||"Approved! VIP Channel join karo."; const vip=document.getElementById("vip-"+id).value||""; if(!vip){ alert("Pehle VIP Link dalo!"); return; } await updateDoc(doc(db,"helpline",id),{status:"approved", adminReply:reply, vipLink:vip}); toast("Approved! Link uske Message pe chala gaya!"); });
+  box.querySelectorAll("[data-reply]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.reply; const reply=document.getElementById("reply-"+id).value||""; if(!reply){ alert("Reply likho!"); return; } await updateDoc(doc(db,"helpline",id),{adminReply:reply, status:"replied"}); toast("Reply uske Message pe chala gaya!"); });
+  box.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.reject; await updateDoc(doc(db,"helpline",id),{status:"rejected"}); toast("Rejected!"); });
+  box.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{ const m=gameListCache.find(x=>x.id===b.dataset.copy); if(m){ navigator.clipboard.writeText(m.uid); toast("UID Copy ho gaya: "+m.uid); } });
+}
+function loadAdminHelp(){
+  if(!isAdmin) return;
+  onSnapshot(query(collection(db,"helpline"), orderBy("createdAt","desc")), snap=>{
+    gameListCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderGameList();
+  }, e=>{ $("adminHelpList").innerHTML="Load error: "+e.message; });
+}
+document.querySelectorAll("[data-filtergame]").forEach(b=>b.onclick=()=>{ gameFilter=b.dataset.filtergame; renderGameList(); });
+if($("gameSearch")) $("gameSearch").oninput=(e)=>{ gameSearchText=e.target.value; renderGameList(); };
+function renderAllChannels(filter=""){
+  const box=$("allChannelsList"); if(!box) return;
+  let list=allChannelsCache;
+  if(filter){ const f=filter.toLowerCase(); list=list.filter(c=>(c.name||"").toLowerCase().includes(f)||(c.bio||"").toLowerCase().includes(f)); }
+  if(!list.length){ box.innerHTML=`<div style="color:#b9aab9;padding:20px;text-align:center">Koi Channel nahi mila! Apna Channel banao!</div>`; return; }
+  box.innerHTML=list.map(c=>`<div class="chanItem" data-openchan="${c.id}">${c.photo?`<img src="${safeText(c.photo)}">`:`<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffcf71,#b35b22);display:grid;place-items:center;font-weight:900;color:#24120a">${safeText((c.name||"C").charAt(0))}</div>`}<div style="flex:1"><b>${safeText(c.name)}</b><small>${safeText(c.bio||"")}</small><br><small>By: ${safeText(c.ownerName||"Member")}</small></div><button type="button" class="ghost">Open →</button></div>`).join("");
+  box.querySelectorAll("[data-openchan]").forEach(el=>el.onclick=()=>openChannel(el.dataset.openchan));
+}
+function loadAllChannels(){
+  onSnapshot(collection(db,"userChannels"), snap=>{
+    allChannelsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderAllChannels($("channelSearch")?.value||"");
+  });
+}
+loadAllChannels();
+function openChannel(chanId){
+  const c=allChannelsCache.find(x=>x.id===chanId); if(!c) return;
+  currentViewingChannel=chanId;
+  $("channelName").textContent=c.name;
+  $("memberLine").textContent=c.bio||"Member Channel";
+  const av=$("channelAvatar"); if(c.photo){ av.innerHTML=`<img src="${safeText(c.photo)}">`; } else { av.textContent=(c.name||"C").charAt(0); }
+  $("channelsPanel").classList.add("hidden");
+  $("membersCount").textContent=`👥 ${formatK(c.subs||0)} subscribers`;
+  startPosts(); toast(c.name+" Channel khul gaya!");
+}
+function loadMyChannels(){
+  if(!currentUser){ $("myChannelsList").innerHTML="Pehle Google se Login karo"; $("myChanSelect").innerHTML=`<option value="">Pehle Login karo</option>`; return; }
+  onSnapshot(query(collection(db,"userChannels"), where("ownerId","==",currentUser.uid)), snap=>{
+    const mine=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!mine.length){ $("myChannelsList").innerHTML="Abhi tumhara koi Channel nahi hai. Upar se banao!"; $("myChanSelect").innerHTML=`<option value="">Koi Channel nahi</option>`; return; }
+    $("myChannelsList").innerHTML=mine.map(c=>`<div class="chanItem" data-myopen="${c.id}"><div style="flex:1"><b>${safeText(c.name)}</b><small>${safeText(c.bio||"")}</small></div><button type="button" class="ghost">Open →</button></div>`).join("");
+    $("myChanSelect").innerHTML=`<option value="">Channel Select karo</option>`+mine.map(c=>`<option value="${c.id}">${safeText(c.name)}</option>`).join("");
+    $("myChannelsList").querySelectorAll("[data-myopen]").forEach(el=>el.onclick=()=>{ openChannel(el.dataset.myopen); $("myChannelPanel").classList.add("hidden"); });
+  });
+}
+function getRecent(){ try{ return JSON.parse(localStorage.getItem("jetholic_recent_stickers")||"[]"); }catch(e){ return []; } }
+function saveRecent(url){ let r=getRecent().filter(x=>x!==url); r.unshift(url); r=r.slice(0,12); localStorage.setItem("jetholic_recent_stickers", JSON.stringify(r)); renderRecent(); }
+function renderRecent(){ const box=$("recentStickers"); if(!box) return; const recent=getRecent(); const createBtn=`<div class="stickerCreate" onclick="document.getElementById('stickerUpload').click()">➕<br>Create<br>Sticker Banao</div>`; if(!recent.length){ box.innerHTML=createBtn+`<div style="color:#b9aab9;font-size:11px;padding:10px">Koi Recent nahi. Sticker dabao, yahan aa jayega!</div>`; return; } box.innerHTML=createBtn + recent.map(u=>`<div class="stickerItem" data-recent="${u}"><img src="${u}"></div>`).join(""); box.querySelectorAll("[data-recent]").forEach(el=>el.onclick=()=>{ insertSticker(el.dataset.recent); }); }
+function renderPremium(){ const el=$("premiumGrid"); if(!el) return; const emojis=["🔥","💎","🚀","💰","🎯","🏆","👑","😍","😎","💯","✅","📈","💸","🎰","🤑","❤️","😂","😱","🤩","🥳"]; el.innerHTML=emojis.map(e=>`<div class="stickerItem" data-emoji="${e}" style="display:grid;place-items:center;font-size:38px;background:#241a27">${e}</div>`).join(""); el.querySelectorAll("[data-emoji]").forEach(x=>x.onclick=()=>{ insertStickerEmoji(x.dataset.emoji); }); }
+function insertSticker(url){ const t=$("postCaption"); t.value += `\n[img]${url}[/img]\n`; t.focus(); saveRecent(url); toast("Sticker add ho gaya!"); }
+function insertStickerEmoji(e){ const t=$("postCaption"); t.value += ` [sticker]${e}[/sticker] `; t.focus(); toast("Sticker add ho gaya!"); }
+function renderMyStickers(){ const box=$("myStickers"); if(!box) return; if(!myStickerList.length){ box.innerHTML=`<div style="color:#b9aab9;font-size:12px;padding:10px">Abhi koi sticker nahi. Create dabake apna photo / JETHOLIC sticker upload karo!</div>`; return; } box.innerHTML=myStickerList.map(s=>`<div class="stickerItem" data-my="${s.url}"><img src="${s.url}"></div>`).join(""); box.querySelectorAll("[data-my]").forEach(el=>el.onclick=()=>insertSticker(el.dataset.my)); }
+function loadMyStickers(){ onSnapshot(collection(db,"stickers"), snap=>{ myStickerList=snap.docs.map(d=>({id:d.id,...d.data()})); renderMyStickers(); }); }
+loadMyStickers(); renderRecent(); renderPremium();
+function renderAnimEmojis(){
+  const box=$("animEmojiBar"); if(!box) return;
+  const emojis=["🔥","🚀","💎","💰","🎯","😍","😂","❤️","😎","🏆","👑","💯","📈","🎰","🤑","✨","⚡","🎉","😱","🤩"];
+  box.innerHTML=emojis.map(e=>`<button type="button" data-animemoji="${e}" style="font-size:24px"><span class="animEmoji">${e}</span></button>`).join("");
+  box.querySelectorAll("[data-animemoji]").forEach(b=>b.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e2=t.selectionEnd; t.value=t.value.substring(0,s)+` [e]${b.dataset.animemoji}[/e] `+t.value.substring(e2); t.focus(); toast("Animation Emoji add ho gaya!"); });
+}
+renderAnimEmojis();
+document.querySelectorAll("#timeBtns button").forEach(b=>b.onclick=()=>{ document.querySelectorAll("#timeBtns button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); selectedBoostTime=Number(b.dataset.time); });
+document.querySelectorAll("#viewBtns button").forEach(b=>b.onclick=()=>{ document.querySelectorAll("#viewBtns button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); selectedBoostView=Number(b.dataset.view); $("customViewCount").value=""; });
+document.querySelectorAll("#fontBar button").forEach(b=>b.onclick=()=>{
+  const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd;
+  const sel=t.value.substring(s,e)||"JETHOLIC";
+  const f=b.dataset.font;
+  t.value=t.value.substring(0,s)+`[font=${f}]${sel}[/font]`+t.value.substring(e);
+  t.focus(); toast("Font badal gaya!");
+});
+let logoClicks=0, logoTimer=null;
+$("channelAvatar").addEventListener("click", ()=>{
+  logoClicks++;
+  if(logoTimer) clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>{ logoClicks=0; }, 2000);
+  if(logoClicks>=5){
+    logoClicks=0;
+    $("adminPanel").classList.remove("hidden");
+    if(isAdmin){$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");loadAdminPosts();loadAdminHelp();}
+    else{$("adminLogin").classList.remove("hidden");$("adminTools").classList.add("hidden");}
+    toast("Secret Admin Open! Password dalo");
   }
- }
- if(!text && !file)return;
- container.prepend(post);
- document.getElementById("postText").value="";
- document.getElementById("postFile").value="";
+});
+onTap("googleLoginBtn", doGoogleLogin);
+onTap("guestBtn", ()=>{ guestMode=true; $("auth").classList.add("hidden"); startChannelSettings(); startPosts(); toast("Guest mode - Bina Login ke dekh rahe ho"); });
+onTap("channelsOpen", ()=>{ $("channelsPanel").classList.remove("hidden"); loadAllChannels(); });
+onTap("channelsClose", ()=>$("channelsPanel").classList.add("hidden"));
+onTap("channelSearchBtn", ()=>{ renderAllChannels($("channelSearch").value); });
+$("channelSearch").oninput=()=>{ renderAllChannels($("channelSearch").value); };
+onTap("backToMain", ()=>{
+  currentViewingChannel="main";
+  $("channelsPanel").classList.add("hidden");
+  startChannelSettings(); startPosts();
+  toast("JETHOLIC Main Channel");
+});
+onTap("myChannelBtn", ()=>{ if(!currentUser){ toast("Pehle Google se Login karo!"); return; } $("myChannelPanel").classList.remove("hidden"); loadMyChannels(); });
+onTap("myChannelClose", ()=>$("myChannelPanel").classList.add("hidden"));
+onTap("createChanBtn", async()=>{
+  if(!currentUser){ $("createChanStatus").textContent="Pehle Google se Login karo!"; return; }
+  const name=($("newChanName").value||"").trim(); const bio=($("newChanBio").value||"").trim();
+  if(name.length<3){ $("createChanStatus").textContent="Channel Name 3 akshar se bada likho!"; return; }
+  try{
+    $("createChanStatus").textContent="Channel ban raha hai...";
+    let photo=""; const f=$("newChanPhoto").files[0]; if(f){ photo=await uploadToCloudinary(f); }
+    await addDoc(collection(db,"userChannels"),{name:name, bio:bio, photo:photo, ownerId:currentUser.uid, ownerName:currentUser.displayName||currentUser.email, ownerEmail:currentUser.email, subs:0, createdAt:serverTimestamp()});
+    $("createChanStatus").textContent="Channel ban gaya! Ab isme Post karo!";
+    $("newChanName").value=""; $("newChanBio").value=""; $("newChanPhoto").value="";
+    toast("Channel ban gaya: "+name); loadMyChannels();
+  }catch(e){ $("createChanStatus").textContent="Error: "+e.message; }
+});
+onTap("myChanPostBtn", async()=>{
+  if(!currentUser){ $("myChanPostStatus").textContent="Pehle Login karo!"; return; }
+  const chanId=$("myChanSelect").value; const text=($("myChanPostText").value||"").trim(); const file=$("myChanPostFile").files[0];
+  if(!chanId){ $("myChanPostStatus").textContent="Pehle Channel Select karo!"; return; }
+  if(!text && !file){ $("myChanPostStatus").textContent="Text likho ya Photo/Video lagao!"; return; }
+  try{
+    $("myChanPostStatus").textContent="Post ho raha hai...";
+    let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); }
+    const reacts=makeRandomReactions(Date.now().toString()+chanId);
+    await addDoc(collection(db,"userPosts"),{channelId:chanId, caption:text, mediaUrl:mediaUrl, mediaType:mediaType, pinned:false, views:1000, reactions:reacts, createdAt:serverTimestamp(), authorUid:currentUser.uid, authorName:currentUser.displayName||currentUser.email});
+    $("myChanPostText").value=""; $("myChanPostFile").value="";
+    $("myChanPostStatus").textContent="Post ho gaya! Log Search karke dekh sakenge!";
+    toast("Tumhare Channel me Post ho gaya!");
+  }catch(e){ $("myChanPostStatus").textContent="Error: "+e.message; }
+});
+onTap("helpOpen", ()=>{ $("helpPanel").classList.remove("hidden"); loadMyHelp(); });
+onTap("helpClose", ()=>$("helpPanel").classList.add("hidden"));
+onTap("helpSendBtn", async()=>{
+  if(!currentUser){ $("helpStatus").textContent="Pehle Google se Sign-Up karo!"; return; }
+  const uid=($("helpUid").value||"").trim(); const msg=($("helpMsg").value||"").trim();
+  if(!/^\d{9}$/.test(uid)){ $("helpStatus").textContent="9 Digit ka UID likho! Example: 123456789"; return; }
+  if(!msg){ $("helpStatus").textContent="Message likho!"; return; }
+  try{
+    await addDoc(collection(db,"helpline"),{uid:uid, message:msg, email:currentUser.email, name:currentUser.displayName||currentUser.email, userId:currentUser.uid, status:"pending", adminReply:"", vipLink:"", createdAt:serverTimestamp()});
+    $("helpStatus").textContent="Bhej diya! Admin LIVE dekh lega, check karke reply karega.";
+    $("helpUid").value=""; $("helpMsg").value=""; toast("Game ID bheja! Admin ko LIVE pata chal gaya!"); loadMyHelp();
+  }catch(e){ $("helpStatus").textContent="Bhejne me error: "+e.message; }
+});
+async function loadMyHelp(){
+  if(!currentUser){ $("myHelpList").innerHTML="Pehle Google se Login karo"; return; }
+  onSnapshot(query(collection(db,"helpline"), orderBy("createdAt","desc")), snap=>{
+    const mine=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.userId===currentUser.uid);
+    if(!mine.length){ $("myHelpList").innerHTML="Abhi koi message nahi hai."; return; }
+    $("myHelpList").innerHTML=mine.map(m=>`<div class="helpMsg"><b>🎮 Game ID: ${safeText(m.uid)}</b> - <span style="color:#ffcf71">${safeText((m.status||"pending").toUpperCase())}</span><br><small>📅 ${formatDateTime(m.createdAt)}</small><br>${safeText(m.message)}<br>${m.adminReply?`<b style="color:#f5c45b">Admin Reply: ${safeText(m.adminReply)}</b><br>`:""}${m.vipLink?`<a href="${safeText(m.vipLink)}" target="_blank" style="color:#7cc7ff;font-weight:800">👉 VIP Channel Link - Click Karo</a>`:""}</div>`).join("");
+  });
 }
-function updateCounts(){
- document.getElementById("publicCount").innerText=publicMembers;
- document.getElementById("vipCount").innerText=vipMembers;
- document.getElementById("adminPublicCount").innerText=publicMembers;
- document.getElementById("adminVipCount").innerText=vipMembers;
-}
-</script>
-</body>
-</html>
-
-
-
+async function updateSubscription(){ if(!currentUser)return; const r=doc(db,"subscriptions",currentUser.uid),s=await getDoc(r); const joined=s.exists()&&s.data().active===true; $("subscribeBtn").textContent=joined?"✓ Subscribed":"＋ Subscribe"; $("subscribeStatus").textContent=joined?"You are subscribed to JETHOLIC":"Join the official channel for updates"; }
+onTap("subscribeBtn", async()=>{ if(!currentUser){ toast("Pehle Google se Sign-Up karo, fir Subscribe hoga"); return; } try{ const uid=currentUser.uid; const r=doc(db,"subscriptions",uid),s=await getDoc(r); if(s.exists()&&s.data().active){await deleteDoc(r);toast("Unsubscribed")} else{await setDoc(r,{uid:uid,email:currentUser.email,active:true,createdAt:serverTimestamp()});toast("Subscribed successfully")} updateSubscription(); }catch(e){toast("Subscription failed: "+e.message)} });
+onAuthStateChanged(auth,async user=>{ currentUser=user; if(user){ guestMode=false; $("auth").classList.add("hidden"); startChannelSettings(); startPosts(); updateSubscription(); loadMyChannels(); } else{ if(!guestMode){ $("auth").classList.remove("hidden"); } } });
+onTap("logoutBtn", async()=>{ guestMode=false; if(confirm("Log out from this device?"))await signOut(auth); });
+onTap("refreshBtn", ()=>{startPosts();toast("Refreshing channel")});
+onTap("adminClose", ()=>$("adminPanel").classList.add("hidden"));
+async function verifyAdmin(user){ if((user.email||"").toLowerCase()===ADMIN_EMAIL) return true; try{ const s=await getDoc(doc(db,"admins",user.uid)); return s.exists()&&s.data().active===true&&s.data().role==="admin"; }catch(e){ return false; } }
+onTap("adminLoginBtn", async()=>{ $("adminError").textContent=""; const id=($("adminId").value||"").trim().toUpperCase(),pw=$("adminPassword").value; if(id!==ADMIN_ID){$("adminError").textContent="Invalid admin ID.";return} try{ const cred=await signInWithEmailAndPassword(auth,ADMIN_EMAIL,pw); if(!await verifyAdmin(cred.user)){await signOut(auth);throw Error("This account is not authorized as an admin.");} isAdmin=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");toast("Admin Login success");loadAdminPosts();loadAdminHelp(); }catch(e){$("adminError").textContent=e.message} });
+onTap("adminLogout", async()=>{ isAdmin=false; $("adminTools").classList.add("hidden"); $("adminLogin").classList.remove("hidden"); toast("Admin logged out"); });
+function updateAnalytics(){ $("totalViews").textContent=formatK(postCache.reduce((n,p)=>n+Number(p.views||0),0)); $("totalPosts").textContent=postCache.length; $("pinnedCount").textContent=postCache.filter(p=>p.pinned).length; getDocs(collection(db,"subscriptions")).then(s=>{ const real=s.docs.filter(d=>d.data().active===true && d.data().uid && !String(d.data().uid).startsWith("guest_")).length; $("totalSubs").textContent=formatK(channelSettings.customMembers?Number(channelSettings.customMembers):real); }).catch(()=>{}); }
+function loadAdminPosts(){ $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${safeText((p.caption||p.mediaType||"Post").slice(0,100))} - Views: ${formatK(p.views||0)}</div><div class="toolbar"><button type="button" data-edit="${safeText(p.id)}">Edit text</button><button type="button" data-pin="${safeText(p.id)}">${p.pinned?"Unpin":"Pin"}</button><button type="button" data-delete="${safeText(p.id)}">Delete</button><button type="button" data-boost="${safeText(p.id)}">🚀 View Badhao</button></div></div>`).join("")||"No posts yet."; $("adminPostList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete)); $("adminPostList").querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>togglePin(b.dataset.pin)); $("adminPostList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit)); $("adminPostList").querySelectorAll("[data-boost]").forEach(b=>b.onclick=()=>{ $("boostPostId").value=b.dataset.boost; toast("Post select ho gaya, upar View likho!"); }); updateAnalytics(); }
+async function togglePin(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; try{await setDoc(doc(db,"posts",id),{pinned:!p.pinned},{merge:true});toast(p.pinned?"Post unpinned":"Post pinned");loadAdminPosts()}catch(e){toast("Pin update failed: "+e.message)} }
+async function editPost(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; const value=prompt("Edit post text:",p.caption||"");if(value===null)return; try{await setDoc(doc(db,"posts",id),{caption:value,editedAt:serverTimestamp()},{merge:true});toast("Post updated");loadAdminPosts()}catch(e){toast("Edit failed: "+e.message)} }
+async function deletePost(id){ if(!isAdmin)return; if(!confirm("Delete this post?"))return; try{ await deleteDoc(doc(db,"posts",id)); toast("Post deleted"); loadAdminPosts(); }catch(e){ toast("Delete failed: "+e.message); } }
+document.querySelectorAll("[data-format]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"JETHOLIC"; let wrapped=sel; if(btn.dataset.format==="bold") wrapped=`**${sel}**`; if(btn.dataset.format==="italic") wrapped=`*${sel}*`; if(btn.dataset.format==="underline") wrapped=`__${sel}__`; if(btn.dataset.format==="upper") wrapped=sel.toUpperCase(); t.value=t.value.substring(0,s)+wrapped+t.value.substring(e); t.focus(); }; });
+document.querySelectorAll("[data-deco]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"Signal = Aviator"; const tag=btn.dataset.deco; t.value=t.value.substring(0,s)+`[${tag}]${sel}[/${tag}]`+t.value.substring(e); t.focus(); }; });
+$("stickerUpload").onchange=async(e)=>{ const file=e.target.files[0]; if(!file) return; if(!isAdmin){ toast("Admin login karo!"); return; } try{ toast("Sticker upload ho raha hai..."); const url=await uploadToCloudinary(file); await addDoc(collection(db,"stickers"),{url:url, createdAt:serverTimestamp()}); toast("Sticker ban gaya! Ab use karo!"); saveRecent(url); }catch(err){ toast("Sticker upload fail: "+err.message); } e.target.value=""; };
+onTap("publishBtn", async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const customV=Number($("customViewCount").value||0); const finalViews=customV>0?Math.round(customV/1000)*1000:selectedBoostView; const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,reactions:makeRandomReactions(Date.now().toString()),createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("customViewCount").value=""; $("publishStatus").textContent=`Post published! ${selectedBoostTime} Min me ${formatK(finalViews)} Views aa jayenge!`; toast("Post published"); loadAdminPosts(); autoBoostCustom(newRef.id, finalViews, selectedBoostTime); }catch(e){ $("publishStatus").textContent="P
 
 
