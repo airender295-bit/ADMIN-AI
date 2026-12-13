@@ -286,4 +286,61 @@ function updateAnalytics(){
  getDocs(collection(db,"subscriptions")).then(s=>$("totalSubs").textContent=s.docs.filter(d=>d.data().active===true).length).catch(()=>{});
 }
 function loadAdminPosts(){
- $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${sa
+ $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${safeText((p.caption||p.mediaType||"Post").slice(0,100))}</div><div class="toolbar"><button data-edit="${safeText(p.id)}">Edit text</button><button data-pin="${safeText(p.id)}">${p.pinned?"Unpin":"Pin"}</button><button data-delete="${safeText(p.id)}">Delete</button></div></div>`).join("")||"No posts yet.";
+ $("adminPostList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
+ $("adminPostList").querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>togglePin(b.dataset.pin));
+ $("adminPostList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit));
+ updateAnalytics();
+}
+async function togglePin(id){
+ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return;
+ try{await setDoc(doc(db,"posts",id),{pinned:!p.pinned},{merge:true});toast(p.pinned?"Post unpinned":"Post pinned");loadAdminPosts()}catch(e){toast("Pin update failed: "+e.message)}
+}
+async function editPost(id){
+ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return;
+ const value=prompt("Edit post text:",p.caption||"");if(value===null)return;
+ try{await setDoc(doc(db,"posts",id),{caption:value,editedAt:serverTimestamp()},{merge:true});toast("Post updated");loadAdminPosts()}catch(e){toast("Edit failed: "+e.message)}
+}
+async function deletePost(id){
+ if(!isAdmin)return; if(!confirm("Delete this post?"))return;
+ try{ await deleteDoc(doc(db,"posts",id)); toast("Post deleted"); loadAdminPosts(); }catch(e){ toast("Delete failed: "+e.message); }
+}
+document.querySelectorAll("[data-format]").forEach(btn=>{
+ btn.onclick=()=>{
+  const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"JETHOLIC";
+  let wrapped=sel;
+  if(btn.dataset.format==="bold") wrapped=`**${sel}**`;
+  if(btn.dataset.format==="italic") wrapped=`*${sel}*`;
+  if(btn.dataset.format==="underline") wrapped=`__${sel}__`;
+  if(btn.dataset.format==="upper") wrapped=sel.toUpperCase();
+  t.value=t.value.substring(0,s)+wrapped+t.value.substring(e); t.focus();
+ };
+});
+$("publishBtn").onclick=async()=>{
+ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; }
+ const caption=$("postCaption").value.trim(); const file=$("postFile").files[0];
+ if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; }
+ try{
+  $("publishStatus").textContent="Uploading to Cloudinary...";
+  let mediaUrl="", mediaType="";
+  if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); }
+  await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"});
+  $("postCaption").value=""; $("postFile").value=""; $("publishStatus").textContent="Post published!";
+  toast("Post published"); loadAdminPosts();
+ }catch(e){ $("publishStatus").textContent="Publish failed: "+e.message; }
+};
+$("saveChannel").onclick=async()=>{
+ if(!isAdmin){ $("customStatus").textContent="Admin login required."; return; }
+ try{
+  $("customStatus").textContent="Saving...";
+  let avatarUrl=channelSettings.avatarUrl||"";
+  const f=$("customAvatar").files[0];
+  if(f){ avatarUrl=await uploadToCloudinary(f); }
+  const data={name:$("customName").value.trim()||"JETHOLIC",bio:$("customBio").value.trim()||"Official Public Channel",avatarUrl,updatedAt:serverTimestamp()};
+  await setDoc(doc(db,"channel","settings"),data,{merge:true});
+  $("customStatus").textContent="Channel updated!"; toast("Channel updated");
+ }catch(e){ $("customStatus").textContent="Save failed: "+e.message; }
+};
+</script>
+</body>
+</html>
