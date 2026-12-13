@@ -50,6 +50,8 @@ textarea.field{min-height:95px;resize:vertical}
 #toast{position:fixed;z-index:30;left:50%;bottom:90px;transform:translateX(-50%);background:#29202d;border:1px solid #ffffff2a;border-radius:12px;padding:11px 16px;max-width:90%;font-size:13px;display:none}
 .membersBar{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;background:#1b111b;border-bottom:1px solid #ffffff12;text-align:center}
 .membersBar b{color:var(--gold);font-size:14px}
+.helpBox{background:#1d1420;border:1px solid #ffffff22;border-radius:14px;padding:14px;margin:10px 0}
+.helpMsg{background:#241a27;border:1px solid #ffffff18;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;line-height:1.5}
 @media(min-width:650px){#app{border-left:1px solid #ffffff15;border-right:1px solid #ffffff15}.post{max-width:100%}}
 </style>
 </head>
@@ -58,6 +60,7 @@ textarea.field{min-height:95px;resize:vertical}
  <header class="top">
   <div class="logo" id="channelAvatar">J</div>
   <div class="brand"><b id="channelName">JETHOLIC</b><small id="memberLine">Official Public Channel</small></div>
+  <button id="helpOpen" title="Help">?</button>
   <button id="adminOpen" title="Admin">⚙</button>
   <button id="logoutBtn" title="Logout">⋮</button>
  </header>
@@ -81,6 +84,19 @@ textarea.field{min-height:95px;resize:vertical}
   <p id="authError" style="color:#ff9b9b"></p>
   <p style="color:#b9aab9;font-size:12px;text-align:center">Koi Registration nahi! Bas Google dabao, Channel khul jayega.</p>
  </div>
+</section>
+<section id="helpPanel" class="hidden" style="position:fixed;inset:0;z-index:9;background:#100a12;display:flex;flex-direction:column;overflow:auto;padding:18px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--gold);font-size:20px">HELPLINE - JETHOLIC</b><button class="ghost" id="helpClose">✕ Close</button></div>
+ <p style="color:#b9aab9;font-size:13px">VIP Channel ke liye apna 9 Digit UID bhejo. Admin check karke approve karega.</p>
+ <div class="helpBox">
+  <label class="file-label">9 Digit ka UID likho (Example: 123456789)</label>
+  <input class="field" id="helpUid" maxlength="9" placeholder="9 Digit UID likho">
+  <label class="file-label">Message likho</label>
+  <textarea class="field" id="helpMsg" placeholder="Mujhe VIP Channel chahiye..."></textarea>
+  <button class="primary" id="helpSendBtn" style="width:100%">OK - Admin ko bhejo</button>
+  <p id="helpStatus" style="color:#c5b5c5;font-size:13px"></p>
+ </div>
+ <div class="helpBox"><h3 style="color:var(--gold);margin:0 0 10px">Mere Messages</h3><div id="myHelpList">Pehle Google se Login karo</div></div>
 </section>
 <section id="adminPanel" class="hidden">
  <div class="admin-head"><div><b style="color:var(--gold);font-size:20px">JETHOLIC ADMIN</b><div style="color:#aa9aaa;font-size:12px">Manage channel posts</div></div><button class="ghost" id="adminClose">✕ Close</button></div>
@@ -106,12 +122,17 @@ textarea.field{min-height:95px;resize:vertical}
    <h3>Channel customization</h3>
    <label class="file-label">Channel name</label><input class="field" id="customName" maxlength="50" placeholder="JETHOLIC">
    <label class="file-label">Channel description / bio</label><textarea class="field" id="customBio" maxlength="300" placeholder="Write your channel description…"></textarea>
+   <label class="file-label">Total Members dikhana hai (Admin badha-ghata sakta hai) - Khali chhodo to Real Count dikhega</label><input class="field" id="customMembers" type="number" placeholder="Example: 5000">
    <label class="file-label">Channel profile photo / logo</label><input class="field" id="customAvatar" type="file" accept="image/*">
    <button class="primary" id="saveChannel" style="width:100%">Save channel customization</button>
    <p id="customStatus" style="color:#c5b5c5;font-size:13px"></p>
   </div>
   <div class="admin-card">
-   <h3>Channel analytics</h3><div class="admin-grid"><div class="stat"><b id="totalViews">0</b><small>Total post views</small></div><div class="stat"><b id="totalSubs">0</b><small>Subscribers</small></div><div class="stat"><b id="totalPosts">0</b><small>Published posts</small></div><div class="stat"><b id="pinnedCount">0</b><small>Pinned posts</small></div></div>
+   <h3>Channel analytics (Sirf Admin dekhega)</h3><div class="admin-grid"><div class="stat"><b id="totalViews">0</b><small>Total post views</small></div><div class="stat"><b id="totalSubs">0</b><small>Subscribers</small></div><div class="stat"><b id="totalPosts">0</b><small>Published posts</small></div><div class="stat"><b id="pinnedCount">0</b><small>Pinned posts</small></div></div>
+  </div>
+  <div class="admin-card">
+   <h3>Helpline Messages - UID Check + VIP Approve</h3>
+   <div id="adminHelpList">Loading...</div>
   </div>
   <div class="admin-card">
    <h3>Channel controls</h3>
@@ -137,9 +158,9 @@ const firebaseConfig = {
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 const $=id=>document.getElementById(id);
-let currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[], guestMode=false;
+let currentUser=null, isAdmin=false, unsubscribePosts=null, postCache=[], guestMode=false, realSubs=0;
 const ADMIN_ID="JETHOLIC", ADMIN_EMAIL="jetholic@jetholic.app";
-let unsubscribeSettings=null, channelSettings={name:"JETHOLIC",bio:"Official Public Channel",avatarUrl:""};
+let unsubscribeSettings=null, channelSettings={name:"JETHOLIC",bio:"Official Public Channel",avatarUrl:"", customMembers:""};
 const CLOUD_NAME="fffvn0lq";
 const CLOUD_PRESET="jetholic";
 async function uploadToCloudinary(file){
@@ -162,41 +183,68 @@ function linkify(text){
 }
 function formatCaption(value=""){ let out=safeText(value); out=out.replace(/\*\*(.+?)\*\*/gs,"<strong>$1</strong>").replace(/\*(.+?)\*/gs,"<em>$1</em>").replace(/__(.+?)__/gs,"<u>$1</u>"); out=linkify(out); return out; }
 function mediaMarkup(p){ if(!p.mediaUrl)return ""; const u=safeText(p.mediaUrl); if(p.mediaType==="image")return `<img class="post-media" src="${u}" alt="Channel image" loading="lazy">`; if(p.mediaType==="video")return `<video class="post-media" src="${u}" controls playsinline preload="metadata"></video>`; if(p.mediaType==="audio")return `<audio src="${u}" controls preload="metadata"></audio>`; return ""; }
-// AUTO 600 VIEWS - POST KE 1-2 MIN ME APNE AAP
-async function autoBoost600(postId){
+// AUTO 5K - 10K VIEWS - POST KE 1-2 MIN ME APNE AAP
+async function autoBoost5k10k(postId){
   try{
     await runTransaction(db, async tx=>{
       const r=doc(db,"posts",postId); const s=await tx.get(r);
       if(!s.exists()) return;
-      const cur=Number(s.data().views||0);
-      if(cur < 600){ tx.update(r,{views:600, boosted:true}); }
+      if(s.data().boosted) return;
+      const randomViews = 5000 + Math.floor(Math.random()*5001);
+      tx.update(r,{views:randomViews, boosted:true});
     });
   }catch(e){ console.warn("Boost:",e.message); }
 }
-function renderPosts(docs){ postCache=docs; const feed=$("feed"); updateAnalytics(); if(!docs.length){feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div><div class="empty">Welcome to JETHOLIC.<br>New channel posts will appear here.</div>';return} feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div>'+docs.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(p=>`<article class="post" id="post-${safeText(p.id)}">${p.pinned?`<div class="pinned-tag">📌 PINNED MESSAGE</div>`:""}${mediaMarkup(p)}${p.caption?`<div class="caption">${formatCaption(p.caption)}</div>`:""}<div class="post-meta"><span>◉ ${Number(p.views||0).toLocaleString("en-IN")} views</span><span class="spacer"></span><span>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</span></div></article>`).join(""); feed.scrollTop=feed.scrollHeight; docs.forEach(p=>recordView(p.id)); }
-async function recordView(id){ const key=`jetholic_view_${id}`; if(sessionStorage.getItem(key))return; sessionStorage.setItem(key,"1"); try{await runTransaction(db,async tx=>{const r=doc(db,"posts",id),s=await tx.get(r);if(s.exists())tx.update(r,{views:increment(1)})})}catch(e){console.warn("View count update:",e.message)} }
-// MEMBERS DEKHTE RAHENGE TO VIEW BADHTA RAHEGA - HAR 45 SEC ME +1
-let watchTimer=null;
-function startWatchCount(){
-  if(watchTimer) return;
-  watchTimer=setInterval(async()=>{
-    if(document.hidden) return;
-    if(!currentUser && !guestMode) return;
-    for(const p of postCache){
-      try{ await updateDoc(doc(db,"posts",p.id),{views:increment(1)}); }catch(e){}
-    }
-  },45000);
+// MEMBERS KA VIEW COUNT NAHI HOGA - SIRF AUTO 5K-10K
+function renderPosts(docs){ postCache=docs; const feed=$("feed"); updateAnalytics(); if(!docs.length){feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div><div class="empty">Welcome to JETHOLIC.<br>New channel posts will appear here.</div>';return} feed.innerHTML='<div class="date">JETHOLIC CHANNEL</div>'+docs.slice().sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(p=>`<article class="post" id="post-${safeText(p.id)}">${p.pinned?`<div class="pinned-tag">📌 PINNED MESSAGE</div>`:""}${mediaMarkup(p)}${p.caption?`<div class="caption">${formatCaption(p.caption)}</div>`:""}<div class="post-meta"><span>${isAdmin?`◉ ${Number(p.views||0).toLocaleString("en-IN")} views (Admin Only)`:""}</span><span class="spacer"></span><span>${p.createdAt?.toDate?p.createdAt.toDate().toLocaleString():"Just now"}</span></div></article>`).join(""); feed.scrollTop=feed.scrollHeight; }
+function updateMembersDisplay(){
+  const show = channelSettings.customMembers ? Number(channelSettings.customMembers) : realSubs;
+  $("membersCount").textContent=`👥 ${show.toLocaleString("en-IN")} subscribers`;
 }
-startWatchCount();
-function startChannelSettings(){ if(unsubscribeSettings)unsubscribeSettings(); unsubscribeSettings=onSnapshot(doc(db,"channel","settings"),snap=>{ if(snap.exists())channelSettings={...channelSettings,...snap.data()}; $("channelName").textContent=channelSettings.name||"JETHOLIC"; document.title=(channelSettings.name||"JETHOLIC")+" | Official Channel"; $("memberLine").textContent=channelSettings.bio||"Official Public Channel"; $("channelAvatar").innerHTML=channelSettings.avatarUrl?`<img src="${safeText(channelSettings.avatarUrl)}" alt="Channel logo">`:"J"; $("customName").value=channelSettings.name||"JETHOLIC"; $("customBio").value=channelSettings.bio||""; },e=>console.warn("Channel settings:",e.message)); }
+function startChannelSettings(){ if(unsubscribeSettings)unsubscribeSettings(); unsubscribeSettings=onSnapshot(doc(db,"channel","settings"),snap=>{ if(snap.exists())channelSettings={...channelSettings,...snap.data()}; $("channelName").textContent=channelSettings.name||"JETHOLIC"; document.title=(channelSettings.name||"JETHOLIC")+" | Official Channel"; $("memberLine").textContent=channelSettings.bio||"Official Public Channel"; $("channelAvatar").innerHTML=channelSettings.avatarUrl?`<img src="${safeText(channelSettings.avatarUrl)}" alt="Channel logo">`:"J"; $("customName").value=channelSettings.name||"JETHOLIC"; $("customBio").value=channelSettings.bio||""; $("customMembers").value=channelSettings.customMembers||""; updateMembersDisplay(); },e=>console.warn("Channel settings:",e.message)); }
 function startPosts(){ if(unsubscribePosts)unsubscribePosts(); const q=query(collection(db,"posts"),orderBy("createdAt","asc")); unsubscribePosts=onSnapshot(q,s=>renderPosts(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.error(e);$("feed").innerHTML='<div class="empty">Could not load posts. Check Firestore Rules and database setup.</div>'}); }
 function startMembers(){
   onSnapshot(collection(db,"subscriptions"),snap=>{
     const list=snap.docs.filter(d=>d.data().active===true && d.data().uid && !String(d.data().uid).startsWith("guest_"));
-    $("membersCount").textContent=`👥 ${list.length} subscribers`;
+    realSubs=list.length; updateMembersDisplay();
   },e=>console.warn("Members:",e.message));
 }
 startMembers();
+$("helpOpen").onclick=()=>{ $("helpPanel").classList.remove("hidden"); loadMyHelp(); };
+$("helpClose").onclick=()=>$("helpPanel").classList.add("hidden");
+$("helpSendBtn").onclick=async()=>{
+  if(!currentUser){ $("helpStatus").textContent="Pehle Google se Sign-Up karo!"; return; }
+  const uid=($("helpUid").value||"").trim();
+  const msg=($("helpMsg").value||"").trim();
+  if(!/^\d{9}$/.test(uid)){ $("helpStatus").textContent="9 Digit ka UID likho! Example: 123456789"; return; }
+  if(!msg){ $("helpStatus").textContent="Message likho!"; return; }
+  try{
+    await addDoc(collection(db,"helpline"),{uid:uid, message:msg, email:currentUser.email, name:currentUser.displayName||currentUser.email, userId:currentUser.uid, status:"pending", adminReply:"", vipLink:"", createdAt:serverTimestamp()});
+    $("helpStatus").textContent="Bhej diya! Admin check karke reply karega.";
+    $("helpUid").value=""; $("helpMsg").value=""; toast("Helpline message bheja!"); loadMyHelp();
+  }catch(e){ $("helpStatus").textContent="Bhejne me error: "+e.message; }
+};
+async function loadMyHelp(){
+  if(!currentUser){ $("myHelpList").innerHTML="Pehle Google se Login karo"; return; }
+  try{
+    const snap=await getDocs(query(collection(db,"helpline"), orderBy("createdAt","desc")));
+    const mine=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.userId===currentUser.uid);
+    if(!mine.length){ $("myHelpList").innerHTML="Abhi koi message nahi hai."; return; }
+    $("myHelpList").innerHTML=mine.map(m=>`<div class="helpMsg"><b>UID: ${safeText(m.uid)}</b> - ${safeText(m.status)}<br>${safeText(m.message)}<br>${m.adminReply?`<b style="color:#f5c45b">Admin Reply: ${safeText(m.adminReply)}</b><br>`:""}${m.vipLink?`<a href="${safeText(m.vipLink)}" target="_blank" style="color:#7cc7ff">👉 VIP Channel Link - Click Karo</a>`:""}</div>`).join("");
+  }catch(e){ $("myHelpList").innerHTML="Load nahi hua: "+e.message; }
+}
+async function loadAdminHelp(){
+  if(!isAdmin) return;
+  try{
+    const snap=await getDocs(query(collection(db,"helpline"), orderBy("createdAt","desc")));
+    const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!list.length){ $("adminHelpList").innerHTML="Koi Helpline message nahi hai."; return; }
+    $("adminHelpList").innerHTML=list.map(m=>`<div style="border-top:1px solid #49384b;padding:10px 0"><b>${safeText(m.name||"Member")}</b> - ${safeText(m.email||"")}<br><b>UID: ${safeText(m.uid)}</b> - Status: ${safeText(m.status)}<br>${safeText(m.message)}<br>${m.adminReply?`Reply: ${safeText(m.adminReply)}<br>`:""}<input class="field" id="reply-${m.id}" placeholder="Reply likho..."><input class="field" id="vip-${m.id}" placeholder="VIP Channel Link - https://..."><div class="toolbar"><button data-approve="${m.id}">✅ Approve + VIP Link bhejo</button><button data-reply="${m.id}">Reply bhejo</button><button data-reject="${m.id}">Reject</button></div></div>`).join("");
+    $("adminHelpList").querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.approve; const reply=document.getElementById("reply-"+id).value||"Approved! VIP Channel join karo."; const vip=document.getElementById("vip-"+id).value||""; if(!vip){ alert("Pehle VIP Link dalo!"); return; } await updateDoc(doc(db,"helpline",id),{status:"approved", adminReply:reply, vipLink:vip}); toast("Approved + VIP Link bheja!"); loadAdminHelp(); });
+    $("adminHelpList").querySelectorAll("[data-reply]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.reply; const reply=document.getElementById("reply-"+id).value||""; if(!reply){ alert("Reply likho!"); return; } await updateDoc(doc(db,"helpline",id),{adminReply:reply, status:"replied"}); toast("Reply bheja!"); loadAdminHelp(); });
+    $("adminHelpList").querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.reject; await updateDoc(doc(db,"helpline",id),{status:"rejected"}); toast("Rejected!"); loadAdminHelp(); });
+  }catch(e){ $("adminHelpList").innerHTML="Load error: "+e.message; }
+}
 async function updateSubscription(){ if(!currentUser)return; const r=doc(db,"subscriptions",currentUser.uid),s=await getDoc(r); const joined=s.exists()&&s.data().active===true; $("subscribeBtn").textContent=joined?"✓ Subscribed":"＋ Subscribe"; $("subscribeStatus").textContent=joined?"You are subscribed to JETHOLIC":"Join the official channel for updates"; }
 $("subscribeBtn").onclick=async()=>{ if(!currentUser){ toast("Pehle Google se Sign-Up karo, fir Subscribe hoga"); return; } try{ const uid=currentUser.uid; const r=doc(db,"subscriptions",uid),s=await getDoc(r); if(s.exists()&&s.data().active){await deleteDoc(r);toast("Unsubscribed")} else{await setDoc(r,{uid:uid,email:currentUser.email,active:true,createdAt:serverTimestamp()});toast("Subscribed successfully")} updateSubscription(); }catch(e){toast("Subscription failed: "+e.message)} };
 $("googleLoginBtn").onclick=async()=>{ $("authError").textContent=""; try{ const provider=new GoogleAuthProvider(); const cred=await signInWithPopup(auth,provider); await setDoc(doc(db,"members",cred.user.uid),{memberId:(cred.user.displayName||cred.user.email.split("@")[0]),email:cred.user.email,photo:cred.user.photoURL||"",createdAt:serverTimestamp(),active:true},{merge:true}); toast("Google Sign-Up success!"); }catch(e){ $("authError").textContent=e.message; } };
@@ -204,19 +252,19 @@ $("guestBtn").onclick=()=>{ guestMode=true; $("auth").classList.add("hidden"); s
 onAuthStateChanged(auth,async user=>{ currentUser=user; if(user){ guestMode=false; $("auth").classList.add("hidden"); startChannelSettings(); startPosts(); updateSubscription(); } else{ if(!guestMode){ $("auth").classList.remove("hidden"); if(unsubscribePosts)unsubscribePosts(); } } });
 $("logoutBtn").onclick=async()=>{ guestMode=false; if(confirm("Log out from this device?"))await signOut(auth); };
 $("refreshBtn").onclick=()=>{startPosts();toast("Refreshing channel")};
-$("adminOpen").onclick=()=>{$("adminPanel").classList.remove("hidden");if(isAdmin){$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");loadAdminPosts();}else{$("adminLogin").classList.remove("hidden");$("adminTools").classList.add("hidden");}};
+$("adminOpen").onclick=()=>{$("adminPanel").classList.remove("hidden");if(isAdmin){$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");loadAdminPosts();loadAdminHelp();}else{$("adminLogin").classList.remove("hidden");$("adminTools").classList.add("hidden");}};
 $("adminClose").onclick=()=>$("adminPanel").classList.add("hidden");
 async function verifyAdmin(user){ if((user.email||"").toLowerCase()===ADMIN_EMAIL) return true; try{ const s=await getDoc(doc(db,"admins",user.uid)); return s.exists()&&s.data().active===true&&s.data().role==="admin"; }catch(e){ return false; } }
-$("adminLoginBtn").onclick=async()=>{ $("adminError").textContent=""; const id=($("adminId").value||"").trim().toUpperCase(),pw=$("adminPassword").value; if(id!==ADMIN_ID){$("adminError").textContent="Invalid admin ID.";return} try{ const cred=await signInWithEmailAndPassword(auth,ADMIN_EMAIL,pw); if(!await verifyAdmin(cred.user)){await signOut(auth);throw Error("This account is not authorized as an admin.");} isAdmin=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");toast("Admin Login success");loadAdminPosts(); }catch(e){$("adminError").textContent=e.message} };
+$("adminLoginBtn").onclick=async()=>{ $("adminError").textContent=""; const id=($("adminId").value||"").trim().toUpperCase(),pw=$("adminPassword").value; if(id!==ADMIN_ID){$("adminError").textContent="Invalid admin ID.";return} try{ const cred=await signInWithEmailAndPassword(auth,ADMIN_EMAIL,pw); if(!await verifyAdmin(cred.user)){await signOut(auth);throw Error("This account is not authorized as an admin.");} isAdmin=true;$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");toast("Admin Login success");loadAdminPosts();loadAdminHelp(); }catch(e){$("adminError").textContent=e.message} };
 $("adminLogout").onclick=async()=>{ isAdmin=false; $("adminTools").classList.add("hidden"); $("adminLogin").classList.remove("hidden"); toast("Admin logged out"); };
 function updateAnalytics(){ $("totalViews").textContent=postCache.reduce((n,p)=>n+Number(p.views||0),0).toLocaleString("en-IN"); $("totalPosts").textContent=postCache.length; $("pinnedCount").textContent=postCache.filter(p=>p.pinned).length; getDocs(collection(db,"subscriptions")).then(s=>$("totalSubs").textContent=s.docs.filter(d=>d.data().active===true && d.data().uid && !String(d.data().uid).startsWith("guest_")).length).catch(()=>{}); }
-function loadAdminPosts(){ $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${safeText((p.caption||p.mediaType||"Post").slice(0,100))}</div><div class="toolbar"><button data-edit="${safeText(p.id)}">Edit text</button><button data-pin="${safeText(p.id)}">${p.pinned?"Unpin":"Pin"}</button><button data-delete="${safeText(p.id)}">Delete</button></div></div>`).join("")||"No posts yet."; $("adminPostList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete)); $("adminPostList").querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>togglePin(b.dataset.pin)); $("adminPostList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit)); updateAnalytics(); }
+function loadAdminPosts(){ $("adminPostList").innerHTML=postCache.slice().reverse().map(p=>`<div style="border-top:1px solid #49384b;padding:10px 0"><div style="font-size:13px">${safeText((p.caption||p.mediaType||"Post").slice(0,100))} - Views: ${p.views||0} (Admin Only)</div><div class="toolbar"><button data-edit="${safeText(p.id)}">Edit text</button><button data-pin="${safeText(p.id)}">${p.pinned?"Unpin":"Pin"}</button><button data-delete="${safeText(p.id)}">Delete</button></div></div>`).join("")||"No posts yet."; $("adminPostList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete)); $("adminPostList").querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>togglePin(b.dataset.pin)); $("adminPostList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit)); updateAnalytics(); }
 async function togglePin(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; try{await setDoc(doc(db,"posts",id),{pinned:!p.pinned},{merge:true});toast(p.pinned?"Post unpinned":"Post pinned");loadAdminPosts()}catch(e){toast("Pin update failed: "+e.message)} }
 async function editPost(id){ if(!isAdmin)return;const p=postCache.find(x=>x.id===id);if(!p)return; const value=prompt("Edit post text:",p.caption||"");if(value===null)return; try{await setDoc(doc(db,"posts",id),{caption:value,editedAt:serverTimestamp()},{merge:true});toast("Post updated");loadAdminPosts()}catch(e){toast("Edit failed: "+e.message)} }
 async function deletePost(id){ if(!isAdmin)return; if(!confirm("Delete this post?"))return; try{ await deleteDoc(doc(db,"posts",id)); toast("Post deleted"); loadAdminPosts(); }catch(e){ toast("Delete failed: "+e.message); } }
 document.querySelectorAll("[data-format]").forEach(btn=>{ btn.onclick=()=>{ const t=$("postCaption"); const s=t.selectionStart, e=t.selectionEnd; const sel=t.value.substring(s,e)||"JETHOLIC"; let wrapped=sel; if(btn.dataset.format==="bold") wrapped=`**${sel}**`; if(btn.dataset.format==="italic") wrapped=`*${sel}*`; if(btn.dataset.format==="underline") wrapped=`__${sel}__`; if(btn.dataset.format==="upper") wrapped=sel.toUpperCase(); t.value=t.value.substring(0,s)+wrapped+t.value.substring(e); t.focus(); }; });
-$("publishBtn").onclick=async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("publishStatus").textContent="Post published! 1-2 min me 600 views aa jayenge!"; toast("Post published"); loadAdminPosts(); setTimeout(()=>autoBoost600(newRef.id), 90000); }catch(e){ $("publishStatus").textContent="Publish failed: "+e.message; } };
-$("saveChannel").onclick=async()=>{ if(!isAdmin){ $("customStatus").textContent="Admin login required."; return; } try{ $("customStatus").textContent="Saving..."; let avatarUrl=channelSettings.avatarUrl||""; const f=$("customAvatar").files[0]; if(f){ avatarUrl=await uploadToCloudinary(f); } const data={name:$("customName").value.trim()||"JETHOLIC",bio:$("customBio").value.trim()||"Official Public Channel",avatarUrl,updatedAt:serverTimestamp()}; await setDoc(doc(db,"channel","settings"),data,{merge:true}); $("customStatus").textContent="Channel updated!"; toast("Channel updated"); }catch(e){ $("customStatus").textContent="Save failed: "+e.message; } };
+$("publishBtn").onclick=async()=>{ if(!isAdmin){ $("publishStatus").textContent="Admin login required."; return; } const caption=$("postCaption").value.trim(); const file=$("postFile").files[0]; if(!caption && !file){ $("publishStatus").textContent="Write text or attach media."; return; } try{ $("publishStatus").textContent="Uploading to Cloudinary..."; let mediaUrl="", mediaType=""; if(file){ mediaType=mediaKind(file); mediaUrl=await uploadToCloudinary(file); } const newRef=await addDoc(collection(db,"posts"),{caption,mediaUrl,mediaType,pinned:false,views:0,boosted:false,createdAt:serverTimestamp(),authorUid:currentUser?currentUser.uid:"admin"}); $("postCaption").value=""; $("postFile").value=""; $("publishStatus").textContent="Post published! 1-2 min me 5K-10K views aa jayenge!"; toast("Post published"); loadAdminPosts(); setTimeout(()=>autoBoost5k10k(newRef.id), 90000); }catch(e){ $("publishStatus").textContent="Publish failed: "+e.message; } };
+$("saveChannel").onclick=async()=>{ if(!isAdmin){ $("customStatus").textContent="Admin login required."; return; } try{ $("customStatus").textContent="Saving..."; let avatarUrl=channelSettings.avatarUrl||""; const f=$("customAvatar").files[0]; if(f){ avatarUrl=await uploadToCloudinary(f); } const data={name:$("customName").value.trim()||"JETHOLIC",bio:$("customBio").value.trim()||"Official Public Channel",customMembers:$("customMembers").value.trim()||"",avatarUrl,updatedAt:serverTimestamp()}; await setDoc(doc(db,"channel","settings"),data,{merge:true}); $("customStatus").textContent="Channel updated!"; toast("Channel updated"); }catch(e){ $("customStatus").textContent="Save failed: "+e.message; } };
 </script>
 </body>
 </html>
