@@ -155,10 +155,11 @@ const db = firebase.firestore();
 const storage = firebase.storage();
 
 // ===================================
-// ADMIN SETTINGS - OLD ADMIN
+// ADMIN SETTINGS
 // ===================================
 const ADMIN_ID = "JETHOLIC";
-const ADMIN_EMAIL = "jetholic@jetholic.app";
+const ADMIN_PASSWORD = "bigboss##1";
+const ADMIN_EMAIL = "airender295@gmail.com";
 
 let currentUser = null;
 let isGuest = false;
@@ -320,6 +321,9 @@ async function adminLogin(){
 
  if(id!==ADMIN_ID){
   return message("adminMsg","Incorrect Admin ID.");
+ }
+ if(pass!==ADMIN_PASSWORD){
+  return message("adminMsg","Incorrect Admin Password.");
  }
  if(!ADMIN_EMAIL||ADMIN_EMAIL==="CHANGE_ADMIN_EMAIL"){
   return message("adminMsg","Set ADMIN_EMAIL in the code first.");
