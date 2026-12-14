@@ -1,290 +1,398 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JETHOLIC COMMUNITY</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#170508">
+<title>JETHOLIC COMUNITY</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{overflow-x:hidden;touch-action:pan-y}
-body{margin:0;background:radial-gradient(circle at top,#1a2a4a,#0a0f1e 60%,#000);color:white;font-family:Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:99;background:linear-gradient(180deg,#1e2f55,#101827);padding:14px;text-align:center;border-bottom:2px solid #00d4ff;box-shadow:0 0 30px #00d4ff66}
-.logo{font-size:28px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#00d4ff,#ff00e5,#ffe600);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 2s infinite alternate}
-@keyframes glow{from{filter:drop-shadow(0 0 5px #00d4ff)}to{filter:drop-shadow(0 0 15px #ff00e5)}}
-.dp{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#ff00e5);display:flex;align-items:center;justify-content:center;font-size:32px;margin:8px auto;cursor:pointer;border:3px solid white;box-shadow:0 0 25px #00d4ff,0 0 40px #ff00e5;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-nav{display:flex;gap:8px;padding:12px;background:#0f1626;flex-wrap:wrap;justify-content:center;position:sticky;top:118px;z-index:98}
-button{background:linear-gradient(135deg,#2865e9,#ff00e5);color:white;border:0;padding:12px 16px;border-radius:12px;cursor:pointer;font-weight:bold;box-shadow:0 4px 15px #00000088}
-button:active{transform:scale(0.95)}
-.container{padding:14px;max-width:800px;margin:auto}
-.card{background:linear-gradient(145deg,#1e2a44,#131a2c);padding:18px;border-radius:18px;margin:14px 0;border:1px solid #00d4ff44;box-shadow:0 10px 30px #00000088}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #3a4a6b;border-radius:10px;background:#0a1120;color:white}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09090f;color:white;font-family:Arial}
+body{background:radial-gradient(ellipse at 15% 15%,#5c080d,transparent 38%),radial-gradient(ellipse at 85% 75%,#31100a,transparent 35%),linear-gradient(145deg,#08080d,#1c0509)}
+button,input,textarea{font:inherit}
+#app{height:100dvh;max-width:850px;margin:auto;display:flex;flex-direction:column}
+.top{height:76px;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#10090de8;border-bottom:1px solid #ffffff18}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(145deg,#ff876a,#bb2525);border:2px solid #fff8;box-shadow:0 0 22px #ff453a55}
+.brand{flex:1;min-width:0}.brand b{display:block;font-size:17px}.brand small{color:#b7c9c0}
+.iconbtn{border:0;background:#ffffff12;color:white;border-radius:50%;width:42px;height:42px;font-size:20px}
+#feed{flex:1;overflow-y:auto;padding:14px 12px 18px;scroll-behavior:smooth}
+.date{text-align:center;margin:4px auto 15px;background:#0008;border-radius:20px;padding:6px 13px;width:max-content;font-size:12px}
+.post{max-width:88%;margin:0 0 18px auto;background:white;color:#171717;border-radius:17px 17px 5px 17px;padding:12px 13px;overflow-wrap:anywhere}
+.post.admin{margin-left:0;margin-right:auto;border-radius:17px 17px 17px 5px}
+.author{font-size:12px;color:#e34a42;font-weight:bold;margin-bottom:6px}
+.body{white-space:pre-wrap;line-height:1.42;font-size:15px}
+.post img,.post video{width:100%;max-height:380px;object-fit:contain;border-radius:9px;margin-top:8px;background:#111}
+.post audio{width:100%;margin-top:8px}
+.post a{color:#009b57;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:flex-end;gap:9px;color:#8c9d97;font-size:11px;margin-top:7px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.actions button{border:1px solid #ddd;background:white;border-radius:18px;padding:5px 10px;font-size:12px}
+.composer{padding:10px 12px;background:#10090df0;border-top:1px solid #ffffff20;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{resize:none;max-height:110px;min-height:42px;flex:1;border:0;border-radius:24px;background:white;color:#111;padding:12px 15px;outline:none}
+.round{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(145deg,#22e58a,#009d5a);font-size:19px}
+#gate{position:absolute;inset:0;z-index:5;background:linear-gradient(145deg,#10060b,#21070d);display:flex;align-items:center;justify-content:center;padding:22px}
+.gatebox,.modalbox{width:min(100%,440px);padding:24px;border-radius:25px;background:#17141def;border:1px solid #ffffff24;box-shadow:0 20px 80px #0009}
+.logo{font-size:28px;font-weight:900;text-align:center;background:linear-gradient(90deg,#fff,#ff675e,#20ed8a);background-clip:text;color:transparent}
+.sub{text-align:center;color:#b9b4c0;font-size:13px;margin-bottom:22px}
+.field{width:100%;padding:13px 14px;margin:7px 0;border-radius:12px;border:1px solid #ffffff24;background:#0d0c12;color:white;outline:none}
+.primary{width:100%;padding:13px;border:0;border-radius:13px;background:linear-gradient(100deg,#ff5147,#d52b55);color:white;font-weight:800;margin-top:10px}
+.secondary{background:#ffffff12;border:1px solid #ffffff25}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0c;color:white}
+.tabs .active{background:#ff453a}
+.muted{font-size:12px;color:#aaa;text-align:center;margin-top:13px}
+#modal{position:absolute;inset:0;z-index:8;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.show{display:flex}
+.modalbox{max-height:88dvh;overflow:auto}
+.adminsection{border-top:1px solid #ffffff20;margin-top:14px;padding-top:12px}
 .hidden{display:none!important}
-.post{background:#0f172a;padding:14px;border-radius:14px;margin:12px 0;border-left:4px solid #00d4ff}
-.post img,.post video{max-width:100%;border-radius:10px}
-.post audio{width:100%}
-.views{color:#00d4ff;font-size:13px}
-.date{color:#aaa;font-size:12px}
-.badge{background:#ff00e5;padding:3px 8px;border-radius:20px;font-size:11px}
+.notice{font-size:12px;color:#ffcf8d;line-height:1.5}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.smallbtn{padding:8px 10px;border:1px solid #ffffff24;background:#ffffff12;color:white;border-radius:10px}
+@media(min-width:700px){#feed{padding:18px 28px}.post{max-width:72%}}
 </style>
-<script>
-// OLD FIREBASE - SAME - CHANGE MAT KARNA - jetholic-f822e
-const firebaseConfig = {
-  apiKey: "PASTE_KARO_APNA_ApiKey_Yaha_Screenshot_Wala",
-  authDomain: "jetholic-f822e.firebaseapp.com",
-  projectId: "jetholic-f822e",
-  storageBucket: "jetholic-f822e.firebasestorage.app",
-  messagingSenderId: "295681781812",
-  appId: "1:295681781812:web:7e8c6014c0034109399a61",
-  measurementId: "G-CT57HM3CC3"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const ADMIN_ID = "JETHOLIC";
-const ADMIN_PASS = "80845449@@";
-</script>
 </head>
 <body>
-<header>
-<div class="dp" onclick="dpClick()">J</div>
-<div class="logo">JETHOLIC COMMUNITY</div>
-<div style="font-size:12px;color:#aaa">3D • LIVE • POWERFUL</div>
+<div id="app">
+<header class="top">
+<div class="avatar" id="avatar">J</div>
+<div class="brand"><b>JETHOLIC COMUNITY</b><small id="subcount">Members-only channel</small></div>
+<button class="iconbtn" id="bell">♧</button>
+<button class="iconbtn" id="menu">⋮</button>
 </header>
-<nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('public')">🌍 Public</button>
-<button onclick="show('vip')">⭐ VIP</button>
-<button onclick="show('signupPage')">📝 Signup</button>
-</nav>
-<div id="notif" class="hidden" style="position:fixed;top:10px;left:10px;right:10px;background:#00d4ff;color:#000;padding:12px;border-radius:12px;z-index:999;text-align:center;font-weight:bold">🔔 New Post Aaya!</div>
-<input type="hidden" id="authEmail" value="JETHOLIC">
-<!-- PART 2 : SIGNUP + HOME + CHANNELS -->
-<div class="container">
-
-<section id="home" class="card">
-<h2>Welcome to JETHOLIC COMMUNITY 🔥</h2>
-<p>Bina Signup ke Entry Nahi Milegi!</p>
-<p>👁️ Views: <span id="homeViews">0</span> | 👥 Members: <span id="homeMembers">0</span> | ❤️ Likes: <span id="homeLikes">0</span></p>
-<button onclick="show('signupPage')">📝 Signup Karo</button>
-<button onclick="show('public')">🌍 Public Dekho</button>
-<button onclick="show('vip')">⭐ VIP Dekho</button>
-</section>
-
-<section id="signupPage" class="card hidden">
-<h2>📝 MEMBERS SIGNUP ONLY</h2>
-<input id="suName" placeholder="Apna Naam">
-<input id="suGmail" placeholder="Gmail - example@gmail.com">
-<input id="suPass" type="password" placeholder="Password Banao">
-<input id="suUid" placeholder="9 Digit UID - jaise 123456789" maxlength="9">
-<button onclick="doSignup()">Signup Karo ✅</button>
-<p style="font-size:12px;color:#aaa">Signup ke baad tumhara 9 Digit UID Admin ko jayega, Admin Verify karke VIP Link bhejega!</p>
-<p>Pehele se Signup hai? <b onclick="show('loginPage')" style="color:#00d4ff;cursor:pointer">Login Karo</b></p>
-</section>
-
-<section id="loginPage" class="card hidden">
-<h2>🔐 Login</h2>
-<input id="liGmail" placeholder="Gmail">
-<input id="liPass" type="password" placeholder="Password">
-<button onclick="doLogin()">Login</button>
-</section>
-
-<section id="adminLoginBox" class="card hidden">
-<h2>👑 ADMIN LOGIN - HIDDEN</h2>
-<p>ID: JETHOLIC (Hidden)</p>
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Admin Login</button>
-</section>
-
-<section id="public" class="card hidden">
-<h2>🌍 PUBLIC CHANNEL</h2>
-<p>👁️ <span id="publicViews">0</span> Views | 👥 <span id="publicMembers">0</span> Members | ❤️ <span id="publicLikes">0</span> Likes</p>
-<div id="publicPosts"></div>
-</section>
-
-<section id="vip" class="card hidden">
-<h2>⭐ VIP CHANNEL <span class="badge">VERIFIED ONLY</span></h2>
-<p>👁️ <span id="vipViews">0</span> Views | 👥 <span id="vipMembers">0</span> Members</p>
-<p id="vipMsg" style="color:#ffe600">VIP ke liye Admin se Verify karwao + 9 Digit UID bhejo!</p>
-<input id="vipUid" placeholder="Apna 9 Digit UID dalo" maxlength="9">
-<button onclick="checkVip()">VIP Join Karo</button>
-<div id="vipPosts"></div>
-</section>
-
+<main id="feed"><div class="date">Welcome to JETHOLIC COMUNITY</div></main>
+<form class="composer" id="composer">
+<label class="iconbtn" style="display:grid;place-items:center" for="upload">＋</label>
+<input id="upload" type="file" accept="image/*,video/*,audio/*" hidden>
+<textarea id="message" placeholder="Broadcast" rows="1"></textarea>
+<button class="round" type="submit">➤</button>
+</form>
+<section id="gate">
+<div class="gatebox">
+<h1 class="logo">JETHOLIC COMUNITY</h1>
+<div class="sub">Private members channel · Sign up to continue</div>
+<div class="tabs">
+<button id="loginTab" class="active" type="button">LOGIN</button>
+<button id="signupTab" type="button">SIGN UP</button>
 </div>
-<!-- PART 3 : ADMIN PANEL + POST -->
-<div class="container">
+<input class="field" id="email" type="email" placeholder="Gmail address">
+<input class="field" id="password" type="password" placeholder="Password (6+ characters)">
+<input class="field hidden" id="displayName" placeholder="Your name">
+<button class="primary" id="authBtn" type="button">LOGIN</button>
+<button class="primary secondary" id="resetBtn" type="button">Forgot password?</button>
+<div class="muted" id="authStatus">Only registered members can enter.</div>
+</div>
+</section>
+<section id="modal"><div class="modalbox" id="modalContent"></div></section>
+</div>
 
-<section id="admin" class="card hidden">
-<h2>👑 ADMIN PANEL - JETHOLIC</h2>
-<p>👁️ Views: <span id="aViews">0</span> | ❤️ Likes: <span id="aLikes">0</span> | 👥 Members: <span id="aMembers">0</span></p>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,increment,getDoc,getDocs} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 
-<h3>⚙️ Views / Likes / Subs Customize</h3>
-<input id="setViews" type="number" placeholder="Views - jaise 500, 1000, 1500, 2000">
-<input id="setLikes" type="number" placeholder="Likes - jaise 500">
-<input id="setSubs" type="number" placeholder="Subs - jaise 1000">
-<button onclick="saveCounts()">Save Counts ✅</button>
+const firebaseConfig={
+apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
+authDomain:"jetholic-f822e.firebaseapp.com",
+projectId:"jetholic-f822e",
+storageBucket:"jetholic-f822e.firebasestorage.app",
+messagingSenderId:"295681781812",
+appId:"1:295681781812:web:7e8c6014c0034109399a61",
+measurementId:"G-CT57HM3CC3"
+};
 
-<h3>📝 New Post - Video / Audio / Photo / Text</h3>
-<select id="postChannel"><option value="public">🌍 Public</option><option value="vip">⭐ VIP</option></select>
-<select id="postType"><option value="text">📝 Text Post</option><option value="photo">🖼️ Photo Post</option><option value="video">🎥 Video Post</option><option value="audio">🎵 Audio Post</
-<!-- PART 4 : LIVE POSTS + AUTO 10K-20K -->
-<script>
-let lastPostCount = 0;
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);
+let user=null,isAdmin=false,mode="login",selectedFile=null,unsubPosts=null,postCache=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when=t=>t?.toDate?t.toDate().toLocaleString():new Date().toLocaleString();
 
-function formatTime(ts){
-  let diff = Date.now() - ts;
-  let m = Math.floor(diff/60000);
-  if(m<1) return "Abhi - Online 🟢";
-  if(m<60) return m+" min pehle - Offline 🔴";
-  let h=Math.floor(m/60);
-  if(h<24) return h+" ghante pehle";
-  return Math.floor(h/24)+" din pehle";
+function status(t){$("authStatus").textContent=t}
+function modal(html){$("modalContent").innerHTML=html;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+
+$("loginTab").onclick=()=>setMode("login");
+$("signupTab").onclick=()=>setMode("signup");
+
+function setMode(m){
+mode=m;
+$("loginTab").classList.toggle("active",m==="login");
+$("signupTab").classList.toggle("active",m==="signup");
+$("displayName").classList.toggle("hidden",m!=="signup");
+$("authBtn").textContent=m==="login"?"LOGIN":"CREATE ACCOUNT";
 }
 
-function loadPosts(){
-  db.ref("posts/public").on("value", snap=>{
-    let box=document.getElementById('publicPosts');
-    if(!box) return;
-    let data=snap.val()||{};
-    let keys=Object.keys(data).sort((a,b)=>a-b);
-    let html="";
-    keys.reverse().forEach(k=>{
-      let p=data[k];
-      let autoViews = p.autoViews || (10000 + Math.floor(Math.random()*10000));
-      let autoLikes = p.autoLikes || (10000 + Math.floor(Math.random()*10000));
-      html+=`<div class="post">
-      <b>JETHOLIC 👑</b> <span class="date">${p.date||""}</span>
-      <p style="font-size:18px;font-weight:bold">${p.text||""}</p>
-      ${p.type==="photo" && p.media ? `<img src="${p.media}">` : ""}
-      ${p.type==="video" && p.media ? `<video src="${p.media}" controls></video>` : ""}
-      ${p.type==="audio" && p.media ? `<audio src="${p.media}" controls></audio>` : ""}
-      ${p.link ? `<br><a href="${p.link}" target="_blank" style="color:#00d4ff">🔗 ${p.link}</a>` : ""}
-      <p class="views">👁️ ${autoViews.toLocaleString('en-IN')} Views | ❤️ ${autoLikes.toLocaleString('en-IN')} Likes | 😍 ${Math.floor(autoLikes/3)} Reactions</p>
-      <button onclick="likePost('public','${k}')">❤️ Like</button>
-      <button onclick="delPost('public','${k}')" style="background:#ff3333">🗑️ Delete</button>
-      <button onclick="editPost('public','${k}')">✏️ Edit</button>
-      </div>`;
-    });
-    box.innerHTML=html||"<p>Abhi koi Post nahi!</p>";
-    if(keys.length>lastPostCount && lastPostCount!==0){
-      let n=document.getElementById('notif');
-      n.classList.remove('hidden');
-      setTimeout(()=>n.classList.add('hidden'),4000);
-    }
-    lastPostCount=keys.length;
-  });
+$("authBtn").onclick=async()=>{
+const email=$("email").value.trim(),password=$("password").value,name=$("displayName").value.trim();
+try{
+if(mode==="signup"){
+if(!name)throw Error("Please enter your name.");
+const c=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(c.user,{displayName:name});
+await setDoc(doc(db,"users",c.user.uid),{name,email,createdAt:serverTimestamp(),lastSeen:serverTimestamp(),blocked:false});
+}else await signInWithEmailAndPassword(auth,email,password);
+}catch(e){status(e.message)}
+};
 
-  db.ref("posts/vip").on("value", snap=>{
-    let box=document.getElementById('vipPosts');
-    if(!box) return;
-    let data=snap.val()||{};
-    let keys=Object.keys(data).sort((a,b)=>a-b);
-    let html="";
-    keys.reverse().forEach(k=>{
-      let p=data[k];
-      let autoViews = 10000 + Math.floor(Math.random()*10000);
-      let autoLikes = 10000 + Math.floor(Math.random()*10000);
-      html+=`<div class="post"><b>JETHOLIC VIP 👑</b> <span class="date">${p.date||""}</span><p>${p.text||""}</p>
-      ${p.type==="photo" && p.media ? `<img src="${p.media}">` : ""}
-      ${p.type==="video" && p.media ? `<video src="${p.media}" controls></video>` : ""}
-      ${p.type==="audio" && p.media ? `<audio src="${p.media}" controls></audio>` : ""}
-      ${p.link ? `<br><a href="${p.link}" target="_blank" style="color:#00d4ff">🔗 ${p.link}</a>` : ""}
-      <p class="views">👁️ ${autoViews.toLocaleString('en-IN')} | ❤️ ${autoLikes.toLocaleString('en-IN')} | 😍 ${Math.floor(autoLikes/3)}</p>
-      <button onclick="likePost('vip','${k}')">❤️ Like</button>
-      <button onclick="delPost('vip','${k}')" style="background:#ff3333">🗑️ Delete</button>
-      </div>`;
-    });
-    box.innerHTML=html||"";
-  });
+$("resetBtn").onclick=async()=>{
+try{await sendPasswordResetEmail(auth,$("email").value.trim());status("Password reset email sent.")}
+catch(e){status(e.message)}
+};
 
-  db.ref("stats").on("value", snap=>{
-    let s=snap.val()||{views:0,likes:0,members:0};
-    ["homeViews","publicViews","vipViews","aViews"].forEach(id=>{let e=document.getElementById(id); if(e) e.innerText=s.views;});
-    ["homeLikes","publicLikes","aLikes"].forEach(id=>{let e=document.getElementById(id); if(e) e.innerText=s.likes;});
-    ["homeMembers","publicMembers","vipMembers","aMembers"].forEach(id=>{let e=document.getElementById(id); if(e) e.innerText=s.members;});
-  });
+$("bell").onclick=()=>alert("Notifications appear while this page is open. Push notifications need Firebase Cloud Messaging.");
 
-  db.ref("users").on("value", snap=>{
-    let box=document.getElementById('adminMembers');
-    if(!box) return;
-    let data=snap.val()||{};
-    let html="";
-    Object.values(data).forEach(u=>{
-      let online = (Date.now()-u.lastSeen < 120000) ? "🟢 Online" : "🔴 Offline - "+formatTime(u.lastSeen);
-      html+=`<div class="post">
-      <b>${u.name}</b> ${u.verified?"✅ Verified":"⏳ Pending"} ${u.blocked?"🚫 Blocked":""}<br>
-      Gmail: ${u.gmail}<br>Password: ${u.password}<br>UID: ${u.uid}<br>
-      ${online} | ${u.vipLink?`VIP Link: ${u.vipLink}`:""}<br>
-      <button onclick="blockUser('${u.uid}')">🚫 Block</button>
-      <button onclick="unblockUser('${u.uid}')">✅ Unblock</button>
-      <button onclick="removeUser('${u.uid}')" style="background:#ff3333">🗑️ Remove</button>
-      </div>`;
-    });
-    box.innerHTML=html||"Koi Member nahi!";
-  });
+$("menu").onclick=()=>{
+if(!user)return;
+modal(`<h2>Account</h2><p>${esc(user.displayName||"Member")}</p><p>${esc(user.email)}</p><button class="primary" id="logout">Log out</button><button class="primary secondary" id="close">Close</button>`);
+setTimeout(()=>{
+if($("logout"))$("logout").onclick=()=>signOut(auth);
+if($("close"))$("close").onclick=closeModal;
+},0);
+};
+
+onAuthStateChanged(auth,async u=>{
+user=u;
+if(!u){
+$("gate").classList.remove("hidden");
+$("feed").innerHTML='<div class="date">Sign in to view the channel</div>';
+return;
+}
+try{
+const us=await getDoc(doc(db,"users",u.uid));
+if(us.exists()&&us.data().blocked){
+await signOut(auth);
+status("This account is blocked by the administrator.");
+return;
+}
+if(!us.exists())await setDoc(doc(db,"users",u.uid),{name:u.displayName||"Member",email:u.email,createdAt:serverTimestamp(),lastSeen:serverTimestamp(),blocked:false});
+const ad=await getDoc(doc(db,"admins",u.uid));
+isAdmin=ad.exists()&&ad.data().active===true;
+$("gate").classList.add("hidden");
+$("avatar").textContent=(u.displayName||u.email||"J")[0].toUpperCase();
+startFeed();
+startPresence();
+onSnapshot(doc(db,"settings","channel"),s=>{
+const d=s.data()||{};
+$("subcount").textContent=(d.displaySubscribers??"Members-only")+" subscribers";
+});
+}catch(e){status("Firebase setup error: "+e.message)}
+});
+
+function startPresence(){
+const userRef=doc(db,"users",user.uid);
+const beat=()=>updateDoc(userRef,{lastSeen:serverTimestamp()}).catch(()=>{});
+beat();
+setInterval(beat,60000);
 }
 
-function likePost(ch,id){
-  db.ref("posts/"+ch+"/"+id+"/likes").transaction(c=>(c||0)+1);
+function startFeed(){
+if(unsubPosts)unsubPosts();
+unsubPosts=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","asc")),snap=>{
+postCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+renderPosts();
+},e=>{
+$("feed").innerHTML=`<p class="notice">Could not load posts: ${esc(e.message)}. Check Firestore rules.</p>`;
+});
 }
-function delPost(ch,id){
-  if(confirm("Post Delete kare?")){ db.ref("posts/"+ch+"/"+id).remove(); alert("Delete Ho Gaya!"); }
-}
-function editPost(ch,id){
-  let nt=prompt("Naya Text likho - Bold / Emoji ke saath:");
-  if(nt) db.ref("posts/"+ch+"/"+id).update({text:nt});
-}
-function blockUser(uid){ db.ref("users/"+uid).update({blocked:true}); alert("Block Ho Gaya!"); }
-function unblockUser(uid){ db.ref("users/"+uid).update({blocked:false}); alert("Unblock Ho Gaya!"); }
-function removeUser(uid){ if(confirm("Remove kare?")){ db.ref("users/"+uid).remove(); alert("Remove Ho Gaya!"); } }
 
-function startAutoBoost(){
-  setInterval(()=>{
-    db.ref("stats/views").transaction(v=>(v||0)+Math.floor(Math.random()*500)+100);
-    db.ref("stats/likes").transaction(v=>(v||0)+Math.floor(Math.random()*300)+50);
-  }, 5000);
+function renderPosts(){
+const feed=$("feed"),old=feed.scrollTop;
+const nearBottom=feed.scrollHeight-feed.clientHeight-old<140;
+feed.innerHTML='<div class="date">JETHOLIC COMUNITY · Channel started</div>';
+for(const p of postCache){
+let media="";
+if(p.fileURL){
+if(p.fileType?.startsWith("image/"))media=`<img src="${esc(p.fileURL)}" loading="lazy">`;
+else if(p.fileType?.startsWith("video/"))media=`<video src="${esc(p.fileURL)}" controls playsinline></video>`;
+else if(p.fileType?.startsWith("audio/"))media=`<audio src="${esc(p.fileURL)}" controls></audio>`;
 }
-loadPosts();
-startAutoBoost();
+const link=p.link?`<p><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></p>`:"";
+const el=document.createElement("article");
+el.className=p.admin?"post admin":"post";
+el.innerHTML=`
+<div class="author">${esc(p.author||"JETHOLIC ADMIN")}</div>
+<div class="body">${esc(p.text||"")}</div>
+${media}${link}
+<div class="meta">◉ ${esc(p.displayViews??p.views??0)} · ${esc(when(p.createdAt))}</div>
+<div class="actions">
+<button data-like="${p.id}">❤️ ${esc(p.displayLikes??p.likes??0)}</button>
+<button data-react="${p.id}">🔥 React</button>
+${isAdmin?`<button data-edit="${p.id}">Edit</button><button data-delete="${p.id}">Delete</button>`:""}
+</div>`;
+feed.appendChild(el);
+const seenKey=`jetholic_seen_${user.uid}_${p.id}`;
+if(!sessionStorage.getItem(seenKey)){
+sessionStorage.setItem(seenKey,"1");
+setDoc(doc(db,"posts",p.id,"views",user.uid),{uid:user.uid,at:serverTimestamp()})
+.then(()=>updateDoc(doc(db,"posts",p.id),{views:increment(1)})).catch(()=>{});
+}
+}
+feed.scrollTop=nearBottom?feed.scrollHeight:old;
+feed.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>likePost(b.dataset.like));
+feed.querySelectorAll("[data-react]").forEach(b=>b.onclick=()=>reactPost(b.dataset.react));
+feed.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
+feed.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPost(b.dataset.edit));
+}
+
+async function likePost(id){
+try{
+const r=doc(db,"posts",id,"likes",user.uid),s=await getDoc(r);
+if(s.exists()){
+await deleteDoc(r);
+await updateDoc(doc(db,"posts",id),{likes:increment(-1)});
+}else{
+await setDoc(r,{uid:user.uid,at:serverTimestamp()});
+await updateDoc(doc(db,"posts",id),{likes:increment(1)});
+}
+}catch(e){alert(e.message)}
+}
+
+async function reactPost(id){
+const emoji=prompt("Choose reaction: ❤️ 🔥 😂 👍 😍","🔥");
+if(!emoji)return;
+try{await setDoc(doc(db,"posts",id,"reactions",user.uid),{uid:user.uid,emoji,at:serverTimestamp()})}
+catch(e){alert(e.message)}
+}
+
+$("upload").onchange=e=>selectedFile=e.target.files[0]||null;
+
+$("composer").onsubmit=async e=>{
+e.preventDefault();
+if(!user)return;
+if(!isAdmin){alert("Only the admin can publish channel posts.");return}
+const text=$("message").value.trim();
+const link=prompt("Optional link (leave blank if none):","")||"";
+if(!text&&!selectedFile&&!link)return;
+try{
+let fileURL="",fileType="";
+if(selectedFile){
+const path=`posts/${user.uid}/${Date.now()}_${selectedFile.name.replace(/[^\w.-]/g,"_")}`;
+const r=ref(storage,path);
+await uploadBytes(r,selectedFile);
+fileURL=await getDownloadURL(r);
+fileType=selectedFile.type;
+}
+await addDoc(collection(db,"posts"),{
+text,link,fileURL,fileType,uid:user.uid,author:"JETHOLIC ADMIN",
+admin:true,views:0,likes:0,createdAt:serverTimestamp()
+});
+$("message").value="";
+$("upload").value="";
+selectedFile=null;
+$("feed").scrollTop=$("feed").scrollHeight;
+}catch(err){alert("Post failed: "+err.message)}
+};
+
+async function deletePost(id){
+if(!confirm("Delete this post?"))return;
+await deleteDoc(doc(db,"posts",id));
+}
+
+function editPost(id){
+const p=postCache.find(x=>x.id===id);
+modal(`<h2>Edit post</h2><textarea class="field" id="editText" rows="5">${esc(p.text||"")}</textarea><input class="field" id="editLink" value="${esc(p.link||"")}" placeholder="Link"><button class="primary" id="saveEdit">Save changes</button><button class="primary secondary" id="cancelEdit">Cancel</button>`);
+$("cancelEdit").onclick=closeModal;
+$("saveEdit").onclick=async()=>{
+await updateDoc(doc(db,"posts",id),{text:$("editText").value,link:$("editLink").value});
+closeModal();
+};
+}
+
+let taps=0,tapTimer;
+$("avatar").addEventListener("click",()=>{
+taps++;
+clearTimeout(tapTimer);
+tapTimer=setTimeout(()=>taps=0,1300);
+if(taps>=5){taps=0;openAdmin()}
+});
+
+async function openAdmin(){
+if(!isAdmin){alert("Admin access only. Your account is not registered as an administrator.");return}
+const usersSnap=await getDocs(collection(db,"users"));
+const users=usersSnap.docs.map(d=>({id:d.id,...d.data()}));
+const settings=(await getDoc(doc(db,"settings","channel"))).data()||{};
+modal(`
+<h2>⚙ JETHOLIC ADMIN PANEL</h2>
+<p class="notice">Member email is visible; passwords are never visible to admins.</p>
+<div class="adminsection"><b>Channel display controls</b>
+<label>Displayed subscriber count</label>
+<input class="field" id="subDisplay" value="${esc(settings.displaySubscribers??users.length)}">
+<button class="smallbtn" id="saveSub">Save subscriber display</button></div>
+<div class="adminsection"><b>Member accounts (${users.length})</b><div id="memberList"></div></div>
+<div class="adminsection"><b>Customize displayed views / likes</b>
+<p class="notice">Presentation numbers only. Actual views and likes remain separately tracked.</p>
+<div id="postControls"></div></div>
+<div class="adminsection"><b>VIP requests</b><div id="uidList">Loading…</div></div>
+<div class="adminsection"><b>Post count</b><p>${postCache.length} posts</p></div>
+<button class="primary secondary" id="adminClose">Close panel</button>
+`);
+$("adminClose").onclick=closeModal;
+$("saveSub").onclick=async()=>{
+await setDoc(doc(db,"settings","channel"),{displaySubscribers:$("subDisplay").value},{merge:true});
+alert("Display value saved.");
+};
+$("memberList").innerHTML=users.map(u=>`
+<div style="padding:8px 0;border-bottom:1px solid #ffffff20">
+<b>${esc(u.name||"Member")}</b><br>
+<small>${esc(u.email||"")} · Last active: ${esc(when(u.lastSeen))}</small><br>
+<button class="smallbtn" data-block="${u.id}">${u.blocked?"Unblock":"Block"}</button>
+</div>`).join("");
+$("memberList").querySelectorAll("[data-block]").forEach(b=>b.onclick=async()=>{
+const u=users.find(x=>x.id===b.dataset.block);
+await updateDoc(doc(db,"users",u.id),{blocked:!u.blocked});
+alert("Member status updated. Refresh the panel.");
+});
+$("postControls").innerHTML=postCache.map(p=>`
+<div style="padding:9px 0;border-bottom:1px solid #ffffff20">
+<b>${esc((p.text||"Media post").slice(0,55))}</b>
+<div class="row">
+<input class="field" id="v_${p.id}" placeholder="Displayed views" value="${esc(p.displayViews??p.views??0)}">
+<input class="field" id="l_${p.id}" placeholder="Displayed likes" value="${esc(p.displayLikes??p.likes??0)}">
+</div>
+<button class="smallbtn" data-countsave="${p.id}">Save display counts</button>
+</div>`).join("");
+$("postControls").querySelectorAll("[data-countsave]").forEach(b=>b.onclick=async()=>{
+const id=b.dataset.countsave;
+await updateDoc(doc(db,"posts",id),{
+displayViews:$("v_"+id).value,
+displayLikes:$("l_"+id).value
+});
+alert("Displayed counts updated.");
+});
+const req=await getDocs(collection(db,"vipRequests"));
+$("uidList").innerHTML=req.empty?"No UID requests.":req.docs.map(d=>{
+const x=d.data();
+return `<div style="padding:8px 0;border-bottom:1px solid #ffffff20">
+<b>${esc(x.uid9)}</b> · ${esc(x.status||"Pending")}<br>
+<small>${esc(x.email||"")}</small><br>
+<button class="smallbtn" data-approve="${d.id}">Mark verified</button>
+</div>`;
+}).join("");
+$("uidList").querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+await updateDoc(doc(db,"vipRequests",b.dataset.approve),{status:"Verified"});
+alert("Marked verified. Send the VIP link separately.");
+});
+}
+
+$("subcount").onclick=()=>{
+if(!user)return;
+modal(`<h2>VIP channel request</h2><p>Send your 9-digit game UID to the admin.</p><input class="field" id="uid9" inputmode="numeric" maxlength="9" placeholder="9-digit UID"><button class="primary" id="sendUid">Send request</button><button class="primary secondary" id="uidClose">Close</button>`);
+$("uidClose").onclick=closeModal;
+$("sendUid").onclick=async()=>{
+const v=$("uid9").value.trim();
+if(!/^\d{9}$/.test(v)){alert("Enter exactly 9 digits.");return}
+await addDoc(collection(db,"vipRequests"),{
+uid9:v,uid:user.uid,email:user.email,status:"Pending",createdAt:serverTimestamp()
+});
+alert("UID request sent.");
+closeModal();
+};
+};
 </script>
-<!-- PART 5 : VIEWS + ONLINE + FINAL -->
-<script>
-// REAL TIME VIEWS COUNT - Har baar site khulega Views +1
-db.ref("stats/views").transaction(v=>(v||0)+1);
-
-// ONLINE TRACKER - Har 30 sec me update
-function updateOnline(){
-  let uid=localStorage.getItem("jetholic_user");
-  if(uid && uid.length===9){
-    db.ref("users/"+uid).update({online:true,lastSeen:Date.now()});
-  }
-}
-setInterval(updateOnline, 30000);
-updateOnline();
-
-// PAGE KHOLTE HI HOME DIKHAO
-show('home');
-
-// LOGOUT
-function doLogout(){
-  localStorage.removeItem("jetholic_user");
-  alert("Logout Ho Gaya!");
-  show('signupPage');
-}
-</script>
-
-<div class="container">
-<div class="card" style="text-align:center">
-<h3 style="margin:0">JETHOLIC COMMUNITY 🔥</h3>
-<p style="font-size:12px;color:#aaa">3D Glow • Live • Powerful • No Zoom</p>
-<button onclick="doLogout()" style="background:#333">Logout</button>
-<button onclick="show('admin')" style="background:#333">Admin Panel</button>
-</div>
-<p style="text-align:center;font-size:12px;color:#666">Made with ❤️ by JETHOLIC | Old Firebase Connected - jetholic-f822e</p>
-</div>
-
 </body>
 </html>
