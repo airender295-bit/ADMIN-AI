@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JETHOLIC COMUNITY</title>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0618;color:#fff;font-family:Arial}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
 #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#ff2ea6,#0a0618 65%)}
 .authbox{width:100%;max-width:390px;padding:28px;background:#160a2e;border:1px solid #ff2ea6;border-radius:24px;text-align:center}
 .logo{font-size:32px;font-weight:900;background:linear-gradient(90deg,#ff2ea6,#00e5ff);color:transparent;background-clip:text}
@@ -25,157 +21,92 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 .actions{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid #4a2a7a;flex-wrap:wrap}
 .react{background:#2a1a4d;color:#fff;border-radius:22px;padding:8px 12px}.react.on{background:#ff2ea6}
 .panel{display:none;background:#160a2e;border:1px solid #ff2ea6;padding:17px;border-radius:18px;margin:15px 0}
-.panel input,.panel textarea{width:100%;padding:12px;margin:7px 0;background:#0b0620;color:#fff;border:1px solid #4a2a7a;border-radius:10px}
+.panel input,.panel textarea,.panel select{width:100%;padding:12px;margin:7px 0;background:#0b0620;color:#fff;border:1px solid #4a2a7a;border-radius:10px}
 .commentBox{padding:10px 14px;display:flex;gap:6px}.commentBox input{flex:1}.cmt{padding:6px 14px;font-size:13px;color:#d8c8ff}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#2a1a4d;padding:12px 18px;border-radius:25px;display:none;z-index:50}
 .empty{text-align:center;padding:40px;color:#c9b8e8}footer{text-align:center;padding:25px;color:#70869e}
 #adminModal{position:fixed;inset:0;background:#000c;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
 #membersBox{display:none;background:#160a2e;border:1px solid #ff2ea6;border-radius:18px;padding:15px;margin:14px 0}
 .mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a1a4d}
+.dash{background:#0b0620;border:1px solid #00e5ff;border-radius:14px;padding:14px;margin:12px 0}
+.dash b{color:#00e5ff;font-size:20px}
 </style>
 </head>
 <body>
 <section id="auth"><div class="authbox"><div class="logo">JETHOLIC</div><h2>COMUNITY</h2><p class="sub">Your premium community space</p>
-<input class="field" id="email" type="email" placeholder="Email address"><input class="field" id="password" type="password" placeholder="Password">
-<button class="btn full" onclick="login()">LOGIN</button><button class="btn full secondary" onclick="signup()">CREATE ACCOUNT</button>
-<button class="btn full secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button><button class="btn full secondary" onclick="resetPassword()">FORGOT PASSWORD?</button>
-<button class="btn full secondary" onclick="guestLogin()">CONTINUE AS GUEST</button><p class="small">Members can view, like, react, comment, subscribe.</p></div></section>
+<input class="field" id="nameInput" placeholder="Your Name">
+<input class="field" id="email" type="email" placeholder="Email address">
+<input class="field" id="password" type="password" placeholder="Password">
+<button class="btn full" onclick="signup()">CREATE ACCOUNT</button>
+<button class="btn full secondary" onclick="login()">LOGIN</button>
+<button class="btn full secondary" onclick="guestLogin()">CONTINUE AS GUEST</button>
+<p class="small">Guest sirf dekh sakta hai. Like / React / View Count sirf Signup Members ka hoga.</p></div></section>
 <section id="app">
 <header class="top"><img class="avatar" id="myAvatar" src="https://placehold.co/100x100/263b53/ffffff?text=J">
 <div class="topname"><div>JETHOLIC</div><div class="small" id="userLabel">Member</div></div>
 <button class="react" onclick="changeAvatar()">📷 DP</button><button class="react" onclick="logout()">↪</button></header>
 <main class="layout">
 <section class="hero"><h2>Welcome to JETHOLIC ✨</h2><div>Connect. Discover. Enjoy.</div>
-<div class="stats"><div class="stat">👥 <b id="memberCount">0</b><br><small>Members</small></div><div class="stat">📢 <b id="postCount">0</b><br><small>Posts</small></div><div class="stat">👁️ <b id="totalViews">0</b><br><small>Total Views</small></div><div class="stat">🟢 <b>Online</b><br><small>Status</small></div></div>
-<input class="field" id="searchInput" placeholder="🔍 Search posts..." oninput="loadPosts()">
-<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="toggleMembers()">👥 Members List</button><button class="btn secondary" onclick="toggleAdminPanel()">⚙️ Admin</button></div></section>
+<div class="stats"><div class="stat">👥 <b id="memberCount">0</b><br><small>Members</small></div><div class="stat">📢 <b id="postCount">0</b><br><small>Posts</small></div><div class="stat">🟢 <b>Online</b><br><small>Status</small></div></div>
+<input class="field" id="searchInput" placeholder="🔍 Search posts..." oninput="renderAll()">
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="toggleMembers()">👥 Members</button><button class="btn secondary" onclick="toggleAdminPanel()">⚙️ Admin</button></div></section>
 <div id="membersBox"><h3>👥 Members</h3><div id="membersList">Loading...</div></div>
-<div class="hero" style="padding:16px"><h2>JETHOLIC</h2><p id="channelDescription">Latest updates from JETHOLIC.</p><button class="btn" id="subscribeBtn" onclick="subscribe()">＋ Subscribe</button></div>
-<section id="adminPanel" class="panel"><h2>⚙️ ADMIN CONTROL PANEL</h2><p class="small">Only JETHOLIC Admin</p>
+<div class="hero" style="padding:16px"><h2>JETHOLIC</h2><p id="channelDescription">Latest updates from JETHOLIC.</p><button class="btn" id="subscribeBtn" onclick="subscribe()">＋ Subscribe</button><p class="small">Ek baar Subscribe kiya to Unsubscribe nahi hoga.</p></div>
+<section id="adminPanel" class="panel">
+<h2>⚙️ ADMIN CONTROL PANEL</h2>
+<div class="dash"><h3>📊 REAL DASHBOARD - REAL COUNTS</h3>
+<div class="stats"><div class="stat">👥 Real Members<br><b id="realMembers">0</b></div><div class="stat">✅ Real Subscribe<br><b id="realSubs">0</b></div><div class="stat">📢 Real Posts<br><b id="realPosts">0</b></div><div class="stat">👁️ Real Views<br><b id="realViews">0</b></div><div class="stat">❤️ Real Likes<br><b id="realLikes">0</b></div><div class="stat">🔥 Real Reactions<br><b id="realReactions">0</b></div><div class="stat">💬 Real Comments<br><b id="realComments">0</b></div></div>
+<p class="small">Ye Real hai - Fake Views isme nahi gine jate. Sirf Signup Members ke hi gine jate hai.</p>
+<button class="btn secondary" onclick="updateAdminDashboard()">🔄 Refresh Real Dashboard</button></div>
 <h3>Create New Post</h3><textarea id="postText" placeholder="Write your post here..."></textarea>
-<input id="postFile" type="file" accept="image/*,video/*,audio/*"><button class="btn full" onclick="publishPost()">🚀 PUBLISH POST</button>
-<hr><h3>Channel Customization</h3><input id="editTitle" placeholder="JETHOLIC"><input id="editDescription" placeholder="Channel description"><button class="btn full" onclick="saveChannel()">SAVE CHANNEL</button>
+<input id="postFile" type="file" accept="image/*,video/*,audio/*">
+<input id="imageLink" placeholder="Ya Photo Link yahan paste karo">
+<button class="btn full" onclick="publishPost()">🚀 PUBLISH POST - CLOUDINARY</button>
+<hr><h3>Channel</h3><input id="editTitle" placeholder="JETHOLIC"><input id="editDescription" placeholder="Channel description"><button class="btn full" onclick="saveChannel()">SAVE CHANNEL</button>
 <hr><button class="btn secondary" onclick="changeAvatar()">Change Admin DP</button><button class="btn secondary" onclick="logout()">Logout</button></section>
 <div class="feed" id="feed"><div class="empty">Loading...</div></div>
 <footer>JETHOLIC COMUNITY • Premium Experience</footer>
 </main></section>
-<div id="adminModal"><div class="authbox"><div class="logo">🔐 ADMIN LOGIN</div><p class="sub">Only JETHOLIC Admin</p>
+<div id="adminModal"><div class="authbox"><div class="logo">🔐 ADMIN LOGIN</div>
 <input class="field" id="adminId" placeholder="Admin ID"><input class="field" id="adminPassword" type="password" placeholder="Admin Password">
 <button class="btn full" onclick="adminLogin()">Unlock Admin Panel</button><button class="btn full secondary" onclick="closeAdminModal()">Cancel</button><p class="small" id="adminMsg"></p></div></div>
 <input type="file" id="avatarFile" accept="image/*" hidden><div id="toast"></div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",authDomain:"jetholic-f822e.firebaseapp.com",projectId:"jetholic-f822e",storageBucket:"jetholic-f822e.firebasestorage.app",messagingSenderId:"295681781812",appId:"1:295681781812:web:7e8c6014c0034109399a61",measurementId:"G-CT57HM3CC3"};
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth();const db=firebase.firestore();const storage=firebase.storage();
+// NO FIREBASE - SAB LOCAL + CLOUDINARY
 const ADMIN_ID="JETHOLIC",ADMIN_PASSWORD="bigboss##1";
-let user=null,isAdmin=false,unsubscribePosts=null,unsubscribeMembers=null,avatarClicks=0,guest=false;
+// CLOUDINARY - TUMHARA SET HUA HUA
+const CLOUDINARY_CLOUD="ffvn45olq";
+const CLOUDINARY_PRESET="jetholic";
+let currentUser=null,isAdmin=false,isGuest=false,avatarClicks=0;
 function toast(m){const e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2800);}
-function error(e){toast(e.message||"Error");}
-function login(){auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(error);}
-function signup(){if(password.value.length<6)return toast("Password 6+");auth.createUserWithEmailAndPassword(email.value.trim(),password.value).then(async r=>{await db.collection("users").doc(r.user.uid).set({name:r.user.email.split("@")[0],email:r.user.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}).catch(error);}
-function googleLogin(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(error);}
-function guestLogin(){auth.signInAnonymously().catch(error);}
-function resetPassword(){if(!email.value.trim())return toast("Enter email");auth.sendPasswordResetEmail(email.value.trim()).then(()=>toast("Reset email sent")).catch(error);}
-function logout(){isAdmin=false;auth.signOut();}
-auth.onAuthStateChanged(async u=>{
- if(!u){user=null;document.getElementById("auth").style.display="flex";document.getElementById("app").style.display="none";return;}
- user=u;guest=u.isAnonymous;
- await db.collection("users").doc(u.uid).set({name:u.displayName||(u.email?u.email.split("@")[0]:"Guest"),email:u.email||null,photo:u.photoURL||null,guest:guest,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
- document.getElementById("auth").style.display="none";document.getElementById("app").style.display="block";
- document.getElementById("userLabel").textContent=(u.displayName||u.email||"Guest")+(isAdmin?" • ADMIN":" • MEMBER");
- document.getElementById("myAvatar").src=u.photoURL||"https://placehold.co/100";
- document.getElementById("myAvatar").onclick=adminSecret;
- if(unsubscribeMembers)unsubscribeMembers();
- unsubscribeMembers=db.collection("users").onSnapshot(s=>{document.getElementById("memberCount").textContent=s.size;});
- loadSubscription();loadPosts();loadMembers();
-});
-function adminSecret(){avatarClicks++;if(avatarClicks>=5){avatarClicks=0;document.getElementById("adminModal").style.display="flex";}setTimeout(()=>avatarClicks=0,2500);}
-function closeAdminModal(){document.getElementById("adminModal").style.display="none";}
-function adminLogin(){const id=document.getElementById("adminId").value.trim(),pass=document.getElementById("adminPassword").value;if(id!==ADMIN_ID){document.getElementById("adminMsg").textContent="Incorrect Admin ID.";return;}if(pass!==ADMIN_PASSWORD){document.getElementById("adminMsg").textContent="Incorrect Admin Password.";return;}isAdmin=true;document.getElementById("adminModal").style.display="none";document.getElementById("adminPanel").style.display="block";document.getElementById("userLabel").textContent="JETHOLIC • ADMIN";toast("Welcome Admin JETHOLIC!");}
-function toggleAdminPanel(){if(!isAdmin){document.getElementById("adminModal").style.display="flex";return;}const p=document.getElementById("adminPanel");p.style.display=p.style.display==="block"?"none":"block";}
-function toggleMembers(){const b=document.getElementById("membersBox");b.style.display=b.style.display==="block"?"none":"block";}
-function loadMembers(){db.collection("users").onSnapshot(s=>{const box=document.getElementById("membersList");box.innerHTML="";s.forEach(d=>{const u=d.data();const div=document.createElement("div");div.className="mrow";div.innerHTML=`<img class="avatar" style="width:32px;height:32px" src="${u.photo||'https://placehold.co/100'}"><b>${u.name||'Member'}</b> <span class="small">${u.email||'Guest'}</span>`;box.append(div);});});}
-async function loadSubscription(){const b=document.getElementById("subscribeBtn");if(!user)return;if(isAdmin){b.textContent="✓ ADMIN";return;}const s=await db.collection("channels").doc("public").collection("members").doc(user.uid).get();b.textContent=s.exists?"✓ SUBSCRIBED":"＋ SUBSCRIBE";}
-async function subscribe(){if(!user)return;if(guest)return toast("Create account to subscribe");try{const m=db.collection("channels").doc("public").collection("members").doc(user.uid);const s=await m.get();if(s.exists)await m.delete();else await m.set({uid:user.uid,status:"active",createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast(s.exists?"Unsubscribed":"Subscribed");loadSubscription();}catch(e){error(e);}}
-function loadPosts(){
- if(unsubscribePosts)unsubscribePosts();const f=document.getElementById("feed");const q=document.getElementById("searchInput")?.value.trim().toLowerCase()||"";
- f.innerHTML='<div class="empty">Loading...</div>';
- unsubscribePosts=db.collection("channels").doc("public").collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{
-  f.innerHTML="";document.getElementById("postCount").textContent=s.size;
-  if(s.empty){f.innerHTML='<div class="empty">No posts yet ✨</div>';return;}
-  s.forEach(d=>{const p=d.data();if(q && !(p.text||"").toLowerCase().includes(q))return;renderPost(d.id,p);});
- });
-}
-// ===== AUTO VIEWS / LIKES / REACTIONS - 3 MINUTE ME DHEERE DHEERE =====
+function getUsers(){try{return JSON.parse(localStorage.getItem("jetholic_users")||"[]");}catch(e){return[];}}
+function saveUsers(u){localStorage.setItem("jetholic_users",JSON.stringify(u));}
+function getPosts(){try{return JSON.parse(localStorage.getItem("jetholic_posts")||"[]");}catch(e){return[];}}
+function savePosts(p){localStorage.setItem("jetholic_posts",JSON.stringify(p));}
+function getSubs(){try{return JSON.parse(localStorage.getItem("jetholic_subs")||"[]");}catch(e){return[];}}
+function saveSubs(s){localStorage.setItem("jetholic_subs",JSON.stringify(s));}
 function fmt(n){if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,"")+"K";return String(n);}
 function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
-function startAutoCount(id, targetViews, targetLikes, targetReactions, createdAt){
- const vEl=document.getElementById("v-"+id), lEl=document.getElementById("l-"+id), rEl=document.getElementById("r-"+id);
- if(!vEl) return;
- const startTime = createdAt && createdAt.seconds ? createdAt.seconds*1000 : Date.now();
- const DURATION = 3*60*1000; // 3 MINUTE
- function update(){
-   const elapsed = Date.now() - startTime;
-   let progress = elapsed / DURATION;
-   if(progress>1) progress=1;
-   // Dheere dheere - shuru me slow, beech me fast
-   const eased = progress*progress*(3-2*progress);
-   const v = Math.floor(targetViews * eased);
-   const l = Math.floor(targetLikes * eased);
-   const r = Math.floor(targetReactions * eased);
-   if(vEl) vEl.textContent = fmt(v);
-   if(lEl) lEl.textContent = fmt(l);
-   if(rEl) rEl.textContent = fmt(r);
-   if(progress<1) setTimeout(update, 2000); // har 2 sec me badhega
- }
- update();
-}
-function renderPost(id,p){
- const div=document.createElement("article");div.className="post";
- const head=document.createElement("div");head.className="posthead";
- head.innerHTML=`<img class="avatar" src="${p.adminPhoto||'https://placehold.co/100'}"><div><b>JETHOLIC ADMIN</b><div class='small'>${p.createdAt?new Date(p.createdAt.seconds*1000).toLocaleString():'Just now'}</div></div>`;
- div.append(head);
- if(p.text){const t=document.createElement("div");t.className="postbody";t.textContent=p.text;div.append(t);}
- if(p.mediaUrl){let m;if(p.mediaType==="image"){m=document.createElement("img");m.className="media";m.src=p.mediaUrl;}else if(p.mediaType==="video"){m=document.createElement("video");m.className="media";m.src=p.mediaUrl;m.controls=true;}else{m=document.createElement("audio");m.src=p.mediaUrl;m.controls=true;m.style.width="90%";m.style.margin="15px";}div.append(m);}
- const stats=document.createElement("div");stats.className="actions";
- stats.innerHTML=`<span class="small">👁️ <b id="v-${id}">0</b> Views • ❤️ <b id="l-${id}">0</b> Likes • 🔥 <b id="r-${id}">0</b> Reactions • 💬 <b id="c-${id}">0</b> Comments</span>`;div.append(stats);
- const actions=document.createElement("div");actions.className="actions";
- const like=document.createElement("button");like.className="react";like.textContent="❤️ Like";like.onclick=()=>toggleLike(id,like);actions.append(like);
- ["👍","❤️","🔥","😍","😂","👏"].forEach(em=>{const b=document.createElement("button");b.className="react";b.textContent=em;b.onclick=()=>react(id,em);actions.append(b);});
- const share=document.createElement("button");share.className="react";share.textContent="↗ Share";share.onclick=()=>{const txt=(p.text||"JETHOLIC Post")+" - JETHOLIC COMUNITY";if(navigator.share)navigator.share({text:txt});else{navigator.clipboard.writeText(txt);toast("Link copied!");}};actions.append(share);
- if(isAdmin){const ed=document.createElement("button");ed.className="react";ed.textContent="✏️ Edit";ed.onclick=()=>editPost(id,p.text||"");actions.append(ed);const del=document.createElement("button");del.className="react";del.textContent="🗑️ Delete";del.onclick=()=>deletePost(id);actions.append(del);}
- div.append(actions);
- const cBox=document.createElement("div");cBox.className="commentBox";
- const cIn=document.createElement("input");cIn.placeholder="Write a comment...";cIn.className="field";cIn.style.margin="0";
- const cBtn=document.createElement("button");cBtn.className="btn";cBtn.textContent="Send";cBtn.onclick=()=>addComment(id,cIn);cBox.append(cIn,cBtn);div.append(cBox);
- const cList=document.createElement("div");cList.id="comments-"+id;div.append(cList);
- document.getElementById("feed").append(div);
- // AUTO COUNT START - HAR POST PE
- const tv = p.targetViews || rand(50000,80000);
- const tl = p.targetLikes || rand(20000,50000);
- const tr = p.targetReactions || rand(2000,5000);
- startAutoCount(id, tv, tl, tr, p.createdAt);
- listenComments(id);
-}
-function listenComments(id){db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").orderBy("createdAt","desc").onSnapshot(s=>{const box=document.getElementById("comments-"+id);if(!box)return;box.innerHTML="";s.forEach(d=>{const c=d.data();const div=document.createElement("div");div.className="cmt";div.textContent=(c.name||"Member")+": "+c.text;box.append(div);});const ce=document.getElementById("c-"+id);if(ce)ce.textContent=s.size;});}
-async function toggleLike(id,btn){if(guest)return toast("Create account to like");const ref=db.collection("channels").doc("public").collection("posts").doc(id).collection("likes").doc(user.uid);const s=await ref.get();if(s.exists){await ref.delete();btn.classList.remove("on");}else{await ref.set({uid:user.uid});btn.classList.add("on");}}
-async function react(id,emoji){if(guest)return toast("Create account to react");await db.collection("channels").doc("public").collection("posts").doc(id).collection("reactions").doc(user.uid).set({uid:user.uid,emoji,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast(emoji+" Reacted");}
-async function addComment(id,input){if(guest)return toast("Create account to comment");const t=input.value.trim();if(!t)return;await db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").add({text:t,name:user.displayName||user.email||"Member",createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value="";}
-async function editPost(id,old){const u=prompt("Edit post:",old);if(u===null)return;await db.collection("channels").doc("public").collection("posts").doc(id).update({text:u});toast("Post edited");}
-async function deletePost(id){if(!confirm("Delete this post?"))return;await db.collection("channels").doc("public").collection("posts").doc(id).delete();toast("Post deleted");}
-async function publishPost(){
- if(!isAdmin) return toast("Admin only");
- const text=document.getElementById("postText").value.trim();const file=document.getElementById("postFile").files[0];
- if(!text && !file) return toast("Photo ya Text chuno");
- let mediaUrl="",mediaType="";
- if(file){
-   mediaUrl = await new Promise((res)=>{const r=new FileReader();r.onload=e=>res(e.target.result);r.readAsDataURL(file);});
-   mediaType=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"audio";
- }
- // AUTO TARGET - HAR POST PE RANDOM
- const targetViews = rand(50000,80000);
- const targetLikes = rand(20000,50000);
- const targetReactions = rand(2000,5000);
- await db.collection("channels").doc("public").collection("posts").add({text,mediaUrl,mediaType,adminUid:user.uid,adminPhoto:user.photoURL||"",targetViews,targetLikes,targetReactions,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
- document.getElementById("postText").value="";document.getElementById("postFile").value="";toast("Post published! Auto Views start!");
-}
-async function saveChannel(){if(!isAdmin)return;const t=document.getElementById("editTitle").value.trim()||"JETHOLIC";const d=document.getElementById("editDescription").value.trim();await db.collection("channels").doc("public").set({title:t,description:d},{merg
+function makeId(){return "id_"+Date.now()+"_"+rand(1000,9999);}
+function signup(){const name=document.getElementById("nameInput").value.trim();const email=document.getElementById("email").value.trim().toLowerCase();const pass=document.getElementById("password").value;if(!name||!email||pass.length<6) return toast("Name, Email, 6+ Password chahiye");let users=getUsers();if(users.find(u=>u.email===email)) return toast("Ye Email pehle se hai, Login karo");const u={id:makeId(),name,email,pass,photo:"",isMember:true,createdAt:Date.now()};users.push(u);saveUsers(users);currentUser=u;isGuest=false;isAdmin=false;localStorage.setItem("jetholic_session",JSON.stringify(u));startApp();toast("Account ban gaya! Welcome "+name);}
+function login(){const email=document.getElementById("email").value.trim().toLowerCase();const pass=document.getElementById("password").value;const u=getUsers().find(x=>x.email===email && x.pass===pass);if(!u) return toast("Wrong Email / Password");currentUser=u;isGuest=false;localStorage.setItem("jetholic_session",JSON.stringify(u));startApp();}
+function guestLogin(){currentUser={id:"guest_"+makeId(),name:"Guest",email:"",photo:"",isMember:false};isGuest=true;isAdmin=false;startApp();toast("Guest me aaye ho - Like / View Count nahi hoga");}
+function logout(){currentUser=null;isAdmin=false;isGuest=false;localStorage.removeItem("jetholic_session");document.getElementById("auth").style.display="flex";document.getElementById("app").style.display="none";}
+window.addEventListener("load",()=>{const s=localStorage.getItem("jetholic_session");if(s){try{currentUser=JSON.parse(s);isGuest=false;startApp();}catch(e){}}});
+function startApp(){if(!currentUser) return;document.getElementById("auth").style.display="none";document.getElementById("app").style.display="block";document.getElementById("userLabel").textContent=currentUser.name+(isGuest?" • GUEST - View Count Nahi Hoga":" • MEMBER");document.getElementById("myAvatar").src=currentUser.photo||"https://placehold.co/100";document.getElementById("myAvatar").onclick=adminSecret;renderAll();updateSubscribeBtn();updateAdminDashboard();}
+function adminSecret(){avatarClicks++;if(avatarClicks>=5){avatarClicks=0;document.getElementById("adminModal").style.display="flex";}setTimeout(()=>avatarClicks=0,2500);}
+function closeAdminModal(){document.getElementById("adminModal").style.display="none";}
+function adminLogin(){const id=document.getElementById("adminId").value.trim(),pass=document.getElementById("adminPassword").value;if(id!==ADMIN_ID){document.getElementById("adminMsg").textContent="Incorrect Admin ID.";return;}if(pass!==ADMIN_PASSWORD){document.getElementById("adminMsg").textContent="Incorrect Admin Password.";return;}isAdmin=true;document.getElementById("adminModal").style.display="none";document.getElementById("adminPanel").style.display="block";document.getElementById("userLabel").textContent="JETHOLIC • ADMIN";toast("Welcome Admin JETHOLIC!");updateAdminDashboard();}
+function toggleAdminPanel(){if(!isAdmin){document.getElementById("adminModal").style.display="flex";return;}const p=document.getElementById("adminPanel");p.style.display=p.style.display==="block"?"none":"block";}
+function toggleMembers(){const b=document.getElementById("membersBox");b.style.display=b.style.display==="block"?"none":"block";}
+function renderMembers(){const users=getUsers();document.getElementById("memberCount").textContent=users.length;const box=document.getElementById("membersList");box.innerHTML="";if(!users.length){box.textContent="No members yet";return;}users.forEach(u=>{const d=document.createElement("div");d.className="mrow";d.innerHTML=`<img class="avatar" style="width:32px;height:32px" src="${u.photo||'https://placehold.co/100'}"><b>${u.name}</b> <span class="small">${u.email}</span>`;box.append(d);});}
+function updateSubscribeBtn(){const btn=document.getElementById("subscribeBtn");if(!currentUser)return;if(isAdmin){btn.textContent="✓ ADMIN";return;}const subs=getSubs();if(subs.includes(currentUser.id)){btn.textContent="✓ SUBSCRIBED - Permanent";btn.disabled=true;}else{btn.textContent="＋ Subscribe";btn.disabled=false;}}
+function subscribe(){if(isGuest) return toast("Subscribe ke liye Signup karo");if(!currentUser) return;let subs=getSubs();if(subs.includes(currentUser.id)){toast("Pehle se Subscribed ho - Unsubscribe nahi hoga");return;}subs.push(currentUser.id);saveSubs(subs);updateSubscribeBtn();updateAdminDashboard();toast("Subscribed! Ab kabhi Unsubscribe nahi hoga ✅");}
+async function uploadToCloudinary(file){const form=new FormData();form.append("file",file);form.append("upload_preset",CLOUDINARY_PRESET);const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`,{method:"POST",body:form});const data=await res.json();if(!data.secure_url) throw new Error("Cloudinary fail - Preset check karo");return data.secure_url;}
+async function publishPost(){if(!isAdmin) return toast("Admin only");const text=document.getElementById("postText").value.trim();const file=document.getElementById("postFile").files[0];const link=document.getElementById("imageLink").value.trim();if(!text && !file && !link) return toast("Photo ya Text chuno");try{let mediaUrl="",mediaType="";if(file){toast("Cloudinary se upload...");mediaUrl=await uploadToCloudinary(file);mediaType=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"audio";}else if(link){mediaUrl=link;mediaType="image";}const posts=getPosts();const newPost={id:makeId(),text,mediaUrl,mediaType,adminPhoto:currentUser.photo||"",createdAt:Date.now(),targetViews:rand(50000,80000),targetLikes:rand(20000,50000),targetReactions:rand(2000,5000),realViews:[],realLikes:[],realReactions:[],comments:[]};posts.unshift(newPost);savePosts(posts);document.getElementById("postText").value="";document.getElementById("postFile").value="";document.getElementById("imageLink").value="";toast("Post Ho Gaya! Cloudinary se ✅");renderAll();updateAdminDashboard();}catch(e){toast(e.message);}}
+function startAutoCount(id,tv,tl,tr,createdAt){const vEl=document.getElementById("v-"+id),lEl=document.getElementById("l-"+id),rEl=document.getElementById("r-"+id);if(!vEl) return;const DUR=3*60*1000;function upd(){let pr=(Date.now()-createdAt)/DUR;if(pr>1)pr=1;const e=pr*pr*(3-2*pr);if(vEl)vEl.textContent=fmt(Math.floor(tv*e));if(lEl)lEl.textContent=fmt(Math.floor(tl*e));if(rEl)rEl.textContent=fmt(Math.floor(tr*e));if(pr<1) setTimeout(upd,2000);}upd();}
+function renderAll(){renderMembers();const posts=getPosts();document.getElementById("postCount").textContent=posts.length;const q=(document.getElementById("searchInput")?.value.trim().toLowerCase()||"");const feed=document.getElementById("feed");feed.innerHTML="";if(!posts.length){feed.innerHTML='<div class="empty">No posts yet ✨</div>';return;}posts.forEach(p=>{if(q && !(p.text||"").toLowerCase().includes(q)) return;renderPost(p);});updateAdminDashboard();}
+function renderPost(p){const feed=document.getElementById("feed");const div=document.createElement("article");div.className="post";const head=document.createElement("div");head.className="posthead";head.innerHTML=`<img class="avatar" src="${p.adminPhoto||'https://placehold.co/100'}"><div><b>JETHOLIC ADMIN</b><div class='small'>${new Date(p.createdAt).toLocaleString()}</div></div>`;div.append(head);if(p.text){const t=document.createElement("div");t.className="postbody";t.textContent=p.text;div.append(t);}if(p.mediaUrl){let m;if(p.mediaType==="image"){m=document.createElement("img");m.className="media";m.src=p.mediaUrl;}else if(p.mediaType==="video"){m=document.createElement("video");m.className="media";m.src=p.mediaUrl;m.controls=true;}else{m=document.createElement("audio");m.src=p.mediaUrl;m.controls=true;m.style.width="90%";m.style.margin="15px";}div.append(m);}const stats=document.createElement("div");stats.className="actions";stats.innerHTML=`<span class="small">👁️ <b id="v-${p.id}">0</b> Views • ❤️ <b id="l-${p.id}">0</b> Likes • 🔥 <b id="r-${p.id}">0</b> Reactions • 💬 <b id="c-${p.id}">${(p.comments||[]).length}</b> Comments ${isGuest?'<br><i>Guest ka View Count nahi hota</i>':''}</span>`;div.append(stats);const actions=document.createElement("div");actions.className="actions";const like=document.createElement("button");like.className="react"+((p.realLikes||[]).includes(currentUser?.id)?" on":"");like.textContent="❤️ Like";like.onclick=()=>toggleLike(p.id,like);actions.append(like);["👍","❤️","🔥","😍","😂","👏"].forEach(em=>{const b=document.createElement("button");b.className="react";b.textContent=em;b.onclick=()=>react(p.id,em);actions.append(b);});const share=document.createElement("button");share.className="react";share.textContent="↗ Share";share.onclick=()=>{const txt=(p.text||"JETHOLIC Post");if(navigator.share)navigator.share({text:txt});else{navigator.clipboard.writeText(txt);toast("Link copied!");}};actions.append(share);if(isAdmin){const ed=document.createElement("button");ed.className="react";ed.textContent="✏️ Edit";ed.onclick=()=>editPost(p.id);actions.append(ed);const del=document.createElement("button");del.className="react";del.textContent="🗑️ Delete";del.onclick=()=>deletePost(p.id);actions.append(del);}div.append(actions);const cBox=document.createElement("div");cBox.className="commentBox";const cIn=document.createElement("input");cIn.placeholder=isGuest?"Guest Comment nahi kar sakta - Signup karo":"Write a comment...";cIn.className="field";cIn.style.margin="0";const cBtn=document.createElement("button");cBtn.className="btn";cBtn.textContent="Send";cBtn.onclick=()=>addComment(p.id,cIn);cBox.append(cIn,cBtn);div.append(cBox);const cList=document.createElement("div");(p.comments||[]).forEach(c=>{const d=document.createElement("div");d.className="cmt";d.textContent=c.name+": "+c.text;cList.append(d);});div.append(cList);feed.append(div);startAutoCount(p.id,p.targetViews,p.targetLikes,p.targetReactions,p.createdAt);if(currentUser && !isGuest){const posts=getPosts();const idx=posts.findIndex(x=>x.id===p.id);if(idx>=0 && !(posts[idx].realViews||[]).includes(currentUser.id)){posts[idx].realViews.push(currentUser.id);savePosts(posts);updateAdminDashboard();}}}
+function toggleLike(postId,btn){if(isGuest||!currentUser) return toast("Like ke liye Signup karo - Guest Like nahi kar sakta");const posts=getPosts();const idx=posts.findIndex(x=>x.id===postId);if(idx<0)return;let likes=posts[idx].realLikes||[];if(likes.includes(currentUser.id)){posts[idx].realLikes=likes.filter(id=>id!==currentUser.id);btn.classList.remove("on");}else{posts[idx].realLikes.push(currentUser.id);btn.classList.add("on");}savePosts(posts);updateAdminDashboard();}
+function react(postId,emoji){if(isGuest||!currentUser) return toast("Reaction ke liye Signup karo");const posts=getPosts();const idx=posts.findIndex(x=>x.id===postId);if(idx<0)return;let reacts=posts[idx].realReactions||[];reacts=reacts.filter(r=>r.uid!==currentUser.id);reacts.push({uid:currentUser.id,emoji});posts[idx].realReactions=reacts;savePosts(posts);updateAdminDashboard();toast(emoji+" Reacted");}
+function addComment(postId,input){if(isGuest||!currentUser) return toast("Comment ke liye Signup karo");const t=input.value.trim();if(!t)return;const posts=getPosts();const idx=posts.fin
