@@ -39,8 +39,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 <input class="field" id="email" type="email" placeholder="Email address"><input class="field" id="password" type="password" placeholder="Password">
 <button class="btn full" onclick="login()">LOGIN</button><button class="btn full secondary" onclick="signup()">CREATE ACCOUNT</button>
 <button class="btn full secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button><button class="btn full secondary" onclick="resetPassword()">FORGOT PASSWORD?</button>
-<button class="btn full secondary" onclick="guestLogin()">CONTINUE AS GUEST</button><p class="small">Members can view, like, react, comment, subscribe. Posting is Admin only.</p></div></section>
-
+<button class="btn full secondary" onclick="guestLogin()">CONTINUE AS GUEST</button><p class="small">Members can view, like, react, comment, subscribe.</p></div></section>
 <section id="app">
 <header class="top"><img class="avatar" id="myAvatar" src="https://placehold.co/100x100/263b53/ffffff?text=J">
 <div class="topname"><div>JETHOLIC</div><div class="small" id="userLabel">Member</div></div>
@@ -49,33 +48,24 @@ button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 <section class="hero"><h2>Welcome to JETHOLIC ✨</h2><div>Connect. Discover. Enjoy.</div>
 <div class="stats"><div class="stat">👥 <b id="memberCount">0</b><br><small>Members</small></div><div class="stat">📢 <b id="postCount">0</b><br><small>Posts</small></div><div class="stat">👁️ <b id="totalViews">0</b><br><small>Total Views</small></div><div class="stat">🟢 <b>Online</b><br><small>Status</small></div></div>
 <input class="field" id="searchInput" placeholder="🔍 Search posts..." oninput="loadPosts()">
-<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="toggleMembers()">👥 Members List</button><button class="btn secondary" onclick="toggleAdminPanel()">⚙️ Admin</button></div>
-</section>
-
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="toggleMembers()">👥 Members List</button><button class="btn secondary" onclick="toggleAdminPanel()">⚙️ Admin</button></div></section>
 <div id="membersBox"><h3>👥 Members</h3><div id="membersList">Loading...</div></div>
-
 <div class="hero" style="padding:16px"><h2>JETHOLIC</h2><p id="channelDescription">Latest updates from JETHOLIC.</p><button class="btn" id="subscribeBtn" onclick="subscribe()">＋ Subscribe</button></div>
-
 <section id="adminPanel" class="panel"><h2>⚙️ ADMIN CONTROL PANEL</h2><p class="small">Only JETHOLIC Admin</p>
 <h3>Create New Post</h3><textarea id="postText" placeholder="Write your post here..."></textarea>
 <input id="postFile" type="file" accept="image/*,video/*,audio/*"><button class="btn full" onclick="publishPost()">🚀 PUBLISH POST</button>
 <hr><h3>Channel Customization</h3><input id="editTitle" placeholder="JETHOLIC"><input id="editDescription" placeholder="Channel description"><button class="btn full" onclick="saveChannel()">SAVE CHANNEL</button>
 <hr><button class="btn secondary" onclick="changeAvatar()">Change Admin DP</button><button class="btn secondary" onclick="logout()">Logout</button></section>
-
 <div class="feed" id="feed"><div class="empty">Loading...</div></div>
 <footer>JETHOLIC COMUNITY • Premium Experience</footer>
 </main></section>
-
 <div id="adminModal"><div class="authbox"><div class="logo">🔐 ADMIN LOGIN</div><p class="sub">Only JETHOLIC Admin</p>
 <input class="field" id="adminId" placeholder="Admin ID"><input class="field" id="adminPassword" type="password" placeholder="Admin Password">
 <button class="btn full" onclick="adminLogin()">Unlock Admin Panel</button><button class="btn full secondary" onclick="closeAdminModal()">Cancel</button><p class="small" id="adminMsg"></p></div></div>
 <input type="file" id="avatarFile" accept="image/*" hidden><div id="toast"></div>
-
 <script>
-// FIREBASE OLD
 const firebaseConfig={apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",authDomain:"jetholic-f822e.firebaseapp.com",projectId:"jetholic-f822e",storageBucket:"jetholic-f822e.firebasestorage.app",messagingSenderId:"295681781812",appId:"1:295681781812:web:7e8c6014c0034109399a61",measurementId:"G-CT57HM3CC3"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth();const db=firebase.firestore();const storage=firebase.storage();
-// ADMIN OLD
 const ADMIN_ID="JETHOLIC",ADMIN_PASSWORD="bigboss##1";
 let user=null,isAdmin=false,unsubscribePosts=null,unsubscribeMembers=null,avatarClicks=0,guest=false;
 function toast(m){const e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2800);}
@@ -112,9 +102,32 @@ function loadPosts(){
  unsubscribePosts=db.collection("channels").doc("public").collection("posts").orderBy("createdAt","desc").onSnapshot(s=>{
   f.innerHTML="";document.getElementById("postCount").textContent=s.size;
   if(s.empty){f.innerHTML='<div class="empty">No posts yet ✨</div>';return;}
-  let totalV=0;
   s.forEach(d=>{const p=d.data();if(q && !(p.text||"").toLowerCase().includes(q))return;renderPost(d.id,p);});
  });
+}
+// ===== AUTO VIEWS / LIKES / REACTIONS - 3 MINUTE ME DHEERE DHEERE =====
+function fmt(n){if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,"")+"K";return String(n);}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function startAutoCount(id, targetViews, targetLikes, targetReactions, createdAt){
+ const vEl=document.getElementById("v-"+id), lEl=document.getElementById("l-"+id), rEl=document.getElementById("r-"+id);
+ if(!vEl) return;
+ const startTime = createdAt && createdAt.seconds ? createdAt.seconds*1000 : Date.now();
+ const DURATION = 3*60*1000; // 3 MINUTE
+ function update(){
+   const elapsed = Date.now() - startTime;
+   let progress = elapsed / DURATION;
+   if(progress>1) progress=1;
+   // Dheere dheere - shuru me slow, beech me fast
+   const eased = progress*progress*(3-2*progress);
+   const v = Math.floor(targetViews * eased);
+   const l = Math.floor(targetLikes * eased);
+   const r = Math.floor(targetReactions * eased);
+   if(vEl) vEl.textContent = fmt(v);
+   if(lEl) lEl.textContent = fmt(l);
+   if(rEl) rEl.textContent = fmt(r);
+   if(progress<1) setTimeout(update, 2000); // har 2 sec me badhega
+ }
+ update();
 }
 function renderPost(id,p){
  const div=document.createElement("article");div.className="post";
@@ -123,36 +136,46 @@ function renderPost(id,p){
  div.append(head);
  if(p.text){const t=document.createElement("div");t.className="postbody";t.textContent=p.text;div.append(t);}
  if(p.mediaUrl){let m;if(p.mediaType==="image"){m=document.createElement("img");m.className="media";m.src=p.mediaUrl;}else if(p.mediaType==="video"){m=document.createElement("video");m.className="media";m.src=p.mediaUrl;m.controls=true;}else{m=document.createElement("audio");m.src=p.mediaUrl;m.controls=true;m.style.width="90%";m.style.margin="15px";}div.append(m);}
- const stats=document.createElement("div");stats.className="actions";stats.innerHTML=`<span class="small">👁️ <b id="v-${id}">0</b> Views • ❤️ <b id="l-${id}">0</b> Likes • 💬 <b id="c-${id}">0</b> Comments</span>`;div.append(stats);
+ const stats=document.createElement("div");stats.className="actions";
+ stats.innerHTML=`<span class="small">👁️ <b id="v-${id}">0</b> Views • ❤️ <b id="l-${id}">0</b> Likes • 🔥 <b id="r-${id}">0</b> Reactions • 💬 <b id="c-${id}">0</b> Comments</span>`;div.append(stats);
  const actions=document.createElement("div");actions.className="actions";
  const like=document.createElement("button");like.className="react";like.textContent="❤️ Like";like.onclick=()=>toggleLike(id,like);actions.append(like);
  ["👍","❤️","🔥","😍","😂","👏"].forEach(em=>{const b=document.createElement("button");b.className="react";b.textContent=em;b.onclick=()=>react(id,em);actions.append(b);});
  const share=document.createElement("button");share.className="react";share.textContent="↗ Share";share.onclick=()=>{const txt=(p.text||"JETHOLIC Post")+" - JETHOLIC COMUNITY";if(navigator.share)navigator.share({text:txt});else{navigator.clipboard.writeText(txt);toast("Link copied!");}};actions.append(share);
- if(isAdmin){const ed=document.createElement("button");ed.className="react";ed.textContent="✏️ Edit";ed.onclick=()=>editPost(id,p.text||"");actions.append(ed);const del=document.createElement("button");del.className="react";del.textContent="🗑️ Delete";del.onclick=()=>deletePost(id,p.mediaUrl||"");actions.append(del);}
+ if(isAdmin){const ed=document.createElement("button");ed.className="react";ed.textContent="✏️ Edit";ed.onclick=()=>editPost(id,p.text||"");actions.append(ed);const del=document.createElement("button");del.className="react";del.textContent="🗑️ Delete";del.onclick=()=>deletePost(id);actions.append(del);}
  div.append(actions);
  const cBox=document.createElement("div");cBox.className="commentBox";
  const cIn=document.createElement("input");cIn.placeholder="Write a comment...";cIn.className="field";cIn.style.margin="0";
  const cBtn=document.createElement("button");cBtn.className="btn";cBtn.textContent="Send";cBtn.onclick=()=>addComment(id,cIn);cBox.append(cIn,cBtn);div.append(cBox);
  const cList=document.createElement("div");cList.id="comments-"+id;div.append(cList);
  document.getElementById("feed").append(div);
- listenCounts(id);if(!guest)recordView(id);listenComments(id);
+ // AUTO COUNT START - HAR POST PE
+ const tv = p.targetViews || rand(50000,80000);
+ const tl = p.targetLikes || rand(20000,50000);
+ const tr = p.targetReactions || rand(2000,5000);
+ startAutoCount(id, tv, tl, tr, p.createdAt);
+ listenComments(id);
 }
-function listenCounts(id){
- db.collection("channels").doc("public").collection("posts").doc(id).collection("views").onSnapshot(s=>{const e=document.getElementById("v-"+id);if(e)e.textContent=s.size;});
- db.collection("channels").doc("public").collection("posts").doc(id).collection("likes").onSnapshot(s=>{const e=document.getElementById("l-"+id);if(e)e.textContent=s.size;});
- db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").onSnapshot(s=>{const e=document.getElementById("c-"+id);if(e)e.textContent=s.size;});
-}
-function listenComments(id){db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").orderBy("createdAt","desc").onSnapshot(s=>{const box=document.getElementById("comments-"+id);if(!box)return;box.innerHTML="";s.forEach(d=>{const c=d.data();const div=document.createElement("div");div.className="cmt";div.textContent=(c.name||"Member")+": "+c.text;box.append(div);});});}
-async function recordView(id){try{await db.collection("channels").doc("public").collection("posts").doc(id).collection("views").doc(user.uid).set({uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}catch(e){}}
+function listenComments(id){db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").orderBy("createdAt","desc").onSnapshot(s=>{const box=document.getElementById("comments-"+id);if(!box)return;box.innerHTML="";s.forEach(d=>{const c=d.data();const div=document.createElement("div");div.className="cmt";div.textContent=(c.name||"Member")+": "+c.text;box.append(div);});const ce=document.getElementById("c-"+id);if(ce)ce.textContent=s.size;});}
 async function toggleLike(id,btn){if(guest)return toast("Create account to like");const ref=db.collection("channels").doc("public").collection("posts").doc(id).collection("likes").doc(user.uid);const s=await ref.get();if(s.exists){await ref.delete();btn.classList.remove("on");}else{await ref.set({uid:user.uid});btn.classList.add("on");}}
 async function react(id,emoji){if(guest)return toast("Create account to react");await db.collection("channels").doc("public").collection("posts").doc(id).collection("reactions").doc(user.uid).set({uid:user.uid,emoji,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast(emoji+" Reacted");}
 async function addComment(id,input){if(guest)return toast("Create account to comment");const t=input.value.trim();if(!t)return;await db.collection("channels").doc("public").collection("posts").doc(id).collection("comments").add({text:t,name:user.displayName||user.email||"Member",createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value="";}
 async function editPost(id,old){const u=prompt("Edit post:",old);if(u===null)return;await db.collection("channels").doc("public").collection("posts").doc(id).update({text:u});toast("Post edited");}
-async function deletePost(id,url){if(!confirm("Delete this post?"))return;await db.collection("channels").doc("public").collection("posts").doc(id).delete();if(url){try{await storage.refFromURL(url).delete();}catch(e){}}toast("Post deleted");}
-async function publishPost(){if(!isAdmin)return toast("Admin only");const text=document.getElementById("postText").value.trim();const file=document.getElementById("postFile").files[0];if(!text&&!file)return toast("Write something");try{let mediaUrl="",mediaType="";if(file){const path="uploads/public/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const snap=await storage.ref(path).put(file);mediaUrl=await snap.ref.getDownloadURL();mediaType=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"audio";}await db.collection("channels").doc("public").collection("posts").add({text,mediaUrl,mediaType,adminUid:user.uid,adminPhoto:user.photoURL||"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById("postText").value="";document.getElementById("postFile").value="";toast("Post published");}catch(e){error(e);}}
-async function saveChannel(){if(!isAdmin)return;const t=document.getElementById("editTitle").value.trim()||"JETHOLIC";const d=document.getElementById("editDescription").value.trim();await db.collection("channels").doc("public").set({title:t,description:d},{merge:true});document.getElementById("channelDescription").textContent=d||"Latest updates from JETHOLIC.";toast("Channel updated");}
-function changeAvatar(){if(!user)return;document.getElementById("avatarFile").click();}
-document.getElementById("avatarFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const snap=await storage.ref("avatars/"+user.uid).put(file);const url=await snap.ref.getDownloadURL();await user.updateProfile({photoURL:url});await db.collection("users").doc(user.uid).set({photo:url},{merge:true});document.getElementById("myAvatar").src=url;toast("DP updated");}catch(e){error(e);}});
-</script>
-</body>
-</html>
+async function deletePost(id){if(!confirm("Delete this post?"))return;await db.collection("channels").doc("public").collection("posts").doc(id).delete();toast("Post deleted");}
+async function publishPost(){
+ if(!isAdmin) return toast("Admin only");
+ const text=document.getElementById("postText").value.trim();const file=document.getElementById("postFile").files[0];
+ if(!text && !file) return toast("Photo ya Text chuno");
+ let mediaUrl="",mediaType="";
+ if(file){
+   mediaUrl = await new Promise((res)=>{const r=new FileReader();r.onload=e=>res(e.target.result);r.readAsDataURL(file);});
+   mediaType=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"audio";
+ }
+ // AUTO TARGET - HAR POST PE RANDOM
+ const targetViews = rand(50000,80000);
+ const targetLikes = rand(20000,50000);
+ const targetReactions = rand(2000,5000);
+ await db.collection("channels").doc("public").collection("posts").add({text,mediaUrl,mediaType,adminUid:user.uid,adminPhoto:user.photoURL||"",targetViews,targetLikes,targetReactions,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ document.getElementById("postText").value="";document.getElementById("postFile").value="";toast("Post published! Auto Views start!");
+}
+async function saveChannel(){if(!isAdmin)return;const t=document.getElementById("editTitle").value.trim()||"JETHOLIC";const d=document.getElementById("editDescription").value.trim();await db.collection("channels").doc("public").set({title:t,description:d},{merg
