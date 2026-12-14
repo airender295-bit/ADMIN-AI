@@ -2,709 +2,609 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d20">
-<title>JETHOLIC COMMUNITY</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JETHOLIC COMUNITY</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#070b18;color:#fff;
- font-family:Arial,sans-serif;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(circle at 20% 20%,#123c6b88,transparent 35%),
- radial-gradient(circle at 80% 70%,#6325a566,transparent 35%),
- linear-gradient(135deg,#050816,#101a35,#080b19);
- animation:bgmove 12s infinite alternate;
-}
-@keyframes bgmove{
- from{filter:hue-rotate(0deg)}
- to{filter:hue-rotate(35deg)}
-}
-header{
- position:sticky;top:0;z-index:5;
- background:#080d20eF;
- border-bottom:1px solid #4264a455;
- padding:15px;
- display:flex;align-items:center;justify-content:space-between;
- backdrop-filter:blur(15px);
-}
-.logo{
- font-size:21px;font-weight:900;letter-spacing:2px;
- color:#75d9ff;text-shadow:0 0 15px #00baff;
- cursor:pointer;
-}
-.sub{font-size:10px;color:#aaa;letter-spacing:3px}
-main{max-width:850px;margin:auto;padding:16px}
-.card{
- background:linear-gradient(145deg,#182642dd,#0c1428ee);
- border:1px solid #45628a66;border-radius:18px;
- padding:18px;margin:14px 0;
- box-shadow:0 12px 35px #0008, inset 0 1px 1px #ffffff18;
-}
-h2{color:#82dfff}
-input,textarea{
- width:100%;padding:13px;margin:7px 0;
- color:white;background:#070d1d;
- border:1px solid #385478;border-radius:10px;
- outline:none;
-}
+body{margin:0;background:#090e19;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;background:#111a2b;display:flex;align-items:center;
+justify-content:space-between;padding:10px 15px;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:bold;letter-spacing:1px;color:#58c8ff}
+#profile{width:42px;height:42px;border-radius:50%;object-fit:cover;
+background:#26354d;border:2px solid #58c8ff;cursor:pointer}
+main{max-width:650px;margin:auto;padding:12px}
+.panel{background:#131e30;border:1px solid #263a57;padding:15px;
+border-radius:15px;margin-bottom:13px}
+h2,h3{margin-top:5px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:12px;margin:6px 0;
+border-radius:9px;border:1px solid #354966;background:#0c1525;color:white}
 textarea{min-height:90px;resize:vertical}
-button{
- padding:11px 16px;border:0;border-radius:10px;
- background:linear-gradient(120deg,#087de0,#7439d4);
- color:white;font-weight:bold;margin:4px;
- box-shadow:0 4px 15px #086bca55;
-}
-button.secondary{background:#293b58}
-button.danger{background:#a72b43}
+button{border:0;border-radius:9px;padding:11px 14px;
+background:#168ed1;color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#34445e}
+button.danger{background:#c03948}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-.center{text-align:center}
-.small{font-size:12px;color:#9caec7}
-.post{
- background:#101c32;border:1px solid #385478;
- border-radius:17px;padding:17px;margin:15px 0;
- animation:appear .5s ease;
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-.post video,.post img{width:100%;border-radius:12px;max-height:420px;object-fit:contain}
-.post audio{width:100%}
-.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-.pill{
- display:inline-block;padding:5px 10px;
- background:#183e5c;border-radius:20px;font-size:11px;
-}
+.post{background:#131e30;border:1px solid #263a57;
+border-radius:14px;padding:15px;margin:12px 0}
+.post img{width:100%;max-height:420px;object-fit:contain;
+border-radius:10px;margin-top:10px;background:#080d17}
+.postText{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.meta{color:#8fa8c7;font-size:12px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.actions button{background:#263c59}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stat{background:#1c2b43;padding:10px;border-radius:10px;flex:1;
+min-width:95px;text-align:center}
+.stat strong{display:block;font-size:20px;color:#58c8ff}
 #feed{display:flex;flex-direction:column}
-#adminPanel{border:1px solid #d5a33c}
-#adminPanel h2{color:#ffce67}
-#auth{max-width:450px;margin:50px auto}
-#adminPanel input,#adminPanel textarea{margin:5px 0}
-a{color:#78caff;overflow-wrap:anywhere}
-footer{text-align:center;padding:30px;color:#8092a9}
+#auth{max-width:430px;margin:30px auto}
+.small{font-size:12px;color:#9fb1ca}
+#adminPanel{border:1px solid #58c8ff}
+footer{text-align:center;color:#7890aa;padding:25px;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div>
-  <div class="logo" id="logo">JETHOLIC</div>
-  <div class="sub">COMMUNITY NETWORK</div>
- </div>
- <div id="headerUser" class="small">SECURE COMMUNITY</div>
+ <div class="brand">✦ JETHOLIC COMUNITY</div>
+ <img id="profile" src="https://placehold.co/100x100/26354d/ffffff?text=J"
+ onclick="profileClick()" title="Profile / Admin">
 </header>
 
 <main>
 
-<!-- AUTH -->
-<section id="auth" class="card">
- <h2 class="center">JETHOLIC COMMUNITY</h2>
- <p class="center small">Join the premium private network.</p>
-
- <div id="loginBox">
-  <h3>Member Login</h3>
-  <input id="loginEmail" type="email" placeholder="Gmail address">
-  <input id="loginPass" type="password" placeholder="Password">
-  <button onclick="login()">LOGIN</button>
-  <button class="secondary" onclick="showRegister()">CREATE ACCOUNT</button>
- </div>
-
- <div id="registerBox" class="hidden">
-  <h3>New Member Signup</h3>
-  <input id="regName" placeholder="Full name">
-  <input id="regEmail" type="email" placeholder="Gmail address">
-  <input id="regPass" type="password" placeholder="Create password (minimum 8)">
-  <button onclick="register()">SIGN UP</button>
-  <button class="secondary" onclick="showLogin()">BACK TO LOGIN</button>
- </div>
+<section id="auth" class="panel">
+ <h2>Welcome to JETHOLIC</h2>
+ <p class="small">Create an account or continue as a guest.</p>
+ <input id="email" type="email" placeholder="Email address">
+ <input id="password" type="password" placeholder="Password">
+ <input id="displayName" placeholder="Your name (for signup)">
+ <button onclick="signup()">Create Account</button>
+ <button onclick="login()">Login</button>
+ <button onclick="googleLogin()">Continue with Google</button>
+ <button class="secondary" onclick="guestLogin()">Continue as Guest</button>
+ <button class="secondary" onclick="resetPassword()">Forgot Password?</button>
  <p id="authMsg" class="small"></p>
 </section>
 
-<!-- COMMUNITY -->
-<section id="community" class="hidden">
+<section id="app" class="hidden">
 
- <div class="card">
-  <h2>Welcome to JETHOLIC</h2>
-  <div id="profileInfo" class="small"></div>
-  <div class="actions">
-   <button onclick="requestVIP()">REQUEST VIP ACCESS</button>
-   <button class="secondary" onclick="logout()">LOG OUT</button>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <div>
+    <b id="welcome">Welcome</b>
+    <div class="small" id="accountType"></div>
+   </div>
+   <button class="secondary" onclick="logout()">Logout</button>
   </div>
+  <div class="stats">
+   <div class="stat"><strong id="subscriberCount">0</strong>Subscribers</div>
+   <div class="stat"><strong id="memberCount">0</strong>Members</div>
+   <div class="stat"><strong id="postCount">0</strong>Posts</div>
+  </div>
+  <button id="subscribeBtn" onclick="toggleSubscribe()">＋ Subscribe</button>
  </div>
 
- <div class="card">
-  <h2>Community Feed</h2>
-  <p class="small">Latest posts appear below. Scroll upward for older posts.</p>
-  <div id="feed"></div>
- </div>
+ <section id="adminPanel" class="panel hidden">
+  <h2>⚙ ADMIN DASHBOARD</h2>
+  <div class="stats">
+   <div class="stat"><strong id="realMembers">0</strong>Real Members</div>
+   <div class="stat"><strong id="realSubscribers">0</strong>Subscribers</div>
+   <div class="stat"><strong id="realPosts">0</strong>Total Posts</div>
+  </div>
 
- <div class="card">
-  <h2>Notifications</h2>
-  <div id="notifications" class="small">No notifications.</div>
- </div>
+  <h3>Change Admin DP</h3>
+  <input id="adminPhoto" type="file" accept="image/*">
+  <button onclick="changeAdminDP()">Upload Admin DP</button>
 
-</section>
-
-<!-- ADMIN LOGIN -->
-<section id="adminLogin" class="card hidden">
- <h2>ADMIN ACCESS</h2>
- <input id="adminId" placeholder="Admin ID">
- <input id="adminPass" type="password" placeholder="Admin password">
- <button onclick="adminLogin()">SECURE LOGIN</button>
- <button class="secondary" onclick="closeAdmin()">CLOSE</button>
- <p id="adminMsg" class="small"></p>
-</section>
-
-<!-- ADMIN DASHBOARD -->
-<section id="adminPanel" class="card hidden">
- <h2>JETHOLIC ADMIN CONTROL</h2>
- <p class="small">Authorized administrator dashboard</p>
-
- <div class="card">
-  <h3>Community Statistics</h3>
-  <div id="stats"></div>
-  <h3>Custom Display Counts</h3>
-  <p class="small">ये display values हैं, वास्तविक analytics अलग हैं।</p>
-  <input id="displaySubs" type="number" placeholder="Display subscribers">
-  <input id="displayLikes" type="number" placeholder="Display likes">
-  <input id="displayViews" type="number" placeholder="Display views">
-  <button onclick="saveCounts()">SAVE DISPLAY COUNTS</button>
- </div>
-
- <div class="card">
+  <hr>
   <h3>Create New Post</h3>
-  <textarea id="postText" placeholder="Write your message..."></textarea>
-  <input id="postFile" type="file" accept="image/*,video/*,audio/*">
-  <input id="postLink" type="url" placeholder="Optional external link">
-  <label class="small">
-   <input id="boldText" type="checkbox" style="width:auto"> Bold text
-  </label>
-  <button onclick="publishPost()">PUBLISH POST</button>
-  <p id="postMsg" class="small"></p>
- </div>
+  <textarea id="postInput" placeholder="Write your announcement or post..."></textarea>
+  <input id="postImage" type="file" accept="image/*">
+  <button onclick="createPost()">＋ Publish Post</button>
 
- <div class="card">
-  <h3>VIP Requests</h3>
-  <div id="vipRequests"></div>
- </div>
+  <p class="small">Admin can edit or delete any post.</p>
+ </section>
 
- <div class="card">
-  <h3>All Members</h3>
-  <div id="members"></div>
- </div>
-
- <div class="card">
-  <h3>Admin Posts Management</h3>
-  <div id="adminPosts"></div>
- </div>
-
- <button class="danger" onclick="adminLogout()">ADMIN LOG OUT</button>
+ <h3>✦ Channel Posts</h3>
+ <div id="feed"></div>
+ <p id="empty" class="small hidden">No posts published yet.</p>
 </section>
-
 </main>
 
-<footer>
- JETHOLIC COMMUNITY © 2026
-</footer>
+<footer>JETHOLIC COMUNITY © 2026</footer>
 
-<script type="module">
+<!-- Admin Login -->
+<div id="adminModal" class="hidden" style="position:fixed;inset:0;
+background:#000c;z-index:20;display:flex;align-items:center;
+justify-content:center;padding:15px">
+ <div class="panel" style="width:100%;max-width:390px">
+  <h2>🔐 Admin Login</h2>
+  <input id="adminId" placeholder="Admin ID">
+  <input id="adminPassword" type="password" placeholder="Admin Password">
+  <button onclick="adminLogin()">Unlock Admin Panel</button>
+  <button class="secondary" onclick="closeAdmin()">Cancel</button>
+  <p id="adminMsg" class="small"></p>
+ </div>
+</div>
 
-import {initializeApp}
- from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
-import {
- getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,collection,doc,setDoc,getDoc,addDoc,
- updateDoc,deleteDoc,onSnapshot,query,orderBy,
- serverTimestamp,increment,getDocs,where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-import {
- getStorage,ref,uploadBytes,getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
- authDomain:"jetholic-f822e.firebaseapp.com",
- projectId:"jetholic-f822e",
- storageBucket:"jetholic-f822e.firebasestorage.app",
- messagingSenderId:"295681781812",
- appId:"1:295681781812:web:7e8c6014c0034109399a61",
- measurementId:"G-CT57HM3CC3"
+<script>
+// ===================================
+// FIREBASE CONFIG - OLD PROJECT
+// ===================================
+const firebaseConfig = {
+ apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
+ authDomain: "jetholic-f822e.firebaseapp.com",
+ projectId: "jetholic-f822e",
+ storageBucket: "jetholic-f822e.firebasestorage.app",
+ messagingSenderId: "295681781812",
+ appId: "1:295681781812:web:7e8c6014c0034109399a61"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const storage=getStorage(app);
+firebase.initializeApp(firebaseConfig);
 
-let currentUser=null;
-let isAdmin=false;
-let stopFeed=null;
-let stopStats=null;
-let stopUsers=null;
-let stopVIP=null;
-let stopAdminPosts=null;
-let clickCount=0;
-let clickTimer=null;
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
 
-const $=id=>document.getElementById(id);
-const show=(id)=>$(id).classList.remove("hidden");
-const hide=(id)=>$(id).classList.add("hidden");
+// ===================================
+// ADMIN SETTINGS - OLD ADMIN
+// ===================================
+const ADMIN_ID = "JETHOLIC";
+const ADMIN_EMAIL = "jetholic@jetholic.app";
 
-function message(id,text){$(id).textContent=text;}
+let currentUser = null;
+let isGuest = false;
+let isAdmin = false;
+let clickCount = 0;
+let clickTimer = null;
+let postUnsubscribe = null;
+let countUnsubscribers = [];
 
-window.showRegister=()=>{
- hide("loginBox");show("registerBox");
-};
-window.showLogin=()=>{
- show("loginBox");hide("registerBox");
-};
+// ===================================
+// HELPERS
+// ===================================
+const $ = id => document.getElementById(id);
 
-function resetListeners(){
- [stopFeed,stopStats,stopUsers,stopVIP,stopAdminPosts]
- .forEach(fn=>{if(fn)fn()});
- stopFeed=stopStats=stopUsers=stopVIP=stopAdminPosts=null;
+function show(id,yes=true){
+ $(id).classList.toggle("hidden",!yes);
 }
 
-async function generateUID(){
- let uid;
- do{
-  uid=String(Math.floor(100000000+Math.random()*900000000));
- }while((await getDoc(doc(db,"uidRegistry",uid))).exists());
- await setDoc(doc(db,"uidRegistry",uid),{uid,createdAt:serverTimestamp()});
- return uid;
+function message(id,text){
+ $(id).textContent=text;
 }
 
-window.register=async()=>{
+function formatCount(n){
+ if(n>=1000000)return (n/1000000).toFixed(1).replace(/\.0$/,"")+"M";
+ if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,"")+"K";
+ return String(n);
+}
+
+function safeText(value){
+ return String(value||"");
+}
+
+// ===================================
+// AUTHENTICATION
+// ===================================
+async function signup(){
+ const name=$("displayName").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!name||!email||password.length<6)
+  return message("authMsg","Name, email and 6+ character password required.");
  try{
-  const name=$("regName").value.trim();
-  const email=$("regEmail").value.trim();
-  const password=$("regPass").value;
-  if(!name||!email||password.length<8)
-   throw Error("Name, Gmail and 8-character password required.");
-
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  const uid=await generateUID();
-
-  await setDoc(doc(db,"users",result.user.uid),{
-   name,email,memberUID:uid,
-   blocked:false,createdAt:serverTimestamp(),
-   lastSeen:serverTimestamp()
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  await db.collection("users").doc(result.user.uid).set({
+   name,email,guest:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
   message("authMsg","Account created successfully.");
  }catch(e){message("authMsg",e.message)}
-};
+}
 
-window.login=async()=>{
+async function login(){
  try{
-  await signInWithEmailAndPassword(
-   auth,$("loginEmail").value.trim(),$("loginPass").value
+  await auth.signInWithEmailAndPassword(
+   $("email").value.trim(),$("password").value
   );
  }catch(e){message("authMsg",e.message)}
-};
+}
 
-window.logout=async()=>{await signOut(auth)};
-window.adminLogout=()=>{
- isAdmin=false;hide("adminPanel");
- resetListeners();
-};
+async function googleLogin(){
+ try{
+  const provider=new firebase.auth.GoogleAuthProvider();
+  await auth.signInWithPopup(provider);
+ }catch(e){message("authMsg",e.message)}
+}
 
-onAuthStateChanged(auth,async user=>{
- resetListeners();
+async function guestLogin(){
+ try{
+  await auth.signInAnonymously();
+ }catch(e){message("authMsg",e.message)}
+}
+
+async function resetPassword(){
+ const email=$("email").value.trim();
+ if(!email)return message("authMsg","Enter your email first.");
+ try{
+  await auth.sendPasswordResetEmail(email);
+  message("authMsg","Password reset email sent.");
+ }catch(e){message("authMsg",e.message)}
+}
+
+async function logout(){
+ await auth.signOut();
+}
+
+auth.onAuthStateChanged(async user=>{
+ stopListeners();
  currentUser=user;
  isAdmin=false;
-
  if(!user){
-  show("auth");hide("community");hide("adminPanel");
-  hide("adminLogin");
+  isGuest=false;
+  show("auth",true);show("app",false);
   return;
  }
+ isGuest=!!user.isAnonymous;
 
  try{
-  const snap=await getDoc(doc(db,"users",user.uid));
-  if(!snap.exists())throw Error("Member profile missing.");
-
-  const data=snap.data();
-  if(data.blocked){
-   await signOut(auth);
-   message("authMsg","Your account is blocked.");
-   return;
+  const ref=db.collection("users").doc(user.uid);
+  const snap=await ref.get();
+  if(!snap.exists){
+   await ref.set({
+    name:user.displayName||"Member",
+    email:user.email||"",
+    guest:isGuest,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   },{merge:true});
   }
-
-  hide("auth");show("community");
-  $("headerUser").textContent=data.name||"MEMBER";
-  $("profileInfo").textContent=
-   "Name: "+data.name+" | UID: "+data.memberUID;
-
-  await updateDoc(doc(db,"users",user.uid),{
-   lastSeen:serverTimestamp()
-  });
-
-  startFeed();
-  startNotifications();
+  await startApp();
  }catch(e){
-  message("authMsg",e.message);
+  alert("Account setup error: "+e.message);
  }
 });
 
-// HIDDEN ADMIN: 5 logo clicks
-$("logo").addEventListener("click",()=>{
+// ===================================
+// APPLICATION
+// ===================================
+async function startApp(){
+ show("auth",false);show("app",true);
+ $("welcome").textContent="Welcome, "+(currentUser.displayName||"Guest");
+ $("accountType").textContent=isGuest?"Guest Account — View Only":"Registered Member";
+
+ $("profile").src=currentUser.photoURL||
+ "https://placehold.co/100x100/26354d/ffffff?text=J";
+
+ $("subscribeBtn").disabled=isGuest;
+ $("subscribeBtn").textContent=isGuest?"Signup to Subscribe":"＋ Subscribe";
+
+ const adminSnap=await db.collection("admins").doc(currentUser.uid).get();
+ isAdmin=adminSnap.exists&&!isGuest;
+
+ show("adminPanel",isAdmin);
+ startFeed();
+ startCounts();
+}
+
+// ===================================
+// PROFILE CLICK - FIVE TAPS
+// ===================================
+function profileClick(){
  clickCount++;
  clearTimeout(clickTimer);
  clickTimer=setTimeout(()=>clickCount=0,1800);
  if(clickCount>=5){
   clickCount=0;
-  show("adminLogin");
+  show("adminModal",true);
  }
-});
+}
 
-window.closeAdmin=()=>hide("adminLogin");
+function closeAdmin(){
+ show("adminModal",false);
+}
 
-window.adminLogin=async()=>{
+// ===================================
+// ADMIN AUTHENTICATION
+// ===================================
+async function adminLogin(){
+ const id=$("adminId").value.trim();
+ const pass=$("adminPassword").value;
+
+ if(id!==ADMIN_ID){
+  return message("adminMsg","Incorrect Admin ID.");
+ }
+ if(!ADMIN_EMAIL||ADMIN_EMAIL==="CHANGE_ADMIN_EMAIL"){
+  return message("adminMsg","Set ADMIN_EMAIL in the code first.");
+ }
  try{
-  const id=$("adminId").value.trim();
-  const password=$("adminPass").value;
+  await auth.signInWithEmailAndPassword(ADMIN_EMAIL,pass);
+  closeAdmin();
+  message("adminMsg","");
+ }catch(e){
+  message("adminMsg","Admin login failed: "+e.message);
+ }
+}
 
-  if(id!=="JETHOLIC")throw Error("Invalid admin ID.");
+// ===================================
+// ADMIN PROFILE DP
+// ===================================
+async function changeAdminDP(){
+ if(!isAdmin)return alert("Admin only.");
+ const file=$("adminPhoto").files[0];
+ if(!file)return alert("Select an image.");
 
-  // Admin password is checked by Firebase Authentication.
-  const credential=await signInWithEmailAndPassword(
-   auth,"jetholic@jetholic.app",password
-  );
+ try{
+  const ref=storage.ref("admin/profile/"+currentUser.uid);
+  await ref.put(file);
+  const url=await ref.getDownloadURL();
+  await currentUser.updateProfile({photoURL:url});
+  $("profile").src=url;
+  alert("Admin DP updated.");
+ }catch(e){alert(e.message)}
+}
 
-  const adminSnap=await getDoc(doc(db,"admins",credential.user.uid));
-  if(!adminSnap.exists()||adminSnap.data().active!==true){
-   await signOut(auth);
-   throw Error("This account is not an authorized admin.");
+// ===================================
+// CREATE POST
+// ===================================
+async function createPost(){
+ if(!isAdmin)return alert("Admin only.");
+
+ const text=$("postInput").value.trim();
+ const file=$("postImage").files[0];
+
+ if(!text&&!file)return alert("Write text or select an image.");
+
+ try{
+  let imageURL="";
+  if(file){
+   const path="posts/"+currentUser.uid+"/"+Date.now()+"_"+file.name;
+   const ref=storage.ref(path);
+   await ref.put(file);
+   imageURL=await ref.getDownloadURL();
   }
 
-  currentUser=credential.user;
-  isAdmin=true;
-  hide("adminLogin");hide("auth");
-  show("community");show("adminPanel");
-  startFeed();
-  startAdmin();
-  message("adminMsg","Admin authenticated.");
- }catch(e){message("adminMsg",e.message)}
-};
+  await db.collection("posts").add({
+   text,
+   imageURL,
+   owner:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
 
-// REAL-TIME FEED
+  $("postInput").value="";
+  $("postImage").value="";
+  alert("Post published!");
+ }catch(e){alert(e.message)}
+}
+
+// ===================================
+// POST FEED - NEWEST AT BOTTOM
+// ===================================
 function startFeed(){
- const q=query(collection(db,"posts"),orderBy("createdAt","desc"));
- stopFeed=onSnapshot(q,snapshot=>{
-  $("feed").innerHTML="";
-  snapshot.forEach(s=>{
-   const p=s.data();
-   const div=document.createElement("article");
-   div.className="post";
+ if(postUnsubscribe)postUnsubscribe();
 
-   const title=document.createElement("div");
-   title.textContent=p.text||"";
-   if(p.bold)title.style.fontWeight="bold";
-   div.appendChild(title);
+ postUnsubscribe=db.collection("posts")
+ .orderBy("createdAt","asc")
+ .onSnapshot(snapshot=>{
+  const feed=$("feed");
+  feed.innerHTML="";
+  $("postCount").textContent=formatCount(snapshot.size);
+  show("empty",snapshot.empty);
 
-   if(p.mediaURL){
-    let media;
-    if(p.mediaType==="video"){
-     media=document.createElement("video");
-     media.controls=true;
-    }else if(p.mediaType==="audio"){
-     media=document.createElement("audio");
-     media.controls=true;
-    }else{
-     media=document.createElement("img");
-     media.alt="Community image";
-    }
-    media.src=p.mediaURL;
-    div.appendChild(media);
+  snapshot.forEach(doc=>{
+   const p=doc.data();
+   const id=doc.id;
+   const card=document.createElement("article");
+   card.className="post";
+
+   const content=document.createElement("div");
+   content.className="postText";
+   content.textContent=safeText(p.text);
+   card.appendChild(content);
+
+   if(p.imageURL){
+    const img=document.createElement("img");
+    img.src=p.imageURL;
+    img.alt="Post image";
+    card.appendChild(img);
    }
 
-   if(p.link){
-    const a=document.createElement("a");
-    a.href=p.link;a.target="_blank";
-    a.rel="noopener noreferrer";
-    a.textContent="OPEN LINK";
-    div.appendChild(a);
-   }
+   const meta=document.createElement("div");
+   meta.className="meta";
+   meta.textContent="JETHOLIC COMUNITY";
+   card.appendChild(meta);
 
-   const meta=document.createElement("p");
-   meta.className="small";
-   meta.textContent=
-    "By "+(p.author||"Admin")+" | "+
-    (p.createdAt?.toDate?.().toLocaleString()||"Just now");
-   div.appendChild(meta);
+   const stats=document.createElement("div");
+   stats.className="stats";
+   stats.innerHTML=`
+    <div class="stat"><strong id="views-${id}">0</strong>Views</div>
+    <div class="stat"><strong id="likes-${id}">0</strong>Likes</div>
+    <div class="stat"><strong id="reactions-${id}">0</strong>Reactions</div>`;
+   card.appendChild(stats);
 
    const actions=document.createElement("div");
    actions.className="actions";
 
    const like=document.createElement("button");
    like.textContent="👍 Like";
-   like.onclick=()=>likePost(s.id);
+   like.disabled=isGuest;
+   like.onclick=()=>toggleLike(id);
    actions.appendChild(like);
 
-   ["❤️","🔥","👏"].forEach(emoji=>{
+   ["❤️","🔥","😂","👏","😍"].forEach(emoji=>{
     const b=document.createElement("button");
-    b.className="secondary";
     b.textContent=emoji;
-    b.onclick=()=>reactPost(s.id,emoji);
+    b.disabled=isGuest;
+    b.onclick=()=>react(id,emoji);
     actions.appendChild(b);
    });
 
-   const view=document.createElement("span");
-   view.className="pill";
-   view.textContent="Views: "+(p.views||0);
-   actions.appendChild(view);
-
    if(isAdmin){
     const edit=document.createElement("button");
-    edit.textContent="EDIT";
-    edit.onclick=()=>editPost(s.id,p.text||"");
+    edit.textContent="✏ Edit";
+    edit.onclick=()=>editPost(id,p.text||"");
     actions.appendChild(edit);
 
     const del=document.createElement("button");
-    del.className="danger";del.textContent="DELETE";
-    del.onclick=()=>deletePost(s.id);
+    del.textContent="🗑 Delete";
+    del.className="danger";
+    del.onclick=()=>deletePost(id,p.imageURL||"");
     actions.appendChild(del);
    }
 
-   div.appendChild(actions);
-   $("feed").appendChild(div);
+   card.appendChild(actions);
+   feed.appendChild(card);
 
-   recordView(s.id);
+   listenPostCounts(id);
+   if(!isGuest)recordView(id);
   });
- },e=>console.error(e));
+
+  feed.scrollTop=feed.scrollHeight;
+ });
 }
 
-async function recordView(postId){
- const id=postId+"_"+currentUser.uid;
- const viewRef=doc(db,"postViews",id);
- const old=await getDoc(viewRef);
- if(!old.exists()){
-  await setDoc(viewRef,{
-   postId,userId:currentUser.uid,
-   viewedAt:serverTimestamp()
-  });
-  await updateDoc(doc(db,"posts",postId),{
-   views:increment(1)
-  });
- }
-}
-
-window.likePost=async id=>{
+// ===================================
+// POST EDIT / DELETE
+// ===================================
+async function editPost(id,oldText){
+ const updated=prompt("Edit post text:",oldText);
+ if(updated===null)return;
  try{
-  const key=id+"_"+currentUser.uid;
-  const r=doc(db,"postLikes",key);
-  if((await getDoc(r)).exists())return;
-  await setDoc(r,{postId:id,userId:currentUser.uid});
-  await updateDoc(doc(db,"posts",id),{likes:increment(1)});
- }catch(e){console.error(e)}
-};
-
-window.reactPost=async(id,emoji)=>{
- try{
-  await setDoc(doc(db,"postReactions",
-   id+"_"+currentUser.uid),{
-   postId:id,userId:currentUser.uid,emoji,
-   createdAt:serverTimestamp()
-  });
- }catch(e){console.error(e)}
-};
-
-// VIP REQUEST
-window.requestVIP=async()=>{
- try{
-  const snap=await getDoc(doc(db,"users",currentUser.uid));
-  await setDoc(doc(db,"vipRequests",currentUser.uid),{
-   userId:currentUser.uid,
-   memberUID:snap.data().memberUID,
-   email:currentUser.email,
-   status:"pending",
-   createdAt:serverTimestamp()
-  });
-  alert("VIP request sent. Wait for admin approval.");
+  await db.collection("posts").doc(id).update({text:updated});
  }catch(e){alert(e.message)}
-};
+}
 
-// ADMIN PUBLISH
-window.publishPost=async()=>{
+async function deletePost(id,imageURL){
+ if(!isAdmin||!confirm("Delete this post permanently?"))return;
  try{
-  if(!isAdmin)throw Error("Admin only.");
-  const text=$("postText").value.trim();
-  const file=$("postFile").files[0];
-  const link=$("postLink").value.trim();
-  let mediaURL="",mediaType="";
-
-  if(!text&&!file&&!link)throw Error("Write a post or select media.");
-
-  if(file){
-   if(file.size>100*1024*1024)
-    throw Error("Maximum upload size is 100 MB.");
-   const path="community/"+Date.now()+"_"+file.name;
-   const storageRef=ref(storage,path);
-   await uploadBytes(storageRef,file);
-   mediaURL=await getDownloadURL(storageRef);
-   mediaType=file.type.startsWith("video/")?"video":
-    file.type.startsWith("audio/")?"audio":"image";
+  await db.collection("posts").doc(id).delete();
+  if(imageURL){
+   try{await storage.refFromURL(imageURL).delete()}catch(e){}
   }
-
-  await addDoc(collection(db,"posts"),{
-   text,link,mediaURL,mediaType,
-   bold:$("boldText").checked,
-   author:"JETHOLIC ADMIN",
-   createdAt:serverTimestamp(),
-   views:0,likes:0
-  });
-
-  $("postText").value="";
-  $("postFile").value="";
-  $("postLink").value="";
-  message("postMsg","Post published!");
- }catch(e){message("postMsg",e.message)}
-};
-
-window.editPost=async(id,oldText)=>{
- const value=prompt("Edit post:",oldText);
- if(value===null)return;
- try{
-  await updateDoc(doc(db,"posts",id),{text:value});
  }catch(e){alert(e.message)}
-};
-
-window.deletePost=async id=>{
- if(!confirm("Delete this post?"))return;
- try{await deleteDoc(doc(db,"posts",id))}
- catch(e){alert(e.message)}
-};
-
-// ADMIN DASHBOARD
-function startAdmin(){
- stopStats=onSnapshot(collection(db,"users"),s=>{
-  $("stats").textContent="Registered members: "+s.size;
- });
-
- stopUsers=onSnapshot(collection(db,"users"),s=>{
-  $("members").innerHTML="";
-  s.forEach(u=>{
-   const d=u.data();
-   const row=document.createElement("div");
-   row.className="post";
-   const info=document.createElement("p");
-   info.textContent=d.name+" | "+d.email+" | UID: "+d.memberUID+
-    " | "+(d.blocked?"BLOCKED":"ACTIVE");
-   row.appendChild(info);
-
-   const block=document.createElement("button");
-   block.textContent=d.blocked?"UNBLOCK":"BLOCK";
-   block.onclick=()=>updateDoc(doc(db,"users",u.id),{
-    blocked:!d.blocked
-   });
-   row.appendChild(block);
-
-   const remove=document.createElement("button");
-   remove.className="danger";remove.textContent="REMOVE PROFILE";
-   remove.onclick=async()=>{
-    if(confirm("Remove this profile?")){
-     await deleteDoc(doc(db,"users",u.id));
-    }
-   };
-   row.appendChild(remove);
-   $("members").appendChild(row);
-  });
- });
-
- stopVIP=onSnapshot(collection(db,"vipRequests"),s=>{
-  $("vipRequests").innerHTML="";
-  s.forEach(r=>{
-   const d=r.data();
-   const div=document.createElement("div");
-   div.className="post";
-   const info=document.createElement("p");
-   info.textContent="UID: "+d.memberUID+" | "+d.email+
-    " | "+d.status;
-   div.appendChild(info);
-
-   const approve=document.createElement("button");
-   approve.textContent="APPROVE";
-   approve.onclick=async()=>{
-    const link=prompt("Paste VIP channel invitation link:");
-    if(!link)return;
-    if(!/^https:\/\//i.test(link)){
-     alert("Enter a valid HTTPS link.");return;
-    }
-    await updateDoc(doc(db,"vipRequests",r.id),{
-     status:"approved",invitationLink:link,
-     approvedAt:serverTimestamp()
-    });
-    await addDoc(collection(db,"notifications"),{
-     userId:d.userId,type:"vip",
-     message:"Your VIP request is approved.",
-     link,createdAt:serverTimestamp()
-    });
-   };
-   div.appendChild(approve);
-   $("vipRequests").appendChild(div);
-  });
- });
-
- stopAdminPosts=onSnapshot(
-  query(collection(db,"posts"),orderBy("createdAt","desc")),s=>{
-   $("adminPosts").innerHTML="";
-   s.forEach(p=>{
-    const d=document.createElement("p");
-    d.textContent=(p.data().text||"Media post")+" | Views: "+
-     (p.data().views||0)+" | Likes: "+(p.data().likes||0);
-    $("adminPosts").appendChild(d);
-   });
-  }
- );
 }
 
-window.saveCounts=async()=>{
+// ===================================
+// REAL VIEW COUNTS
+// One registered account = one view per post
+// ===================================
+async function recordView(id){
  try{
-  await setDoc(doc(db,"settings","displayCounts"),{
-   subscribers:Number($("displaySubs").value||0),
-   likes:Number($("displayLikes").value||0),
-   views:Number($("displayViews").value||0),
-   updatedAt:serverTimestamp()
-  });
-  alert("Display counts saved.");
- }catch(e){alert(e.message)}
-};
-
-function startNotifications(){
- const q=query(collection(db,"notifications"),
-  where("userId","==",currentUser.uid));
- onSnapshot(q,s=>{
-  $("notifications").innerHTML="";
-  s.forEach(n=>{
-   const d=n.data();
-   const p=document.createElement("p");
-   p.textContent=d.message||"New notification";
-   $("notifications").appendChild(p);
-   if(d.link){
-    const a=document.createElement("a");
-    a.href=d.link;a.textContent=" Open VIP Channel";
-    a.target="_blank";
-    p.appendChild(a);
+  const ref=db.collection("posts").doc(id)
+  .collection("views").doc(currentUser.uid);
+  await db.runTransaction(async tx=>{
+   const snap=await tx.get(ref);
+   if(!snap.exists){
+    tx.set(ref,{
+     uid:currentUser.uid,
+     createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
    }
   });
+ }catch(e){console.log("View:",e.message)}
+}
+
+// ===================================
+// LIKE SYSTEM
+// ===================================
+async function toggleLike(id){
+ if(isGuest||!currentUser)return;
+ const ref=db.collection("posts").doc(id)
+ .collection("likes").doc(currentUser.uid);
+ try{
+  const snap=await ref.get();
+  if(snap.exists)await ref.delete();
+  else await ref.set({
+   uid:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){alert(e.message)}
+}
+
+// ===================================
+// REACTION SYSTEM
+// ===================================
+async function react(id,emoji){
+ if(isGuest||!currentUser)return;
+ try{
+  await db.collection("posts").doc(id)
+  .collection("reactions").doc(currentUser.uid).set({
+   uid:currentUser.uid,
+   emoji,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){alert(e.message)}
+}
+
+// ===================================
+// REAL TIME POST COUNTS
+// ===================================
+function listenPostCounts(id){
+ const base=db.collection("posts").doc(id);
+ ["views","likes","reactions"].forEach(type=>{
+  const unsub=base.collection(type).onSnapshot(snap=>{
+   const el=$(type+"-"+id);
+   if(el)el.textContent=formatCount(snap.size);
+  });
+  countUnsubscribers.push(unsub);
  });
 }
 
+// ===================================
+// SUBSCRIBE SYSTEM
+// ===================================
+async function toggleSubscribe(){
+ if(isGuest||!currentUser)return;
+ const ref=db.collection("channels").doc("public")
+ .collection("subscribers").doc(currentUser.uid);
+ try{
+  const snap=await ref.get();
+  if(snap.exists)await ref.delete();
+  else await ref.set({
+   uid:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }catch(e){alert(e.message)}
+}
+
+// ===================================
+// DASHBOARD COUNTS
+// ===================================
+function startCounts(){
+ const listeners=[
+  [db.collection("users").where("guest","==",false),"memberCount"],
+  [db.collection("channels").doc("public").collection("subscribers"),"subscriberCount"],
+  [db.collection("users").where("guest","==",false),"realMembers"],
+  [db.collection("channels").doc("public").collection("subscribers"),"realSubscribers"],
+  [db.collection("posts"),"realPosts"]
+ ];
+
+ listeners.forEach(([ref,id])=>{
+  const unsub=ref.onSnapshot(snap=>{
+   $(id).textContent=formatCount(snap.size);
+  });
+  countUnsubscribers.push(unsub);
+ });
+
+ const subRef=db.collection("channels").doc("public")
+ .collection("subscribers").doc(currentUser.uid);
+ subRef.onSnapshot(snap=>{
+  $("subscribeBtn").textContent=snap.exists?"✓ Subscribed":"＋ Subscribe";
+ });
+}
+
+function stopListeners(){
+ if(postUnsubscribe){postUnsubscribe();postUnsubscribe=null}
+ countUnsubscribers.forEach(fn=>fn());
+ countUnsubscribers=[];
+}
 </script>
 </body>
 </html>
