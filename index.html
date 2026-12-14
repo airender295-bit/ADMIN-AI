@@ -131,13 +131,12 @@ justify-content:center;padding:15px">
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 
 <script>
 // ===================================
-// FIREBASE CONFIG - OLD PROJECT
+// FIREBASE CONFIG - OLD PROJECT - ONLY FOR POSTS / DATA
 // ===================================
 const firebaseConfig = {
  apiKey: "AIzaSyC5_AMysJa0y-0kvPoZfV4Jz6Oa0LJRVfk",
@@ -149,17 +148,14 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
 const db = firebase.firestore();
 const storage = firebase.storage();
 
 // ===================================
-// ADMIN SETTINGS
+// ADMIN SETTINGS - ONLY ID PASSWORD, NO FIREBASE AUTH
 // ===================================
 const ADMIN_ID = "JETHOLIC";
 const ADMIN_PASSWORD = "bigboss##1";
-const ADMIN_EMAIL = "airender295@gmail.com";
 
 let currentUser = null;
 let isGuest = false;
@@ -173,27 +169,18 @@ let countUnsubscribers = [];
 // HELPERS
 // ===================================
 const $ = id => document.getElementById(id);
-
-function show(id,yes=true){
- $(id).classList.toggle("hidden",!yes);
-}
-
-function message(id,text){
- $(id).textContent=text;
-}
-
+function show(id,yes=true){ $(id).classList.toggle("hidden",!yes); }
+function message(id,text){ $(id).textContent=text; }
 function formatCount(n){
  if(n>=1000000)return (n/1000000).toFixed(1).replace(/\.0$/,"")+"M";
  if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,"")+"K";
  return String(n);
 }
-
-function safeText(value){
- return String(value||"");
-}
+function safeText(value){ return String(value||""); }
+function makeUid(){ return "user_"+Date.now()+"_"+Math.floor(Math.random()*99999); }
 
 // ===================================
-// AUTHENTICATION
+// MEMBER LOGIN - NO FIREBASE AUTH, ONLY LOCAL + FIRESTORE USERS
 // ===================================
 async function signup(){
  const name=$("displayName").value.trim();
@@ -202,74 +189,59 @@ async function signup(){
  if(!name||!email||password.length<6)
   return message("authMsg","Name, email and 6+ character password required.");
  try{
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-  await result.user.updateProfile({displayName:name});
-  await db.collection("users").doc(result.user.uid).set({
-   name,email,guest:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
+  const uid = makeUid();
+  currentUser = {uid, displayName:name, email, photoURL:""};
+  isGuest = false; isAdmin = false;
+  localStorage.setItem("jetholic_user", JSON.stringify(currentUser));
+  localStorage.setItem("jetholic_pass_"+email, password);
+  try{
+   await db.collection("users").doc(uid).set({name, email, guest:false, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(e){}
   message("authMsg","Account created successfully.");
+  startApp();
  }catch(e){message("authMsg",e.message)}
 }
 
 async function login(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const saved = localStorage.getItem("jetholic_pass_"+email);
+ const savedUser = localStorage.getItem("jetholic_user");
+ if(!saved || saved!==password) return message("authMsg","Wrong email or password. Pehle Create Account karo.");
  try{
-  await auth.signInWithEmailAndPassword(
-   $("email").value.trim(),$("password").value
-  );
- }catch(e){message("authMsg",e.message)}
+  currentUser = JSON.parse(savedUser);
+  isGuest = false;
+  startApp();
+ }catch(e){message("authMsg","Login failed, Create Account karo.")}
 }
 
 async function googleLogin(){
- try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  await auth.signInWithPopup(provider);
- }catch(e){message("authMsg",e.message)}
+ // Google Firebase Auth hataya, Guest jaisa login
+ guestLogin();
 }
 
 async function guestLogin(){
- try{
-  await auth.signInAnonymously();
- }catch(e){message("authMsg",e.message)}
+ currentUser = {uid:makeUid(), displayName:"Guest", email:"", photoURL:""};
+ isGuest = true; isAdmin = false;
+ startApp();
 }
 
 async function resetPassword(){
- const email=$("email").value.trim();
- if(!email)return message("authMsg","Enter your email first.");
- try{
-  await auth.sendPasswordResetEmail(email);
-  message("authMsg","Password reset email sent.");
- }catch(e){message("authMsg",e.message)}
+ message("authMsg","Forgot Password band hai. Naya Account banao.");
 }
 
 async function logout(){
- await auth.signOut();
+ currentUser=null; isAdmin=false; isGuest=false;
+ localStorage.removeItem("jetholic_user");
+ stopListeners();
+ show("auth",true); show("app",false);
 }
 
-auth.onAuthStateChanged(async user=>{
- stopListeners();
- currentUser=user;
- isAdmin=false;
- if(!user){
-  isGuest=false;
-  show("auth",true);show("app",false);
-  return;
- }
- isGuest=!!user.isAnonymous;
-
- try{
-  const ref=db.collection("users").doc(user.uid);
-  const snap=await ref.get();
-  if(!snap.exists){
-   await ref.set({
-    name:user.displayName||"Member",
-    email:user.email||"",
-    guest:isGuest,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   },{merge:true});
-  }
-  await startApp();
- }catch(e){
-  alert("Account setup error: "+e.message);
+// Agar pehle se login hai to seedha app kholo
+window.addEventListener("load", ()=>{
+ const saved = localStorage.getItem("jetholic_user");
+ if(saved){
+  try{ currentUser = JSON.parse(saved); isGuest=false; startApp(); }catch(e){}
  }
 });
 
@@ -277,19 +249,13 @@ auth.onAuthStateChanged(async user=>{
 // APPLICATION
 // ===================================
 async function startApp(){
- show("auth",false);show("app",true);
+ if(!currentUser) return;
+ show("auth",false); show("app",true);
  $("welcome").textContent="Welcome, "+(currentUser.displayName||"Guest");
  $("accountType").textContent=isGuest?"Guest Account — View Only":"Registered Member";
-
- $("profile").src=currentUser.photoURL||
- "https://placehold.co/100x100/26354d/ffffff?text=J";
-
+ $("profile").src=currentUser.photoURL||"https://placehold.co/100x100/26354d/ffffff?text=J";
  $("subscribeBtn").disabled=isGuest;
  $("subscribeBtn").textContent=isGuest?"Signup to Subscribe":"＋ Subscribe";
-
- const adminSnap=await db.collection("admins").doc(currentUser.uid).get();
- isAdmin=adminSnap.exists&&!isGuest;
-
  show("adminPanel",isAdmin);
  startFeed();
  startCounts();
@@ -307,34 +273,31 @@ function profileClick(){
   show("adminModal",true);
  }
 }
-
-function closeAdmin(){
- show("adminModal",false);
-}
+function closeAdmin(){ show("adminModal",false); }
 
 // ===================================
-// ADMIN AUTHENTICATION
+// ADMIN AUTHENTICATION - SIRF ID PASSWORD, NO FIREBASE
 // ===================================
 async function adminLogin(){
  const id=$("adminId").value.trim();
  const pass=$("adminPassword").value;
-
- if(id!==ADMIN_ID){
-  return message("adminMsg","Incorrect Admin ID.");
+ if(id!==ADMIN_ID){ return message("adminMsg","Incorrect Admin ID."); }
+ if(pass!==ADMIN_PASSWORD){ return message("adminMsg","Incorrect Admin Password."); }
+ // Seedha Admin banao, Firebase Auth nahi chahiye
+ isAdmin = true;
+ if(!currentUser){
+  currentUser = {uid:"admin_"+Date.now(), displayName:"JETHOLIC", email:"", photoURL:""};
+  isGuest = false;
+  show("auth",false); show("app",true);
+  $("welcome").textContent="Welcome, JETHOLIC";
+  $("accountType").textContent="Admin Account";
  }
- if(pass!==ADMIN_PASSWORD){
-  return message("adminMsg","Incorrect Admin Password.");
- }
- if(!ADMIN_EMAIL||ADMIN_EMAIL==="CHANGE_ADMIN_EMAIL"){
-  return message("adminMsg","Set ADMIN_EMAIL in the code first.");
- }
- try{
-  await auth.signInWithEmailAndPassword(ADMIN_EMAIL,pass);
-  closeAdmin();
-  message("adminMsg","");
- }catch(e){
-  message("adminMsg","Admin login failed: "+e.message);
- }
+ show("adminPanel",true);
+ closeAdmin();
+ message("adminMsg","");
+ alert("Welcome Admin JETHOLIC!");
+ startFeed();
+ startCounts();
 }
 
 // ===================================
@@ -344,28 +307,24 @@ async function changeAdminDP(){
  if(!isAdmin)return alert("Admin only.");
  const file=$("adminPhoto").files[0];
  if(!file)return alert("Select an image.");
-
  try{
   const ref=storage.ref("admin/profile/"+currentUser.uid);
   await ref.put(file);
   const url=await ref.getDownloadURL();
-  await currentUser.updateProfile({photoURL:url});
+  currentUser.photoURL=url;
   $("profile").src=url;
   alert("Admin DP updated.");
  }catch(e){alert(e.message)}
 }
 
 // ===================================
-// CREATE POST
+// CREATE POST - FIREBASE FIRESTORE HI RAHEGA
 // ===================================
 async function createPost(){
  if(!isAdmin)return alert("Admin only.");
-
  const text=$("postInput").value.trim();
  const file=$("postImage").files[0];
-
  if(!text&&!file)return alert("Write text or select an image.");
-
  try{
   let imageURL="";
   if(file){
@@ -374,102 +333,46 @@ async function createPost(){
    await ref.put(file);
    imageURL=await ref.getDownloadURL();
   }
-
   await db.collection("posts").add({
-   text,
-   imageURL,
-   owner:currentUser.uid,
+   text, imageURL, owner:currentUser.uid,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
-  $("postInput").value="";
-  $("postImage").value="";
+  $("postInput").value=""; $("postImage").value="";
   alert("Post published!");
  }catch(e){alert(e.message)}
 }
 
 // ===================================
-// POST FEED - NEWEST AT BOTTOM
+// POST FEED
 // ===================================
 function startFeed(){
  if(postUnsubscribe)postUnsubscribe();
-
- postUnsubscribe=db.collection("posts")
- .orderBy("createdAt","asc")
- .onSnapshot(snapshot=>{
-  const feed=$("feed");
-  feed.innerHTML="";
+ postUnsubscribe=db.collection("posts").orderBy("createdAt","asc").onSnapshot(snapshot=>{
+  const feed=$("feed"); feed.innerHTML="";
   $("postCount").textContent=formatCount(snapshot.size);
   show("empty",snapshot.empty);
-
   snapshot.forEach(doc=>{
-   const p=doc.data();
-   const id=doc.id;
-   const card=document.createElement("article");
-   card.className="post";
-
-   const content=document.createElement("div");
-   content.className="postText";
-   content.textContent=safeText(p.text);
-   card.appendChild(content);
-
-   if(p.imageURL){
-    const img=document.createElement("img");
-    img.src=p.imageURL;
-    img.alt="Post image";
-    card.appendChild(img);
-   }
-
-   const meta=document.createElement("div");
-   meta.className="meta";
-   meta.textContent="JETHOLIC COMUNITY";
-   card.appendChild(meta);
-
-   const stats=document.createElement("div");
-   stats.className="stats";
-   stats.innerHTML=`
-    <div class="stat"><strong id="views-${id}">0</strong>Views</div>
-    <div class="stat"><strong id="likes-${id}">0</strong>Likes</div>
-    <div class="stat"><strong id="reactions-${id}">0</strong>Reactions</div>`;
+   const p=doc.data(); const id=doc.id;
+   const card=document.createElement("article"); card.className="post";
+   const content=document.createElement("div"); content.className="postText"; content.textContent=safeText(p.text); card.appendChild(content);
+   if(p.imageURL){ const img=document.createElement("img"); img.src=p.imageURL; img.alt="Post image"; card.appendChild(img); }
+   const meta=document.createElement("div"); meta.className="meta"; meta.textContent="JETHOLIC COMUNITY"; card.appendChild(meta);
+   const stats=document.createElement("div"); stats.className="stats";
+   stats.innerHTML=`<div class="stat"><strong id="views-${id}">0</strong>Views</div><div class="stat"><strong id="likes-${id}">0</strong>Likes</div><div class="stat"><strong id="reactions-${id}">0</strong>Reactions</div>`;
    card.appendChild(stats);
-
-   const actions=document.createElement("div");
-   actions.className="actions";
-
-   const like=document.createElement("button");
-   like.textContent="👍 Like";
-   like.disabled=isGuest;
-   like.onclick=()=>toggleLike(id);
-   actions.appendChild(like);
-
+   const actions=document.createElement("div"); actions.className="actions";
+   const like=document.createElement("button"); like.textContent="👍 Like"; like.disabled=isGuest; like.onclick=()=>toggleLike(id); actions.appendChild(like);
    ["❤️","🔥","😂","👏","😍"].forEach(emoji=>{
-    const b=document.createElement("button");
-    b.textContent=emoji;
-    b.disabled=isGuest;
-    b.onclick=()=>react(id,emoji);
-    actions.appendChild(b);
+    const b=document.createElement("button"); b.textContent=emoji; b.disabled=isGuest; b.onclick=()=>react(id,emoji); actions.appendChild(b);
    });
-
    if(isAdmin){
-    const edit=document.createElement("button");
-    edit.textContent="✏ Edit";
-    edit.onclick=()=>editPost(id,p.text||"");
-    actions.appendChild(edit);
-
-    const del=document.createElement("button");
-    del.textContent="🗑 Delete";
-    del.className="danger";
-    del.onclick=()=>deletePost(id,p.imageURL||"");
-    actions.appendChild(del);
+    const edit=document.createElement("button"); edit.textContent="✏ Edit"; edit.onclick=()=>editPost(id,p.text||""); actions.appendChild(edit);
+    const del=document.createElement("button"); del.textContent="🗑 Delete"; del.className="danger"; del.onclick=()=>deletePost(id,p.imageURL||""); actions.appendChild(del);
    }
-
-   card.appendChild(actions);
-   feed.appendChild(card);
-
+   card.appendChild(actions); feed.appendChild(card);
    listenPostCounts(id);
    if(!isGuest)recordView(id);
   });
-
   feed.scrollTop=feed.scrollHeight;
  });
 }
@@ -480,82 +383,48 @@ function startFeed(){
 async function editPost(id,oldText){
  const updated=prompt("Edit post text:",oldText);
  if(updated===null)return;
- try{
-  await db.collection("posts").doc(id).update({text:updated});
- }catch(e){alert(e.message)}
+ try{ await db.collection("posts").doc(id).update({text:updated}); }catch(e){alert(e.message)}
 }
-
 async function deletePost(id,imageURL){
  if(!isAdmin||!confirm("Delete this post permanently?"))return;
  try{
   await db.collection("posts").doc(id).delete();
-  if(imageURL){
-   try{await storage.refFromURL(imageURL).delete()}catch(e){}
-  }
+  if(imageURL){ try{await storage.refFromURL(imageURL).delete()}catch(e){} }
  }catch(e){alert(e.message)}
 }
 
 // ===================================
-// REAL VIEW COUNTS
-// One registered account = one view per post
+// VIEW / LIKE / REACTION
 // ===================================
 async function recordView(id){
  try{
-  const ref=db.collection("posts").doc(id)
-  .collection("views").doc(currentUser.uid);
+  const ref=db.collection("posts").doc(id).collection("views").doc(currentUser.uid);
   await db.runTransaction(async tx=>{
    const snap=await tx.get(ref);
-   if(!snap.exists){
-    tx.set(ref,{
-     uid:currentUser.uid,
-     createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-   }
+   if(!snap.exists){ tx.set(ref,{uid:currentUser.uid, createdAt:firebase.firestore.FieldValue.serverTimestamp()}); }
   });
  }catch(e){console.log("View:",e.message)}
 }
-
-// ===================================
-// LIKE SYSTEM
-// ===================================
 async function toggleLike(id){
  if(isGuest||!currentUser)return;
- const ref=db.collection("posts").doc(id)
- .collection("likes").doc(currentUser.uid);
+ const ref=db.collection("posts").doc(id).collection("likes").doc(currentUser.uid);
  try{
   const snap=await ref.get();
   if(snap.exists)await ref.delete();
-  else await ref.set({
-   uid:currentUser.uid,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
+  else await ref.set({uid:currentUser.uid, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
  }catch(e){alert(e.message)}
 }
-
-// ===================================
-// REACTION SYSTEM
-// ===================================
 async function react(id,emoji){
  if(isGuest||!currentUser)return;
  try{
-  await db.collection("posts").doc(id)
-  .collection("reactions").doc(currentUser.uid).set({
-   uid:currentUser.uid,
-   emoji,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
+  await db.collection("posts").doc(id).collection("reactions").doc(currentUser.uid).set({uid:currentUser.uid, emoji, updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
  }catch(e){alert(e.message)}
 }
-
-// ===================================
-// REAL TIME POST COUNTS
-// ===================================
 function listenPostCounts(id){
  const base=db.collection("posts").doc(id);
  ["views","likes","reactions"].forEach(type=>{
   const unsub=base.collection(type).onSnapshot(snap=>{
-   const el=$(type+"-"+id);
-   if(el)el.textContent=formatCount(snap.size);
+   const el=$(type+"-"+id); if(el)el.textContent=formatCount(snap.size);
   });
   countUnsubscribers.push(unsub);
  });
@@ -566,15 +435,11 @@ function listenPostCounts(id){
 // ===================================
 async function toggleSubscribe(){
  if(isGuest||!currentUser)return;
- const ref=db.collection("channels").doc("public")
- .collection("subscribers").doc(currentUser.uid);
+ const ref=db.collection("channels").doc("public").collection("subscribers").doc(currentUser.uid);
  try{
   const snap=await ref.get();
   if(snap.exists)await ref.delete();
-  else await ref.set({
-   uid:currentUser.uid,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
+  else await ref.set({uid:currentUser.uid, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
  }catch(e){alert(e.message)}
 }
 
@@ -589,21 +454,13 @@ function startCounts(){
   [db.collection("channels").doc("public").collection("subscribers"),"realSubscribers"],
   [db.collection("posts"),"realPosts"]
  ];
-
  listeners.forEach(([ref,id])=>{
-  const unsub=ref.onSnapshot(snap=>{
-   $(id).textContent=formatCount(snap.size);
-  });
+  const unsub=ref.onSnapshot(snap=>{ $(id).textContent=formatCount(snap.size); });
   countUnsubscribers.push(unsub);
  });
-
- const subRef=db.collection("channels").doc("public")
- .collection("subscribers").doc(currentUser.uid);
- subRef.onSnapshot(snap=>{
-  $("subscribeBtn").textContent=snap.exists?"✓ Subscribed":"＋ Subscribe";
- });
+ const subRef=db.collection("channels").doc("public").collection("subscribers").doc(currentUser.uid);
+ subRef.onSnapshot(snap=>{ $("subscribeBtn").textContent=snap.exists?"✓ Subscribed":"＋ Subscribe"; });
 }
-
 function stopListeners(){
  if(postUnsubscribe){postUnsubscribe();postUnsubscribe=null}
  countUnsubscribers.forEach(fn=>fn());
